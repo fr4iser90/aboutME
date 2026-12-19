@@ -1,0 +1,42 @@
+{
+  "name": "portfolio-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --webpack -p 3000",
+    "build": "next build --webpack",
+    "start": "next start -p 3000",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "@tailwindcss/postcss": "^4.1.14",
+    "@types/node": "^24.7.2",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.2",
+    "autoprefixer": "^10.4.21",
+    "next": "^16.2.1",
+    "postcss": "^8.5.6",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "tailwindcss": "^4.1.14",
+    "typescript": "^5.9.3"
+  },
+  "keywords": [
+    "portfolio",
+    "nextjs",
+    "tailwind",
+    "developer"
+  ],
+  "author": "Patrick B.",
+  "license": "MIT",
+  "description": "Modern developer portfolio with futuristic dark theme",
+  "devDependencies": {
+    "@playwright/test": "^1.56.0",
+    "@unocss/preset-attributify": "^66.5.4",
+    "@unocss/preset-icons": "^66.5.4",
+    "@unocss/preset-uno": "^66.5.4",
+    "@unocss/webpack": "^66.5.4",
+    "playwright": "^1.56.0",
+    "unocss": "^66.5.4"
+  }
+}

@@ -1,0 +1,48 @@
+services:
+  portfolio:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: portfolio
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:3000/ > /dev/null || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    dns:
+      - 1.1.1.1
+    networks:
+      - proxy
+    labels:
+      # Basis-Konfiguration
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+
+      # HTTP Router (redirects to HTTPS)
+      - "traefik.http.routers.portfolio-http.entrypoints=web"
+      - "traefik.http.routers.portfolio-http.rule=Host(`fr4iser.com`)"
+      - "traefik.http.routers.portfolio-http.middlewares=redirect-to-https"
+
+      # HTTPS Router
+      - "traefik.http.routers.portfolio.entrypoints=websecure"
+      - "traefik.http.routers.portfolio.rule=Host(`fr4iser.com`)"
+      - "traefik.http.routers.portfolio.tls=true"
+      - "traefik.http.routers.portfolio.tls.certresolver=http_resolver"
+      - "traefik.http.routers.portfolio.middlewares=portfolio-rate-limit"
+
+      # Middleware für HTTP zu HTTPS Redirect
+      - "traefik.http.middlewares.redirect-to-https.redirectscheme.scheme=https"
+      - "traefik.http.middlewares.redirect-to-https.redirectscheme.permanent=true"
+
+      # Rate Limiting Middleware
+      - "traefik.http.middlewares.portfolio-rate-limit.ratelimit.burst=20"
+      - "traefik.http.middlewares.portfolio-rate-limit.ratelimit.average=10"
+
+      # Service Konfiguration
+      - "traefik.http.services.portfolio.loadbalancer.server.port=3000"
+
+networks:
+  proxy:
+    external: true
