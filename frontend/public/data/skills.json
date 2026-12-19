@@ -1,133 +1,130 @@
 {
   "languages": [
     {
-      "name": "JavaScript",
-      "count": 15521,
-      "codeLines": 15520837,
-      "percentage": 67.2,
+      "name": "TypeScript",
+      "count": 11,
       "level": "Expert",
+      "percentage": 100,
       "category": "Programming Languages",
-      "icon": "🟨"
+      "icon": ""
     },
     {
       "name": "Python",
-      "count": 3081,
-      "codeLines": 3080022,
-      "percentage": 13.3,
+      "count": 11,
       "level": "Expert",
+      "percentage": 100,
       "category": "Programming Languages",
-      "icon": "🐍"
+      "icon": ""
     },
     {
-      "name": "TypeScript",
-      "count": 1178,
-      "codeLines": 1177638,
-      "percentage": 5.1,
-      "level": "Expert",
+      "name": "JavaScript",
+      "count": 7,
+      "level": "Advanced",
+      "percentage": 64,
       "category": "Programming Languages",
-      "icon": "🔷"
-    },
-    {
-      "name": "GDScript",
-      "count": 817,
-      "codeLines": 816262,
-      "percentage": 3.5,
-      "level": "Expert",
-      "category": "Programming Languages",
-      "icon": "💻"
+      "icon": ""
     },
     {
       "name": "Shell",
-      "count": 581,
-      "codeLines": 580852,
-      "percentage": 2.5,
-      "level": "Expert",
+      "count": 5,
+      "level": "Advanced",
+      "percentage": 45,
       "category": "Programming Languages",
-      "icon": "💻"
-    },
-    {
-      "name": "Nix",
-      "count": 479,
-      "codeLines": 478806,
-      "percentage": 2.1,
-      "level": "Expert",
-      "category": "Programming Languages",
-      "icon": "💻"
+      "icon": ""
     },
     {
       "name": "Vue",
-      "count": 315,
-      "codeLines": 314660,
-      "percentage": 1.4,
-      "level": "Expert",
+      "count": 1,
+      "level": "Beginner",
+      "percentage": 9,
       "category": "Programming Languages",
-      "icon": "💻"
+      "icon": ""
+    },
+    {
+      "name": "HTML",
+      "count": 1,
+      "level": "Beginner",
+      "percentage": 9,
+      "category": "Programming Languages",
+      "icon": ""
+    },
+    {
+      "name": "Nix",
+      "count": 1,
+      "level": "Beginner",
+      "percentage": 9,
+      "category": "Programming Languages",
+      "icon": ""
+    },
+    {
+      "name": "Rust",
+      "count": 1,
+      "level": "Beginner",
+      "percentage": 9,
+      "category": "Programming Languages",
+      "icon": ""
     },
     {
       "name": "Java",
-      "count": 75,
-      "codeLines": 74333,
-      "percentage": 0.3,
-      "level": "Expert",
+      "count": 1,
+      "level": "Beginner",
+      "percentage": 9,
       "category": "Programming Languages",
-      "icon": "☕"
+      "icon": ""
+    },
+    {
+      "name": "GDScript",
+      "count": 1,
+      "level": "Beginner",
+      "percentage": 9,
+      "category": "Programming Languages",
+      "icon": ""
     }
   ],
   "frameworks": [
     {
-      "name": "fastapi",
+      "name": "Next.js",
       "count": 1,
-      "codeLines": 0,
-      "percentage": 0,
-      "level": "Beginner",
-      "category": "Frameworks & Libraries",
-      "icon": "⚡"
+      "level": "Advanced",
+      "percentage": 9,
+      "category": "Frameworks and Libraries",
+      "icon": ""
     },
     {
-      "name": "nextjs",
+      "name": "Vue",
       "count": 1,
-      "codeLines": 0,
-      "percentage": 0,
-      "level": "Beginner",
-      "category": "Frameworks & Libraries",
-      "icon": "▲"
+      "level": "Intermediate",
+      "percentage": 9,
+      "category": "Frameworks and Libraries",
+      "icon": ""
     }
   ],
   "tools": [
     {
-      "name": "docker",
+      "name": "NixOS",
       "count": 3,
-      "codeLines": 0,
-      "percentage": 0,
-      "level": "Intermediate",
-      "category": "Tools & Technologies",
-      "icon": "🐳"
+      "level": "Expert",
+      "percentage": 27,
+      "category": "Tools",
+      "icon": ""
+    },
+    {
+      "name": "Docker",
+      "count": 3,
+      "level": "Expert",
+      "percentage": 27,
+      "category": "Tools",
+      "icon": ""
+    },
+    {
+      "name": "Git",
+      "count": 43,
+      "level": "Expert",
+      "percentage": 100,
+      "category": "Tools",
+      "icon": ""
     }
   ],
-  "totalLanguages": 8,
-  "totalFrameworks": 2,
-  "totalTools": 1,
-  "lastUpdated": "2025-10-18T13:50:39.061Z",
-  "generatedBy": "github-scraper",
-  "allLanguages": {
-    "GDScript": 816262,
-    "JavaScript": 15520837,
-    "Shell": 580852,
-    "GAP": 14,
-    "TypeScript": 1177638,
-    "Python": 3080022,
-    "CSS": 797807,
-    "Nix": 478806,
-    "Dockerfile": 25149,
-    "HTML": 175999,
-    "Mako": 494,
-    "Java": 74333,
-    "Makefile": 649,
-    "PLpgSQL": 11465,
-    "Vue": 314660,
-    "SCSS": 3695,
-    "PowerShell": 13523,
-    "Batchfile": 8262,
-    "EJS": 29548
-  }
+  "totalLanguages": 10,
+  "lastUpdated": "2026-12-19T02:16:12.406Z"
 }

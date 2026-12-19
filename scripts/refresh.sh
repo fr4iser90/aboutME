@@ -8,4 +8,4 @@ cd "$(dirname "$0")/.."
 git fetch origin
 git merge --ff-only origin/static
 
-echo "✓ Stand aktuell (origin/static). Für neue Service-Status: npm run probe"
+echo "✓ Stand aktuell (origin/static). Für neue Daten: npm run refresh:github · Service-Status: npm run probe"

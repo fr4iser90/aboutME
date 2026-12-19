@@ -16,7 +16,7 @@ export default function ServicesSection({ services }: ServicesSectionProps) {
   return (
     <div
       className="paper"
-      style={{ '--rot': '0.4deg', padding: '8px 28px' } as React.CSSProperties}
+      style={{ '--rot': '0.4deg', padding: '8px 28px', maxWidth: 880, margin: '0 auto' } as React.CSSProperties}
     >
       {services.map((service, i) => (
         <div key={service.id} className="ledger-row">

@@ -1,7 +1,6 @@
 #!/usr/bin/env node
 // Probe: fragt den Core-Server ab, welche Services laufen, und aktualisiert
-// frontend/public/data/services.json (Status + updated-Datum).
-// Beschreibtexte/Links bleiben manuell kuratiert — nur der Status kommt vom Server.
+// frontend/public/data/services.json (nur Status + updated-Datum).
 const { execFileSync } = require('child_process')
 const fs = require('fs')
 const path = require('path')
@@ -38,9 +37,9 @@ for (const service of data.services) {
   const running = prefixes.length > 0 && prefixes.some((p) => names.some((n) => n.startsWith(p)))
   const next = prefixes.length === 0 ? 'internal' : running ? 'running' : 'stopped'
   if (service.status !== next) {
+    console.log(`  ${service.id}: ${service.status} -> ${next}`)
     service.status = next
     changed++
-    console.log(`  ${service.id}: ${service.status} -> ${next}`)
   }
 }
 

@@ -2,101 +2,89 @@
   "timeline": [
     {
       "year": 2024,
-      "projects": 4,
+      "projects": 2,
       "languages": [
-        "GDScript",
         "Shell",
-        "Nix",
-        "JavaScript"
+        "GDScript"
       ],
       "frameworks": [],
-      "totalStars": 9,
-      "totalCodeLines": 17396757,
-      "codeLinesByLanguage": {
-        "GDScript": 816262,
-        "Shell": 580852,
-        "Nix": 478806,
-        "JavaScript": 15520837
-      },
+      "totalStars": 6,
       "milestones": [
+        {
+          "project": "NixOs",
+          "stars": 3,
+          "language": "Shell"
+        },
         {
           "project": "2d_server_backed_client",
           "stars": 3,
           "language": "GDScript"
-        },
-        {
-          "project": "NixOs",
-          "stars": 4,
-          "language": "Shell"
-        },
-        {
-          "project": "NixOSControlCenter",
-          "stars": 2,
-          "language": "Nix"
         }
       ]
     },
     {
       "year": 2025,
-      "projects": 22,
+      "projects": 15,
       "languages": [
-        "TypeScript",
+        "JavaScript",
         "Python",
-        "Java",
+        "TypeScript",
         "Shell",
-        "Vue",
-        "JavaScript"
+        "Java"
       ],
-      "frameworks": [
-        "fastapi",
-        "nextjs",
-        "docker"
-      ],
-      "totalStars": 12,
-      "totalCodeLines": 101748780,
-      "codeLinesByLanguage": {
-        "TypeScript": 3532914,
-        "Python": 18480132,
-        "Java": 74333,
-        "Shell": 1742556,
-        "Vue": 314660,
-        "JavaScript": 77604185
-      },
+      "frameworks": [],
+      "totalStars": 2,
       "milestones": [
-        {
-          "project": "Codebreaker",
-          "stars": 1,
-          "language": "Python"
-        },
         {
           "project": "n8n-workflows",
           "stars": 1,
-          "language": null
+          "language": ""
         },
         {
-          "project": "NoServerConvert",
-          "stars": 1,
-          "language": "Vue"
-        },
-        {
-          "project": "PIDEA",
-          "stars": 6,
+          "project": "PIDEA-Spark",
+          "stars": 0,
           "language": "JavaScript"
         },
         {
-          "project": "ShiftPlanConverter",
-          "stars": 2,
+          "project": "FoundryCord",
+          "stars": 0,
+          "language": "Python"
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "projects": 26,
+      "languages": [
+        "TypeScript",
+        "JavaScript",
+        "Python",
+        "Shell",
+        "Vue",
+        "HTML",
+        "Nix",
+        "Rust"
+      ],
+      "frameworks": [],
+      "totalStars": 29,
+      "milestones": [
+        {
+          "project": "aboutME",
+          "stars": 0,
+          "language": "TypeScript"
+        },
+        {
+          "project": "11i.xyz",
+          "stars": 0,
           "language": "JavaScript"
         },
         {
-          "project": "SimpleSecCheck",
-          "stars": 1,
+          "project": "NixOSControlCenter",
+          "stars": 5,
           "language": "Python"
         }
       ]
     }
   ],
-  "milestones": [],
-  "lastUpdated": "2025-10-18T13:50:39.065Z",
-  "generatedBy": "timeline-generator"
+  "lastUpdated": "2026-12-19T02:16:12.406Z"
 }

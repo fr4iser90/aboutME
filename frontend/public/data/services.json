@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-19",
-  "source": "Core homelab — docker compose stack + NixOS",
+  "source": "Core homelab — docker compose stack + NixOS (Probe: npm run probe)",
   "services": [
     {
       "id": "ncc",
@@ -9,7 +9,10 @@
       "status": "internal",
       "url": null,
       "github": "https://github.com/fr4iser90/NixOSControlCenter",
-      "stack": ["NixOS", "TypeScript"]
+      "stack": [
+        "NixOS",
+        "TypeScript"
+      ]
     },
     {
       "id": "simpleseccheck",
@@ -18,7 +21,11 @@
       "status": "running",
       "url": "https://ssc.fr4iser.com",
       "github": "https://github.com/fr4iser90/SimpleSecCheck",
-      "stack": ["Docker", "PostgreSQL", "Redis"]
+      "stack": [
+        "Docker",
+        "PostgreSQL",
+        "Redis"
+      ]
     },
     {
       "id": "onpremai",
@@ -27,7 +34,10 @@
       "status": "running",
       "url": null,
       "github": null,
-      "stack": ["Docker", "Nginx"]
+      "stack": [
+        "Docker",
+        "Nginx"
+      ]
     },
     {
       "id": "shiftplan",
@@ -36,7 +46,10 @@
       "status": "running",
       "url": "https://shift.fr4iser.com",
       "github": "https://github.com/fr4iser90/ShiftPlanConverter",
-      "stack": ["Vue", "Nginx"]
+      "stack": [
+        "Vue",
+        "Nginx"
+      ]
     },
     {
       "id": "noserverconvert",
@@ -45,7 +58,9 @@
       "status": "running",
       "url": "https://convert.fr4iser.com",
       "github": "https://github.com/fr4iser90/NoServerConvert",
-      "stack": ["Docker"]
+      "stack": [
+        "Docker"
+      ]
     }
   ]
 }

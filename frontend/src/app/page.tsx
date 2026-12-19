@@ -103,9 +103,6 @@ interface Config {
   }
 }
 
-// Archivierte/veraltete Repos bleiben bewusst weg von der Homepage.
-const EXCLUDED_PROJECTS = ['PIDEA', 'PIDEA-Spark', 'test123']
-
 export default function Home() {
   const [userData, setUserData] = useState<UserData | null>(null)
   const [projects, setProjects] = useState<Project[]>([])
@@ -158,10 +155,15 @@ export default function Home() {
         }
 
         if (projectsData?.projects) {
-          const curated = projectsData.projects
-            .filter((p: Project) => !EXCLUDED_PROJECTS.includes(p.name))
-            .sort((a: Project, b: Project) => (b.updatedAt || '').localeCompare(a.updatedAt || ''))
-          setProjects(curated.slice(0, 6))
+          const all: Project[] = projectsData.projects
+          const curated = all.filter(
+            (p) => p.featured && p.status !== 'Archived' && p.status !== 'Fork'
+          )
+          setProjects(
+            curated.length >= 3
+              ? curated
+              : all.filter((p) => p.status === 'Active').slice(0, 6)
+          )
         }
 
         if (skillsData) {
