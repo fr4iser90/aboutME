@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import FloatingHero from '../components/FloatingHero'
+import HeroSection from '../components/HeroSection'
 import ProjectCard from '../components/ProjectCard'
 import SkillCard from '../components/SkillCard'
 import ContactSection from '../components/ContactSection'
@@ -13,7 +13,6 @@ import AboutMeSection from '../components/AboutMeSection'
 import AboutMeModal from '../components/AboutMeModal'
 import BlogSection from '../components/BlogSection'
 import SkillsTimeline from '../components/SkillsTimeline'
-import ThemeSwitcher from '../components/ThemeSwitcher'
 import YearOverviewModal from '../components/YearOverviewModal'
 import ProjectModal from '../components/ProjectModal'
 import BlogModal from '../components/BlogModal'
@@ -310,11 +309,8 @@ export default function Home() {
 
   return (
     <div className="min-h-screen text-white">
-      {/* Theme Switcher */}
-      {config?.features.theme.enabled && <ThemeSwitcher />}
-
-      {/* Floating Hero */}
-      {userData && <FloatingHero userData={userData} />}
+      {/* Hero */}
+      <HeroSection userData={userData} />
 
       {/* About Me Section */}
       {config?.features.aboutMe.enabled && userData?.aboutMe && userData && (

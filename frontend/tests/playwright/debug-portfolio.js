@@ -25,17 +25,6 @@ async function debugPortfolio() {
     const heroTextExists = await heroText.isVisible();
     console.log(`   Hero Title visible: ${heroTextExists ? '✅' : '❌'}`);
     
-    // Check Floating Hero specifically
-    const floatingHero = page.locator('.fixed.top-8.left-8');
-    const floatingVisible = await floatingHero.isVisible();
-    const floatingSize = await floatingHero.boundingBox();
-    
-    console.log(`   Floating Hero visible: ${floatingVisible ? '✅' : '❌'}`);
-    if (floatingSize) {
-      console.log(`   Floating Hero size: ${Math.round(floatingSize.width)}x${Math.round(floatingSize.height)}px`);
-      console.log(`   Expected: ~256px width, got: ${Math.round(floatingSize.width)}px`);
-    }
-    
     // Check Projects Grid
     console.log('\n📦 Checking Projects Grid...');
     const projectsSection = await page.locator('#projects');

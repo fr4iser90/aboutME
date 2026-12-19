@@ -6,8 +6,8 @@ import Header from '../components/Header'
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
-  title: 'Patrick B. - Portfolio',
-  description: 'Just another fucking vibecoder',
+  title: 'Patrick B. — Portfolio',
+  description: 'Homelab, NixOS, Automation & Software-Projekte — Portfolio von Patrick B.',
 }
 
 export default function RootLayout({
