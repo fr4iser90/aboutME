@@ -39,6 +39,7 @@ export class FakeFileSystem {
   private terminalCredentials: TerminalCredentials
   private puzzleGenerator: PuzzleContentGenerator
   private hiddenFileSystem: HiddenFileSystemManager
+  private aboutCache: string | null = null
 
   constructor(currentUser: string = '', terminalCredentials: TerminalCredentials) {
     this.currentUser = currentUser
@@ -322,9 +323,29 @@ export class FakeFileSystem {
       return { success: false, error: `cat: ${cleanPath}: No such file or directory` }
     }
 
+    // Die versteckte about-Datei spiegelt den Website-Text (gleiche Quelle: user.json)
+    if (fileName === '.about.md') {
+      return { success: true, content: await this.loadAboutText() }
+    }
+
     // Generate realistic content based on file name
     const content = this.generateFileContent(fileName, targetPath)
     return { success: true, content }
+  }
+
+  private async loadAboutText(): Promise<string> {
+    if (this.aboutCache !== null) return this.aboutCache
+    const fallback = '# about\n\n(keine about-Daten gefunden)'
+    let text: string = fallback
+    try {
+      const response = await fetch('/data/user.json')
+      const data = await response.json()
+      text = data?.aboutMe?.content ?? fallback
+    } catch {
+      text = fallback
+    }
+    this.aboutCache = text
+    return text
   }
 
   // Check if file exists in OS structure

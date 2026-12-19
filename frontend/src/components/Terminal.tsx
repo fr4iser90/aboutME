@@ -44,6 +44,11 @@ export default function Terminal({ userData, isOpen, onClose }: TerminalProps) {
   const [suggestionPosition, setSuggestionPosition] = useState<number>(0)
   const [terminalCredentials, setTerminalCredentials] = useState<TerminalCredentials | null>(null)
   const inputRef = useRef<HTMLInputElement>(null)
+  // Ein Restore darf eine frisch eingerichtete, bereits aktive Session nie überschreiben
+  const isLoggedInRef = useRef(false)
+  useEffect(() => {
+    isLoggedInRef.current = isLoggedIn
+  }, [isLoggedIn])
   const cursorRef = useRef<HTMLSpanElement>(null)
 
   // Load terminal credentials on component mount
@@ -128,7 +133,7 @@ export default function Terminal({ userData, isOpen, onClose }: TerminalProps) {
       console.log('Checking for active session...')
       
   // Check if user has an active session
-  if (terminalCache.hasActiveSession(userId)) {
+  if (terminalCache.hasActiveSession(userId) && !isLoggedInRef.current) {
     console.log('✅ Found active session, restoring...')
     // Restore existing session
     restoreSession(userId)
@@ -159,7 +164,7 @@ export default function Terminal({ userData, isOpen, onClose }: TerminalProps) {
       console.log('User ID:', userId)
       
       // Check if user has an active session (for page refresh)
-      if (terminalCache.hasActiveSession(userId)) {
+      if (terminalCache.hasActiveSession(userId) && !isLoggedInRef.current) {
         console.log('✅ Found active session on mount, restoring...')
         // Restore existing session
         restoreSession(userId)
@@ -176,7 +181,7 @@ export default function Terminal({ userData, isOpen, onClose }: TerminalProps) {
       
       // Always check for session when terminal opens
       setTimeout(() => {
-        if (terminalCache.hasActiveSession(userId)) {
+        if (terminalCache.hasActiveSession(userId) && !isLoggedInRef.current) {
           console.log('✅ Found active session on force check, restoring...')
           restoreSession(userId)
         }
@@ -339,6 +344,7 @@ export default function Terminal({ userData, isOpen, onClose }: TerminalProps) {
     
     // Then add content after animation starts (400ms = animation duration)
     setTimeout(() => {
+      if (isLoggedInRef.current) return // keine laufende Session zwischenzeitlich überschreiben
       setTerminalOutput(welcomeLines.map(content => ({
         type: 'output' as const,
         content,
@@ -351,7 +357,7 @@ export default function Terminal({ userData, isOpen, onClose }: TerminalProps) {
 
   // Initialize terminal when opened
   useEffect(() => {
-    if (isOpen && terminalOutput.length === 0 && !isRestoringSession) {
+    if (isOpen && terminalOutput.length === 0 && !isRestoringSession && !isLoggedIn) {
       initializeNewTerminal()
     }
   }, [isOpen, terminalCredentials, isRestoringSession])

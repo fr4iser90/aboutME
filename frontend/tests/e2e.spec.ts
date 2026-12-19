@@ -50,6 +50,14 @@ test('terminal-gimmick: versteckt, Login am emulierten NixOS-System', async ({ p
   await inp.fill(cred.password)
   await inp.press('Enter')
   await expect(page.locator('.terminal-output')).toContainText(`@${cred.hostname}`, { timeout: 8000 })
+  // versteckte about-Datei spiegelt den Website-Text
+  await inp.fill('cat .about.md')
+  await inp.press('Enter')
+  await expect(page.locator('.terminal-output')).toContainText('Krankenpfleger', { timeout: 8000 })
+  // ps -a spiegelt die echten Services aus services.json
+  await inp.fill('ps -a')
+  await inp.press('Enter')
+  await expect(page.locator('.terminal-output')).toContainText('onpremai-gateway', { timeout: 8000 })
   await page.locator('.terminal-close-btn').click()
   await expect(page.locator('.terminal')).toBeHidden()
 })

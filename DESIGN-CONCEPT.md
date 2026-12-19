@@ -96,11 +96,14 @@ Bewusst **nicht** nachgebaut: das Terminal-Fenster der Referenz (User-Entscheidu
 - Inhalt bleibt die originalgetreue NixOS-Emulation (Login via `.env`,
   fakeFilesystem, Puzzles, Permissions) — sie spiegelt die reale Umgebung und
   braucht deshalb weder CTF-Text noch Teaser
-- Was evtl. noch rein kann (optional, nichts davon Pflicht):
-  1. versteckte Datei im fake FS, die den About-Text aus `content/about_ger.md`
-     spiegelt (`cat about.md`) — Website und Terminal erzählen dieselbe Geschichte
-  2. ein `ps`-/`top`-Auszug, der die echten Services aus `services.json` spiegelt
-  3. sonst: so lassen — als Spiegel der Real-Umgebung ist die Emulation komplett
+- Optionale Inhalte (1 + 2 implementiert 19.12.2026):
+  1. versteckte Datei `.about.md` im fake FS, die den About-Text aus `user.json`
+     spiegelt (`cat .about.md`) — Website und Terminal erzählen dieselbe Geschichte
+  2. `ps`/`top` spiegeln die echten Services aus `services.json`
+     (Prozessname + Domain als args) — das Terminal ist ein Spiegel der Real-Umgebung
+  - Die FS-Struktur liegt in `fake-os-structure.json`; die Datei ist maschinenspezifisch
+    und laut `.gitignore` bewusst lokal (wie terminal-user-info.json). Ein frischer
+    Clone startet deshalb ohne FS-Struktur; Deploy läuft aus dem Worktree.
 
 ### 3.7 Bild-Konventionen — wo du Fotos addest (implementiert 19.12.2026)
 - Quelle: `content/data/` — gitignored, deine Originale bleiben privat

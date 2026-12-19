@@ -24,6 +24,37 @@ interface Process {
   state: 'R' | 'S' | 'D' | 'Z' | 'T'
 }
 
+interface ServiceLite {
+  id: string
+  name: string
+  domain: string | null
+  status: string
+}
+
+// Spiegel der Real-Umgebung: ps/top zeigen die echten Services aus services.json
+let servicesCache: ServiceLite[] | null = null
+async function loadServices(): Promise<ServiceLite[]> {
+  if (servicesCache) return servicesCache
+  let services: ServiceLite[] = []
+  try {
+    const response = await fetch('/data/services.json')
+    const data = await response.json()
+    services = data?.services ?? []
+  } catch {
+    services = []
+  }
+  servicesCache = services
+  return services
+}
+
+// "-u root" oder "-u=root"; ohne Flag => undefined (nicht das erste Argument)
+function flagValue(args: string[], prefix: string): string | undefined {
+  const inline = args.find(arg => arg.startsWith(`${prefix}=`))
+  if (inline) return inline.split('=')[1]
+  const idx = args.findIndex(arg => arg.startsWith(prefix))
+  return idx >= 0 && idx + 1 < args.length ? args[idx + 1] : undefined
+}
+
 /**
  * ps command - list running processes
  * Usage: ps [options]
@@ -54,13 +85,11 @@ Examples:
   }
 
   const showAll = args.includes('-a') || args.includes('--all')
-  const userFilter = args.find(arg => arg.startsWith('-u'))?.split('=')[1] || 
-                    args[args.findIndex(arg => arg.startsWith('-u')) + 1]
-  const pidFilter = args.find(arg => arg.startsWith('-p'))?.split('=')[1] || 
-                   args[args.findIndex(arg => arg.startsWith('-p')) + 1]
+  const userFilter = flagValue(args, '-u')
+  const pidFilter = flagValue(args, '-p')
 
   // Generate simulated processes
-  const processes = generateSimulatedProcesses(context.userName)
+  const processes = await generateSimulatedProcesses(context.userName)
 
   // Filter processes
   let filteredProcesses = processes
@@ -178,14 +207,12 @@ Examples:
     }
   }
 
-  const iterations = args.find(arg => arg.startsWith('-n'))?.split('=')[1] || 
-                    args[args.findIndex(arg => arg.startsWith('-n')) + 1] || '1'
-  const userFilter = args.find(arg => arg.startsWith('-u'))?.split('=')[1] || 
-                    args[args.findIndex(arg => arg.startsWith('-u')) + 1]
+  const iterations = flagValue(args, '-n') || '1'
+  const userFilter = flagValue(args, '-u')
 
   // Generate system info and processes
   const systemInfo = generateSystemInfo()
-  const processes = generateSimulatedProcesses(context.userName)
+  const processes = await generateSimulatedProcesses(context.userName)
 
   // Filter processes
   let filteredProcesses = processes
@@ -310,7 +337,7 @@ Examples:
 
 // Helper functions
 
-function generateSimulatedProcesses(currentUser: string): Process[] {
+async function generateSimulatedProcesses(currentUser: string): Promise<Process[]> {
   const processes: Process[] = [
     {
       pid: 1,
@@ -363,6 +390,20 @@ function generateSimulatedProcesses(currentUser: string): Process[] {
       state: 'S'
     }
   ]
+
+  const services = await loadServices()
+  services.forEach((s, i) => {
+    processes.push({
+      pid: 3000 + i * 137,
+      user: 'root',
+      cpu: 2.4 - i * 0.3,
+      mem: 1.4 + i * 0.4,
+      command: s.name.toLowerCase().replace(/\s+/g, '-'),
+      args: [s.domain ?? 'internal'],
+      startTime: '00:00:0' + (i + 2),
+      state: 'S'
+    })
+  })
 
   return processes
 }
@@ -447,7 +488,8 @@ function formatPsOutput(processes: Process[], noHeaders: boolean): string {
   }
   
   for (const proc of processes) {
-    const line = `${proc.pid.toString().padStart(8)} ${proc.user.padEnd(8)} ${proc.cpu.toFixed(1).padStart(5)} ${proc.mem.toFixed(1).padStart(5)} ${proc.command}`
+    const cmd = proc.args.length ? `${proc.command} ${proc.args.join(' ')}` : proc.command
+    const line = `${proc.pid.toString().padStart(8)} ${proc.user.padEnd(8)} ${proc.cpu.toFixed(1).padStart(5)} ${proc.mem.toFixed(1).padStart(5)} ${cmd}`
     lines.push(line)
   }
   
