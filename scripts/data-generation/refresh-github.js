@@ -15,6 +15,7 @@ const FEATURED = new Set([
   'ShiftPlanConverter',
   'NoServerConvert',
   'NCC-Stacks',
+  'OnPrem-AI-Gateway',
 ])
 
 const CATEGORY_RULES = [
@@ -36,10 +37,48 @@ async function getJSON(url) {
 function aboutMe() {
   try {
     const content = fs.readFileSync(ABOUT_MD, 'utf8')
-    return { content, frontmatter: {}, lastModified: fs.statSync(ABOUT_MD).mtime.toISOString() }
+    const aboutEn = fs.readFileSync(path.join(__dirname, '../../content/about.md'), 'utf8')
+    return { content, aboutEn, frontmatter: {}, lastModified: fs.statSync(ABOUT_MD).mtime.toISOString() }
   } catch {
     return undefined
   }
+}
+
+// content/blog/*.md → stories.json (Frontmatter + Body), das ist das CMS.
+function stories() {
+  const dir = path.join(__dirname, '../../content/blog')
+  if (!fs.existsSync(dir)) return []
+  return fs
+    .readdirSync(dir)
+    .filter((f) => f.endsWith('.md'))
+    .map((f) => {
+      const raw = fs.readFileSync(path.join(dir, f), 'utf8')
+      const m = raw.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/)
+      const meta = {}
+      let body = raw
+      if (m) {
+        body = m[2]
+        for (const line of m[1].split('\n')) {
+          const kv = line.match(/^(\w+):\s*(.*)$/)
+          if (!kv) continue
+          let v = kv[2].trim()
+          if (v.startsWith('"') && v.endsWith('"')) v = v.slice(1, -1)
+          else if (v.startsWith('[')) v = v.slice(1, -1).split(',').map((s) => s.trim().replace(/^"|"$/g, '')).filter(Boolean)
+          meta[kv[1]] = v
+        }
+      }
+      return {
+        slug: f.replace(/\.md$/, ''),
+        title: meta.title || f,
+        date: meta.date || '',
+        category: meta.category || '',
+        tags: meta.tags || [],
+        featured: meta.featured === true || meta.featured === 'true',
+        excerpt: meta.excerpt || body.slice(0, 160),
+        content: body.trim(),
+      }
+    })
+    .sort((a, b) => (b.date || '').localeCompare(a.date || ''))
 }
 
 async function main() {
@@ -97,9 +136,24 @@ async function main() {
     createdAt: r.created_at,
     updatedAt: r.pushed_at,
   }))
+  const active = projects.filter((p) => p.status === 'Active').length
   fs.writeFileSync(
     path.join(DATA, 'projects.json'),
-    JSON.stringify({ projects, lastUpdated: new Date().toISOString() }, null, 2) + '\n'
+    JSON.stringify(
+      {
+        projects,
+        lastUpdated: new Date().toISOString(),
+        summary: { own: projects.length, active, archived: projects.length - active, forks: repos.length - mine.length },
+      },
+      null,
+      2
+    ) + '\n'
+  )
+
+  const storyList = stories()
+  fs.writeFileSync(
+    path.join(DATA, 'stories.json'),
+    JSON.stringify({ stories: storyList, lastUpdated: new Date().toISOString() }, null, 2) + '\n'
   )
 
   // skills.json — aus den eigenen Repos abgeleitet
@@ -170,6 +224,7 @@ async function main() {
   console.log(`✓ projects.json: ${projects.length} eigene Repos, featured: ${projects.filter((p) => p.featured).map((p) => p.name).join(', ')}`)
   console.log(`✓ skills.json: ${languages.length} Sprachen (${languages.slice(0, 4).map((l) => l.name).join(', ')}…)`)
   console.log(`✓ timeline.json: Jahre ${timeline.map((t) => t.year).join(', ')}`)
+  console.log(`✓ stories.json: ${storyList.length} Journal-Einträge aus content/blog/`)
 }
 
 main().catch((e) => {

@@ -9,6 +9,10 @@ frontend/public/data/fake-os-structure.json
 frontend/public/data/nixos-rebuild.json
 frontend/public/data/project-details/
 
+# Playwright
+test-results/
+playwright-report/
+
 # Dependencies
 node_modules/
 .pnp/

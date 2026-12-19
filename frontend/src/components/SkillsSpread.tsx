@@ -1,0 +1,59 @@
+import type { SkillsData, TimelineEntry } from '@/lib/schemas'
+
+export default function SkillsSpread({ skills, timeline }: { skills: SkillsData; timeline: TimelineEntry[] }) {
+  const langs = skills.languages.slice(0, 8)
+  return (
+    <section className="spread light" id="skills">
+      <div className="wrap">
+        <div className="spread-grid">
+          <div data-reveal>
+            <p className="kicker">
+              <b>04</b> — werkzeug & sprachen
+            </p>
+            <h2 className="disp" style={{ fontSize: 'clamp(34px,4.4vw,58px)' }}>
+              Skills, <span className="outline">gemessen</span>
+            </h2>
+            <div className="tapes">
+              {langs.map((l) => (
+                <span className="tape" key={l.name}>
+                  {l.name}
+                  <span className="lv">
+                    {l.level} · {l.count} repo{l.count === 1 ? '' : 's'}
+                  </span>
+                </span>
+              ))}
+              {skills.tools.map((t) => (
+                <span className="tape acc" key={t.name}>
+                  {t.name}
+                  <span className="lv">{t.level}</span>
+                </span>
+              ))}
+            </div>
+            <p className="spread-note">keine Balken, keine Prozentkreise — nur abgeleitete real use.</p>
+          </div>
+          <div className="film" data-reveal>
+            {timeline
+              .slice()
+              .reverse()
+              .map((t) => (
+                <div key={t.year}>
+                  <div className="yr">{t.year}</div>
+                  <div className="ln">
+                    {t.projects} projects · ★{t.totalStars} · {t.languages.slice(0, 3).join(', ')}
+                  </div>
+                  <ul>
+                    {t.milestones.map((m) => (
+                      <li key={m.project}>
+                        <b>{m.project}</b>
+                        {m.stars > 0 ? ` · ★${m.stars}` : ''}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}

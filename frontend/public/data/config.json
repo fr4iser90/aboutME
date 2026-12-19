@@ -1,0 +1,10 @@
+{
+  "features": {
+    "projects": true,
+    "skills": true,
+    "aboutMe": true,
+    "blog": true,
+    "contact": true,
+    "terminal": true
+  }
+}

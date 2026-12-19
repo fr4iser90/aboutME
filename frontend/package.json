@@ -1,0 +1,31 @@
+{
+  "name": "aboutme-frontend",
+  "private": true,
+  "packageManager": "pnpm@11.27.0",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build --webpack",
+    "start": "next start",
+    "generate": "node ../scripts/data-generation/refresh-github.js",
+    "probe": "node ../scripts/data-generation/probe-server.js",
+    "update": "bash ../scripts/refresh.sh",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "gsap": "3.15.1",
+    "zod": "4.6.7",
+    "next-mdx-remote": "6.0.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.57.0",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5"
+  }
+}

@@ -5,7 +5,14 @@ const { execFileSync } = require('child_process')
 const fs = require('fs')
 const path = require('path')
 
-const HOST = process.env.PORTFOLIO_SERVER || 'docker@192.168.178.33'
+// Host NUR aus Env — kein Default, damit keine Infra-Daten im Repo landen.
+// Aufruf: PORTFOLIO_SERVER=user@host npm run probe  (oder PORTFOLIO_SERVER in .env, ist gitignored)
+const HOST = process.env.PORTFOLIO_SERVER
+if (!HOST) {
+  console.error('FEHLER: PORTFOLIO_SERVER ist nicht gesetzt (Format: user@host).')
+  console.error('Beispiel: PORTFOLIO_SERVER=du@dein-server npm run probe')
+  process.exit(1)
+}
 const SERVICES_FILE = path.join(__dirname, '../../frontend/public/data/services.json')
 
 // Service-ID -> Container-Präfixe auf dem Server
