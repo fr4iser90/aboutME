@@ -6,7 +6,7 @@ export default function Journal({ stories }: { stories: Story[] }) {
       <div className="wrap">
         <div className="sec-head" data-reveal>
           <h2 className="disp t">
-            Journal <span className="outline">&amp; notizen</span>
+            Journal <span className="accword">&amp; notizen</span>
           </h2>
           <span className="n">06 — aus dem archiv geschrieben</span>
         </div>

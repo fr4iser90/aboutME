@@ -63,7 +63,9 @@ export default function Page() {
         {cfg.contact && <Contact github={github} />}
       </main>
       <ScrollReveal />
-      {cfg.terminal && <TerminalGate />}
+      {cfg.terminal && (
+        <TerminalGate userData={{ name: user.name, username: user.username }} />
+      )}
     </>
   )
 }

@@ -6,7 +6,7 @@ export default function Contact({ github }: { github: string }) {
           <b>06</b> — kontakt
         </p>
         <h2 className="disp" style={{ fontSize: 'clamp(38px,5vw,64px)' }} data-reveal>
-          Sag <span className="outline">hallo</span>
+          Sag <span className="accword-i">hallo</span>
         </h2>
         <div className="ticket" data-reveal>
           <div className="main">

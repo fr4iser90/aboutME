@@ -9,7 +9,7 @@ export default function Hero({ user }: { user: { followers: number; publicRepos:
             </p>
             <h1 className="disp hero-name">
               Patrick
-              <span className="l2 outline">B.</span>
+              <span className="l2 blockword">B.</span>
             </h1>
             <p className="hero-tag">homelab, code &amp; co. — alles selbst gebaut.</p>
             <div className="hero-links">
@@ -46,6 +46,11 @@ export default function Hero({ user }: { user: { followers: number; publicRepos:
             </div>
           </div>
         </div>
+      </div>
+      <div className="marquee" aria-hidden="true">
+        <span className="inner">
+          nixos · docker · github · self-hosted · automation · nixos · docker · github · self-hosted · automation · nixos · docker · github · self-hosted · automation · nixos · docker · github · self-hosted · automation ·&nbsp; nixos · docker · github · self-hosted · automation · nixos · docker · github · self-hosted · automation · nixos · docker · github · self-hosted · automation · nixos · docker · github · self-hosted · automation ·&nbsp;
+        </span>
       </div>
     </section>
   )

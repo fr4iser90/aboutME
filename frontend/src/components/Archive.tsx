@@ -29,7 +29,7 @@ export default function Archive({
       <div className="wrap">
         <div className="sec-head" data-reveal>
           <h2 className="disp t">
-            Project <span className="outline">Archive</span>
+            Project <span className="accword">Archive</span>
           </h2>
           <span className="n">03 — {summary.own} eigene repos</span>
         </div>

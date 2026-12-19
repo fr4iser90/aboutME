@@ -2,15 +2,21 @@
 
 import { useEffect, useRef, useState } from 'react'
 import Terminal from './Terminal'
+import { initTerminalHints, stopTerminalHints } from '@/lib/terminalHint'
 
-export default function TerminalGate() {
+export default function TerminalGate({ userData }: { userData: { name: string; username: string } | null }) {
   const [open, setOpen] = useState(false)
   const btnRef = useRef<HTMLButtonElement>(null)
 
-  // Hint-Glow: das Gimmick soll gefunden werden können, ohne laut zu sein.
+  // Hint-System wie in der alten Version: dezenter Glow auf dem Footer-Button
   useEffect(() => {
-    const t = setTimeout(() => btnRef.current?.classList.add('terminal-hint-glow'), 12000)
-    return () => clearTimeout(t)
+    initTerminalHints({
+      initialDelay: 60000,
+      repeatInterval: 180000,
+      animationDuration: 2000,
+      maxHints: 3,
+    })
+    return () => stopTerminalHints()
   }, [])
 
   return (
@@ -33,7 +39,7 @@ export default function TerminalGate() {
           </span>
         </div>
       </footer>
-      <Terminal open={open} onClose={() => setOpen(false)} />
+      <Terminal userData={userData} isOpen={open} onClose={() => setOpen(false)} />
     </>
   )
 }

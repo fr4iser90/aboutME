@@ -12,7 +12,7 @@ export default function Rack({ services, updated }: { services: Service[]; updat
       <div className="wrap">
         <div className="sec-head" data-reveal>
           <h2 className="disp t">
-            Was ich <span className="outline">betreibe</span>
+            Was ich <span className="accword">betreibe</span>
           </h2>
           <span className="n">02 — live auf core</span>
         </div>

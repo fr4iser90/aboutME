@@ -21,28 +21,25 @@ test('keine wiederholten Medien: genau 1x note, 1x polaroid, 1x stamp, 1x ticket
   await expect(page.locator('.rack')).toHaveCount(1)
 })
 
-test('terminal-gimmick: versteckt, per ghost erreichbar, CTF complete', async ({ page }) => {
+test('terminal-gimmick: versteckt, Login am emulierten NixOS-System', async ({ page }) => {
+  const cred = JSON.parse(
+    (await import('node:fs')).readFileSync('public/data/terminal-user-info.json', 'utf8')
+  )
   await page.goto('/')
   const ghost = page.locator('.footer-terminal-btn')
   await expect(ghost).toBeAttached()
   await ghost.scrollIntoViewIfNeeded()
   await ghost.click()
-  await expect(page.locator('.term')).toBeVisible()
-  const inp = page.locator('.term-in input')
-  const type = async (cmd: string) => {
-    await inp.fill(cmd)
-    await inp.press('Enter')
-  }
-  await type('ls -a')
-  await expect(page.locator('.term-out')).toContainText('.archive')
-  await type('cat .archive/key.txt')
-  await expect(page.locator('.term-out')).toContainText('sudo passwort')
-  await type('sudo cat /root/flag.txt')
-  await expect(page.locator('.term-out')).toContainText('passwort für')
-  await type('nixos')
-  await expect(page.locator('.term-out')).toContainText('CTF{')
-  await page.keyboard.press('Escape')
-  await expect(page.locator('.term')).toBeHidden()
+  await expect(page.locator('.terminal-output')).toContainText(`${cred.hostname} login`, { timeout: 8000 })
+  const inp = page.locator('.terminal-input-inside-field')
+  await inp.fill(cred.username)
+  await inp.press('Enter')
+  await expect(page.locator('.terminal-output')).toContainText('Password:', { timeout: 8000 })
+  await inp.fill(cred.password)
+  await inp.press('Enter')
+  await expect(page.locator('.terminal-output')).toContainText(`@${cred.hostname}`, { timeout: 8000 })
+  await page.locator('.terminal-close-btn').click()
+  await expect(page.locator('.terminal')).toBeHidden()
 })
 
 test('about + journal: MDX aus content/ gerendert', async ({ page }) => {

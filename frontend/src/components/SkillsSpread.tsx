@@ -3,7 +3,7 @@ import type { SkillsData, TimelineEntry } from '@/lib/schemas'
 export default function SkillsSpread({ skills, timeline }: { skills: SkillsData; timeline: TimelineEntry[] }) {
   const langs = skills.languages.slice(0, 8)
   return (
-    <section className="spread light" id="skills">
+    <section className="spread" id="skills">
       <div className="wrap">
         <div className="spread-grid">
           <div data-reveal>
@@ -11,7 +11,7 @@ export default function SkillsSpread({ skills, timeline }: { skills: SkillsData;
               <b>04</b> — werkzeug & sprachen
             </p>
             <h2 className="disp" style={{ fontSize: 'clamp(34px,4.4vw,58px)' }}>
-              Skills, <span className="outline">gemessen</span>
+              Skills, <span className="accword-i">gemessen</span>
             </h2>
             <div className="tapes">
               {langs.map((l) => (
