@@ -1,11 +1,7 @@
 interface UserData {
   username: string
   name: string
-  bio: string
-  avatar: string
   location: string
-  followers: number
-  publicRepos: number
 }
 
 interface ContactSectionProps {
@@ -16,35 +12,39 @@ export default function ContactSection({ userData }: ContactSectionProps) {
   if (!userData) return null
 
   return (
-    <section id="contact" className="py-32 px-8 mt-20">
-      <div className="max-w-6xl mx-auto text-center">
-        <div className="hero-glass">
-          <h2 className="text-5xl font-bold mb-12 neon-text">
-            Let's Connect
-          </h2>
-          
-          <p className="text-2xl text-gray-200 mb-20 leading-relaxed">
-            Ready to build something together?
-          </p>
-          
-          <div className="flex justify-center space-x-12">
-            <a 
-              href={`https://github.com/${userData.username}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-neon text-xl px-12 py-6"
-            >
-              GitHub
-            </a>
-            <a 
-              href="mailto:contact@example.com"
-              className="btn-neon text-xl px-12 py-6"
-            >
-              Email
-            </a>
-          </div>
-        </div>
+    <div
+      className="paper taped"
+      style={{
+        '--rot': '-0.6deg',
+        maxWidth: 560,
+        margin: '0 auto',
+        padding: '34px 30px',
+        textAlign: 'center',
+      } as React.CSSProperties}
+    >
+      <p className="ff-hand" style={{ fontSize: '1.3rem', color: 'var(--paper-mu)' }}>
+        interests? —
+      </p>
+      <h3 className="ff-display" style={{ fontSize: '1.7rem', fontWeight: 700, margin: '4px 0 10px' }}>
+        Sag Hallo.
+      </h3>
+      <p style={{ fontSize: '0.85rem', color: 'var(--paper-mu)' }}>
+        Ob Projekt, Feedback oder einfach Grüezi — mein Postfach ist offen.
+      </p>
+
+      <div className="flex justify-center gap-3 mt-6 flex-wrap">
+        <a
+          href={`https://github.com/${userData.username}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn btn--stamp"
+        >
+          GitHub ↗
+        </a>
+        <a href="mailto:contact@fr4iser.com" className="btn btn--ink">
+          Email
+        </a>
       </div>
-    </section>
+    </div>
   )
 }

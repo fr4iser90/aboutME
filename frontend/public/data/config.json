@@ -50,7 +50,7 @@
       "profileImage": ""
     },
     "blog": {
-      "enabled": true,
+      "enabled": false,
       "markdownDir": "./content/blog/",
       "postFormat": "markdown",
       "showExcerpts": true,
@@ -59,7 +59,7 @@
       "tags": true
     },
     "contact": {
-      "enabled": false,
+      "enabled": true,
       "service": "netlify",
       "endpoint": "",
       "fields": {

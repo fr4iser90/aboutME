@@ -1,0 +1,51 @@
+{
+  "updated": "2026-12-19",
+  "source": "Core homelab — docker compose stack + NixOS",
+  "services": [
+    {
+      "id": "ncc",
+      "name": "NixOS Control Center",
+      "description": "Central control plane for all my NixOS machines: reproducible configs, hardware detection, server and desktop setups.",
+      "status": "internal",
+      "url": null,
+      "github": "https://github.com/fr4iser90/NixOSControlCenter",
+      "stack": ["NixOS", "TypeScript"]
+    },
+    {
+      "id": "simpleseccheck",
+      "name": "SimpleSecCheck",
+      "description": "Self-hosted security scanning stack with scanner, worker, API and frontend — containerized on Docker with Postgres and Redis.",
+      "status": "running",
+      "url": "https://ssc.fr4iser.com",
+      "github": "https://github.com/fr4iser90/SimpleSecCheck",
+      "stack": ["Docker", "PostgreSQL", "Redis"]
+    },
+    {
+      "id": "onpremai",
+      "name": "Onpremai",
+      "description": "On-premise API and auth services for my self-hosted stack — independent of any cloud provider.",
+      "status": "running",
+      "url": null,
+      "github": null,
+      "stack": ["Docker", "Nginx"]
+    },
+    {
+      "id": "shiftplan",
+      "name": "ShiftPlan",
+      "description": "Shift planner for my nurse rota — mobile app plus self-hosted backend.",
+      "status": "running",
+      "url": "https://shift.fr4iser.com",
+      "github": "https://github.com/fr4iser90/ShiftPlanConverter",
+      "stack": ["Vue", "Nginx"]
+    },
+    {
+      "id": "noserverconvert",
+      "name": "NoServerConvert",
+      "description": "File conversion utility (images, audio, video) served from the homelab.",
+      "status": "running",
+      "url": "https://convert.fr4iser.com",
+      "github": "https://github.com/fr4iser90/NoServerConvert",
+      "stack": ["Docker"]
+    }
+  ]
+}

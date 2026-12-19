@@ -2,20 +2,18 @@
 
 import { useEffect, useState } from 'react'
 import HeroSection from '../components/HeroSection'
+import ServicesSection from '../components/ServicesSection'
 import ProjectCard from '../components/ProjectCard'
 import SkillCard from '../components/SkillCard'
 import ContactSection from '../components/ContactSection'
 import Footer from '../components/Footer'
-import Header from '../components/Header'
 import Terminal from '../components/Terminal'
 import TerminalSection from '../components/TerminalSection'
 import AboutMeSection from '../components/AboutMeSection'
 import AboutMeModal from '../components/AboutMeModal'
-import BlogSection from '../components/BlogSection'
 import SkillsTimeline from '../components/SkillsTimeline'
 import YearOverviewModal from '../components/YearOverviewModal'
 import ProjectModal from '../components/ProjectModal'
-import BlogModal from '../components/BlogModal'
 import { initTerminalHints } from '../lib/terminalHint'
 
 interface UserData {
@@ -59,6 +57,7 @@ interface Project {
   tags: string[]
   longDescription?: string
   screenshots?: string[]
+  updatedAt?: string
 }
 
 interface Skill {
@@ -67,21 +66,7 @@ interface Skill {
   level: string
   category: string
   icon: string
-}
-
-interface BlogPost {
-  id: string
-  title: string
-  excerpt: string
-  content: string
-  publishedAt: string
-  author: string
-  category: string
-  tags: string[]
-  featured: boolean
-  slug: string
-  readingTime: number
-  image?: string
+  percentage?: number
 }
 
 interface TimelineEntry {
@@ -91,7 +76,6 @@ interface TimelineEntry {
   frameworks: string[]
   totalStars: number
   totalCodeLines?: number
-  codeLinesByLanguage?: { [language: string]: number }
   milestones: Array<{
     project: string
     stars: number
@@ -99,178 +83,100 @@ interface TimelineEntry {
   }>
 }
 
+interface Service {
+  id: string
+  name: string
+  description: string
+  status: 'running' | 'internal'
+  url: string | null
+  github: string | null
+  stack: string[]
+}
+
 interface Config {
   features: {
-    projects: {
-      enabled: boolean
-      showFeatured: boolean
-      showAll: boolean
-    }
-    skills: {
-      enabled: boolean
-      showTimeline: boolean
-    }
-    aboutMe: {
-      enabled: boolean
-    }
-    blog: {
-      enabled: boolean
-    }
-    contact: {
-      enabled: boolean
-    }
-    theme: {
-      enabled: boolean
-      defaultTheme: string
-    }
-  }
-  layout: {
-    sections: {
-      order: string[]
-    }
+    projects: { enabled: boolean; showFeatured: boolean; showAll: boolean }
+    skills: { enabled: boolean; showTimeline: boolean }
+    aboutMe: { enabled: boolean }
+    blog: { enabled: boolean }
+    contact: { enabled: boolean }
   }
 }
+
+// Archivierte/veraltete Repos bleiben bewusst weg von der Homepage.
+const EXCLUDED_PROJECTS = ['PIDEA', 'PIDEA-Spark', 'test123']
 
 export default function Home() {
   const [userData, setUserData] = useState<UserData | null>(null)
   const [projects, setProjects] = useState<Project[]>([])
-  const [allProjects, setAllProjects] = useState<Project[]>([])
   const [skills, setSkills] = useState<Skill[]>([])
-  const [blogPosts, setBlogPosts] = useState<BlogPost[]>([])
+  const [services, setServices] = useState<Service[]>([])
   const [timeline, setTimeline] = useState<TimelineEntry[]>([])
   const [config, setConfig] = useState<Config | null>(null)
   const [loading, setLoading] = useState(true)
-  const [currentView, setCurrentView] = useState<'featured' | 'all'>('featured')
-  
+
   // Modal State
-  const [selectedYear, setSelectedYear] = useState<TimelineEntry | null>(null)
   const [isModalOpen, setIsModalOpen] = useState(false)
-  const [selectedPost, setSelectedPost] = useState<BlogPost | null>(null)
-  const [isBlogModalOpen, setIsBlogModalOpen] = useState(false)
+  const [selectedYear, setSelectedYear] = useState<TimelineEntry | null>(null)
   const [selectedProject, setSelectedProject] = useState<Project | null>(null)
   const [isProjectModalOpen, setIsProjectModalOpen] = useState(false)
   const [isAboutMeModalOpen, setIsAboutMeModalOpen] = useState(false)
-  
+
   // Terminal State
   const [isTerminalOpen, setIsTerminalOpen] = useState(false)
-
-  // Modal Handlers
-  const handleYearClick = (yearData: TimelineEntry) => {
-    setSelectedYear(yearData)
-    setIsModalOpen(true)
-  }
-
-  const handleCloseModal = () => {
-    setIsModalOpen(false)
-    setSelectedYear(null)
-  }
-
-  const handlePostClick = (post: BlogPost) => {
-    setSelectedPost(post)
-    setIsBlogModalOpen(true)
-  }
-
-  const handleCloseBlogModal = () => {
-    setIsBlogModalOpen(false)
-    setSelectedPost(null)
-  }
-
-  const handleProjectClick = (project: Project) => {
-    setSelectedProject(project)
-    setIsProjectModalOpen(true)
-  }
-
-  const handleCloseProjectModal = () => {
-    setIsProjectModalOpen(false)
-    setSelectedProject(null)
-  }
-
-  const handleAboutMeClick = () => {
-    setIsAboutMeModalOpen(true)
-  }
-
-  const handleCloseAboutMeModal = () => {
-    setIsAboutMeModalOpen(false)
-  }
-
-  // Terminal Handlers
-  const handleTerminalOpen = () => {
-    setIsTerminalOpen(true)
-  }
-
-  const handleTerminalClose = () => {
-    setIsTerminalOpen(false)
-  }
 
   useEffect(() => {
     const loadData = async () => {
       try {
-        // Lade alle verfügbaren Daten
-        const promises = [
-          fetch('/data/user.json'),
-          fetch('/data/projects.json'),
-          fetch('/data/skills.json'),
-          fetch('/data/config.json')
-        ]
+        const [userRes, projectsRes, skillsRes, configRes, timelineRes, servicesRes] =
+          await Promise.allSettled([
+            fetch('/data/user.json'),
+            fetch('/data/projects.json'),
+            fetch('/data/skills.json'),
+            fetch('/data/config.json'),
+            fetch('/data/timeline.json'),
+            fetch('/data/services.json'),
+          ])
 
-        // Optional: Blog und Timeline
-        try {
-          promises.push(fetch('/data/blog.json'))
-        } catch (e) {
-          // Blog nicht verfügbar
-        }
+        const user = userRes.status === 'fulfilled' ? await userRes.value.json() : null
+        const projectsData = projectsRes.status === 'fulfilled' ? await projectsRes.value.json() : null
+        const skillsData = skillsRes.status === 'fulfilled' ? await skillsRes.value.json() : null
+        const configData = configRes.status === 'fulfilled' ? await configRes.value.json() : null
+        const timelineData = timelineRes.status === 'fulfilled' ? await timelineRes.value.json() : null
+        const servicesData = servicesRes.status === 'fulfilled' ? await servicesRes.value.json() : null
 
-        try {
-          promises.push(fetch('/data/timeline.json'))
-        } catch (e) {
-          // Timeline nicht verfügbar
-        }
-
-        const responses = await Promise.allSettled(promises)
-        
-        const user = responses[0].status === 'fulfilled' ? await responses[0].value.json() : null
-        const projectsData = responses[1].status === 'fulfilled' ? await responses[1].value.json() : null
-        const skillsData = responses[2].status === 'fulfilled' ? await responses[2].value.json() : null
-        const configData = responses[3].status === 'fulfilled' ? await responses[3].value.json() : null
-        const blogData = responses[4]?.status === 'fulfilled' ? await responses[4].value.json() : null
-        const timelineData = responses[5]?.status === 'fulfilled' ? await responses[5].value.json() : null
-
-        // Transform user data
         if (user) {
-          const transformedUser = {
+          setUserData({
             ...user,
             avatar_url: user.avatar || user.avatar_url,
-            public_repos: user.publicRepos || user.public_repos
-          }
-          setUserData(transformedUser)
+            public_repos: user.publicRepos || user.public_repos,
+          })
         }
 
-        // Set projects data
-        if (projectsData) {
-          setAllProjects(projectsData.projects)
-          setProjects(projectsData.projects.filter((p: Project) => p.featured).slice(0, 6))
+        if (projectsData?.projects) {
+          const curated = projectsData.projects
+            .filter((p: Project) => !EXCLUDED_PROJECTS.includes(p.name))
+            .sort((a: Project, b: Project) => (b.updatedAt || '').localeCompare(a.updatedAt || ''))
+          setProjects(curated.slice(0, 6))
         }
 
-        // Set skills data
         if (skillsData) {
-          setSkills([...skillsData.languages, ...skillsData.frameworks, ...skillsData.tools].slice(0, 12))
+          setSkills(
+            [...(skillsData.languages || []), ...(skillsData.frameworks || []), ...(skillsData.tools || [])].slice(0, 12)
+          )
         }
 
-        // Set blog data
-        if (blogData) {
-          setBlogPosts(blogData.posts || [])
+        if (servicesData?.services) {
+          setServices(servicesData.services)
         }
 
-        // Set timeline data
-        if (timelineData) {
-          setTimeline(timelineData.timeline || [])
+        if (timelineData?.timeline) {
+          setTimeline(timelineData.timeline)
         }
 
-        // Set config
         if (configData) {
           setConfig(configData)
         }
-
       } catch (error) {
         console.error('Error loading data:', error)
       } finally {
@@ -281,147 +187,131 @@ export default function Home() {
     loadData()
   }, [])
 
-  // Initialize terminal hints after component mounts
   useEffect(() => {
     if (!loading) {
-      // Initialize terminal hints with custom configuration
       initTerminalHints({
-        initialDelay: 60000, // 1 minute
-        repeatInterval: 180000, // 3 minutes
-        animationDuration: 2000, // 2 seconds
-        maxHints: 3 // Maximum 3 hints
+        initialDelay: 60000,
+        repeatInterval: 180000,
+        animationDuration: 2000,
+        maxHints: 3,
       })
     }
   }, [loading])
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-dark-950">
+      <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
           <div className="loading-spinner mx-auto mb-6"></div>
-          <p className="text-gray-400 loading-dots text-lg">Loading portfolio</p>
+          <p className="font-mono text-sm" style={{ color: 'var(--desk-mu)' }}>
+            opening the archive…
+          </p>
         </div>
       </div>
     )
   }
 
-  const currentProjects = currentView === 'featured' ? projects : allProjects
-
   return (
-    <div className="min-h-screen text-white">
-      {/* Hero */}
+    <div className="min-h-screen">
       <HeroSection userData={userData} />
 
-      {/* About Me Section */}
-      {config?.features.aboutMe.enabled && userData?.aboutMe && userData && (
-        <TerminalSection id="about" title="About Me">
-          <AboutMeSection userData={userData} onAboutMeClick={handleAboutMeClick} />
+      {services.length > 0 && (
+        <TerminalSection
+          id="services"
+          kicker="01 · Services"
+          title="Was ich betreibe"
+          note="live auf Core — Status mit npm run probe aktualisieren"
+        >
+          <ServicesSection services={services} />
         </TerminalSection>
       )}
 
-      {/* Projects Section */}
       {config?.features.projects.enabled && (
-          <TerminalSection id="projects" title="Projects">
-            <div className="flex justify-end items-center mb-8">
-              {config.features.projects.showAll && (
-                <div className="project-filters">
-                  <button
-                    onClick={() => setCurrentView('featured')}
-                    className={`btn-neon project-filters__btn ${currentView === 'featured' ? 'project-filters__btn--active' : ''}`}
-                  >
-                    Featured
-                  </button>
-                  <button
-                    onClick={() => setCurrentView('all')}
-                    className={`btn-neon project-filters__btn ${currentView === 'all' ? 'project-filters__btn--active' : ''}`}
-                  >
-                    All Projects
-                  </button>
-                </div>
-              )}
-            </div>
-            
-            <div className="projects-grid">
-              {currentProjects.map((project) => (
-                <ProjectCard key={project.id} project={project} onDetailsClick={handleProjectClick} />
-              ))}
-            </div>
-          </TerminalSection>
-        )}
-
-        {/* Skills Section */}
-        {config?.features.skills.enabled && (
-          <TerminalSection id="skills" title="Skills & Technologies">
-            <div className="skills-grid mb-8">
-              {skills.map((skill, index) => (
-                <SkillCard key={index} skill={skill} />
-              ))}
-            </div>
-
-            {/* Skills Timeline */}
-            {config.features.skills.showTimeline && timeline.length > 0 && (
-              <SkillsTimeline 
-                timeline={timeline} 
-                skills={skills} 
-                onYearClick={handleYearClick}
+        <TerminalSection
+          id="projects"
+          kicker="02 · Projects"
+          title="Aus dem Archiv"
+          note="die aktuellen Repo-Stände — Archiviertes bleibt im Archiv"
+        >
+          <div className="grid gap-6" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))' }}>
+            {projects.map((project, index) => (
+              <ProjectCard
+                key={project.id}
+                project={project}
+                index={index}
+                onDetailsClick={(p) => {
+                  setSelectedProject(p)
+                  setIsProjectModalOpen(true)
+                }}
               />
-            )}
-          </TerminalSection>
-        )}
+            ))}
+          </div>
+        </TerminalSection>
+      )}
 
-        {/* Blog Section */}
-        {config?.features.blog.enabled && blogPosts.length > 0 && (
-          <TerminalSection id="blog" title="Blog Posts">
-            <BlogSection posts={blogPosts} onPostClick={handlePostClick} />
-          </TerminalSection>
-        )}
+      {config?.features.skills.enabled && (
+        <TerminalSection id="skills" kicker="03 · Skills" title="Werkzeuge & Sprachen">
+          <div className="grid gap-4" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))' }}>
+            {skills.map((skill, index) => (
+              <SkillCard key={skill.name} skill={skill} index={index} />
+            ))}
+          </div>
 
-        {/* Contact Section */}
-        {config?.features.contact.enabled && (
-          <TerminalSection id="contact" title="Contact">
-            <ContactSection userData={userData} />
-          </TerminalSection>
-        )}
+          {config.features.skills.showTimeline && timeline.length > 0 && (
+            <div className="mt-14">
+              <SkillsTimeline
+                timeline={timeline}
+                onYearClick={(yearData) => {
+                  setSelectedYear(yearData)
+                  setIsModalOpen(true)
+                }}
+              />
+            </div>
+          )}
+        </TerminalSection>
+      )}
 
-      {/* Terminal */}
-      <Terminal 
-        userData={userData} 
-        isOpen={isTerminalOpen}
-        onClose={handleTerminalClose}
-      />
+      {config?.features.aboutMe.enabled && userData?.aboutMe && (
+        <TerminalSection id="about" kicker="04 · About" title="Über mich">
+          <AboutMeSection
+            userData={userData}
+            onAboutMeClick={() => setIsAboutMeModalOpen(true)}
+          />
+        </TerminalSection>
+      )}
 
-      {/* Regular Footer */}
-      <Footer 
-        userData={userData} 
-        onTerminalOpen={handleTerminalOpen}
-      />
+      {config?.features.contact.enabled && (
+        <TerminalSection id="contact" kicker="05 · Contact" title="Kontakt">
+          <ContactSection userData={userData} />
+        </TerminalSection>
+      )}
 
-      {/* Year Overview Modal */}
-      <YearOverviewModal 
+      <Terminal userData={userData} isOpen={isTerminalOpen} onClose={() => setIsTerminalOpen(false)} />
+
+      <Footer userData={userData} onTerminalOpen={() => setIsTerminalOpen(true)} />
+
+      <YearOverviewModal
         isOpen={isModalOpen}
-        onClose={handleCloseModal}
+        onClose={() => {
+          setIsModalOpen(false)
+          setSelectedYear(null)
+        }}
         yearData={selectedYear}
         skills={skills}
       />
 
-      {/* Project Detail Modal */}
-      <ProjectModal 
+      <ProjectModal
         isOpen={isProjectModalOpen}
-        onClose={handleCloseProjectModal}
+        onClose={() => {
+          setIsProjectModalOpen(false)
+          setSelectedProject(null)
+        }}
         project={selectedProject}
       />
 
-      {/* Blog Post Modal */}
-      <BlogModal 
-        isOpen={isBlogModalOpen}
-        onClose={handleCloseBlogModal}
-        post={selectedPost}
-      />
-
-      {/* About Me Modal */}
-      <AboutMeModal 
+      <AboutMeModal
         isOpen={isAboutMeModalOpen}
-        onClose={handleCloseAboutMeModal}
+        onClose={() => setIsAboutMeModalOpen(false)}
         userData={userData}
       />
     </div>

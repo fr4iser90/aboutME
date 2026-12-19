@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Base — Reset, Dokument-Grundlagen, Galaxy-Hintergrund, A11y-Basics
+   Base — Reset, Creative-Archive-Schreibtisch, A11y-Basics
    ========================================================================== */
 
 * {
@@ -11,39 +11,36 @@
 html {
   scroll-behavior: smooth;
   /* Anker-Sprünge landen nicht unter dem Fixed-Header */
-  scroll-padding-top: calc(var(--header-height) + var(--space-4));
+  scroll-padding-top: calc(var(--header-height, 4rem) + 1rem);
 }
 
 body {
-  color: var(--text-primary);
-  font-family: var(--font-ui);
-  line-height: var(--leading-normal);
+  color: var(--desk-text);
+  font-family: var(--font-ui, Inter, system-ui, sans-serif);
+  line-height: 1.6;
   overflow-x: hidden;
   min-height: 100vh;
 
-  /* Galaxy-Hintergrund: das Bild bleibt, ein Overlay dunkelt es ab,
-     damit Text und Glass-Flächen überall lesbar bleiben */
-  background-image:
-    linear-gradient(180deg, rgba(5, 9, 17, 0.55) 0%, rgba(5, 9, 17, 0.72) 100%),
-    url('/assets/galaxy.png');
-  background-size: cover;
-  background-position: center -50px;
+  /* Schreibtisch: warmes Dunkel, sehr dezenter Radial-Schimmer.
+     Kein Galaxy-Bild, keine Glows — das Papier trägt die Bühne. */
+  background-color: var(--desk);
+  background-image: radial-gradient(
+    ellipse 70% 45% at 50% -15%,
+    rgba(207, 68, 41, 0.06),
+    transparent
+  );
   background-attachment: fixed;
   background-repeat: no-repeat;
-  background-color: var(--bg-primary);
 }
 
 /* Main Content Wrapper */
 .main-content {
-  padding-top: var(--header-height);
-  padding-bottom: 12.5rem; /* 200px — Platz für Footer/Terminal-Easter-Egg */
-  min-height: calc(100vh - 200px);
+  padding-top: var(--header-height, 4rem);
+  min-height: 100vh;
   overflow-x: hidden;
   position: relative;
-  z-index: var(--z-content);
 }
 
-/* Ensure main container doesn't override background */
 .min-h-screen {
   background: transparent;
 }
@@ -51,18 +48,16 @@ body {
 /* ---------- A11y: Fokus & Auswahl ---------- */
 
 :focus-visible {
-  outline: 2px solid var(--neon-blue);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
 ::selection {
-  background: rgba(var(--neon-blue-rgb), 0.35);
-  color: var(--text-primary);
+  background: rgba(207, 68, 41, 0.4);
+  color: #ffffff;
 }
 
-/* ---------- Mobile Performance ----------
-   Auf kleinen Screens: kein fixed background (Repaint-Killer),
-   Animationen pauschal ab, Blur reduziert. */
+/* ---------- Mobile Performance ---------- */
 @media (max-width: 768px) {
   body {
     background-attachment: scroll;
@@ -75,26 +70,7 @@ body {
     transition-duration: 0.01ms !important;
   }
 
-  /* Nur essenzielle Transitions behalten */
-  .glass-card,
-  .project-card,
-  .skill-card {
-    transition: opacity var(--duration-fast) ease !important;
-  }
-
-  /* Hover-Effekte auf Mobile deaktivieren */
-  .glass-card:hover,
-  .project-card:hover,
-  .skill-card:hover {
-    transform: none !important;
-    box-shadow: none !important;
-  }
-
-  .glass-card,
-  .project-card,
-  .modal,
-  .modal-overlay {
-    backdrop-filter: blur(var(--glass-blur-mobile)) !important;
-    -webkit-backdrop-filter: blur(var(--glass-blur-mobile)) !important;
+  .paper:hover {
+    transform: rotate(var(--rot, 0deg));
   }
 }

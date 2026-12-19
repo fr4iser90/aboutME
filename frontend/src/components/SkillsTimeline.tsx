@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect, useRef } from 'react'
+import { langColor } from '../lib/lang-colors'
 
 interface TimelineEntry {
   year: number
@@ -9,7 +9,6 @@ interface TimelineEntry {
   frameworks: string[]
   totalStars: number
   totalCodeLines?: number
-  codeLinesByLanguage?: { [language: string]: number }
   milestones: Array<{
     project: string
     stars: number
@@ -19,247 +18,90 @@ interface TimelineEntry {
 
 interface SkillsTimelineProps {
   timeline: TimelineEntry[]
-  skills?: Array<{
-    name: string
-    level: string
-    category: string
-    icon: string
-    codeLines?: number
-    percentage?: number
-  }>
   onYearClick?: (yearData: TimelineEntry) => void
 }
 
-export default function SkillsTimeline({ timeline, skills = [], onYearClick }: SkillsTimelineProps) {
-  const [visibleCards, setVisibleCards] = useState<Set<number>>(new Set())
-  const [hoveredCard, setHoveredCard] = useState<number | null>(null)
-  const timelineRef = useRef<HTMLDivElement>(null)
+const ROTATIONS = ['-0.5deg', '0.6deg', '-0.7deg', '0.4deg']
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const year = parseInt(entry.target.getAttribute('data-year') || '0')
-            setVisibleCards(prev => new Set(Array.from(prev).concat(year)))
-          }
-        })
-      },
-      { threshold: 0.2 }
-    )
-
-    const cards = timelineRef.current?.querySelectorAll('.timeline-card')
-    cards?.forEach(card => observer.observe(card))
-
-    return () => observer.disconnect()
-  }, [timeline])
-
-  const getLanguageIcon = (language: string) => {
-    const icons: { [key: string]: string } = {
-      'JavaScript': '🟨',
-      'TypeScript': '🔷',
-      'Python': '🐍',
-      'Java': '☕',
-      'Shell': '🐚',
-      'Vue': '💚',
-      'GDScript': '🎮',
-      'Nix': '❄️'
-    }
-    return icons[language] || '💻'
-  }
-
-  const getFrameworkIcon = (framework: string) => {
-    const icons: { [key: string]: string } = {
-      'fastapi': '⚡',
-      'nextjs': '▲',
-      'docker': '🐳'
-    }
-    return icons[framework] || '🔧'
-  }
-
-  const getSkillLevel = (skillName: string) => {
-    if (!skillName || typeof skillName !== 'string') return 'beginner'
-    const skill = skills.find(s => s.name.toLowerCase() === skillName.toLowerCase())
-    return skill ? skill.level.toLowerCase() : 'beginner'
-  }
-
-  const handleCardClick = (entry: TimelineEntry) => {
-    if (onYearClick) {
-      onYearClick(entry)
-    }
-  }
-
+export default function SkillsTimeline({ timeline, onYearClick }: SkillsTimelineProps) {
   return (
-    <div className="timeline">
-      <h3 className="timeline__title">
-        Skills Timeline
-      </h3>
+    <div>
+      <div className="flex items-baseline justify-between mb-6 flex-wrap gap-2">
+        <h3 style={{ fontSize: '1.05rem', fontWeight: 700 }}>Skills Timeline</h3>
+        <span className="ff-hand" style={{ color: 'var(--desk-mu)', fontSize: '1rem' }}>
+          Klick auf ein Jahr für Details
+        </span>
+      </div>
 
-      <div ref={timelineRef} className="timeline__container">
-        {/* Timeline Line */}
-        <div className="timeline__line">
-          <div 
-            className="timeline__line-progress"
-            style={{ 
-              height: `${(visibleCards.size / timeline.length) * 100}%`
-            }}
-          ></div>
-        </div>
+      <div className="grid gap-6" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))' }}>
+        {timeline.map((entry, i) => (
+          <button
+            key={entry.year}
+            onClick={() => onYearClick?.(entry)}
+            className="paper text-left cursor-pointer"
+            style={{ '--rot': ROTATIONS[i % ROTATIONS.length], padding: '20px 22px' } as React.CSSProperties}
+          >
+            <div className="flex items-center justify-between gap-3">
+              <span className="ff-display" style={{ fontSize: '1.7rem', fontWeight: 700, color: 'var(--accent)' }}>
+                {entry.year}
+              </span>
+              <span className="font-mono" style={{ fontSize: '0.68rem', color: 'var(--paper-mu)' }}>
+                {entry.projects} Projects · ★ {entry.totalStars}
+              </span>
+            </div>
 
-        {/* Timeline Cards */}
-        <div className="timeline__cards">
-          {timeline.map((entry, index) => {
-            const isVisible = visibleCards.has(entry.year)
-            const isHovered = hoveredCard === entry.year
-            
-            return (
-              <div
-                key={entry.year}
-                data-year={entry.year}
-                className={`timeline-card ${isVisible ? 'timeline-card--visible' : ''} ${isHovered ? 'timeline-card--hovered' : ''}`}
-                onMouseEnter={() => setHoveredCard(entry.year)}
-                onMouseLeave={() => setHoveredCard(null)}
-                onClick={() => handleCardClick(entry)}
-              >
-                {/* Timeline Dot */}
-                <div className="timeline-card__dot">
-                  <div className={`timeline-card__dot-inner ${isHovered ? 'timeline-card__dot-inner--active' : ''}`}></div>
-                  {isHovered && <div className="timeline-card__dot-pulse"></div>}
-                </div>
+            <div style={{ marginTop: 14 }}>
+              <span className="font-mono" style={{ fontSize: '0.64rem', letterSpacing: '0.12em', color: 'var(--paper-mu)' }}>
+                LANGUAGES
+              </span>
+              <div className="flex flex-wrap gap-2" style={{ marginTop: 6 }}>
+                {entry.languages.map((lang) => (
+                  <span
+                    key={lang}
+                    className="flex items-center gap-1.5 font-mono"
+                    style={{ fontSize: '0.68rem', color: 'var(--paper-ink)', border: '1px solid var(--paper-bd)', borderRadius: 3, padding: '2px 8px' }}
+                  >
+                    <span className="lang-dot" style={{ background: langColor(lang) }} />
+                    {lang}
+                  </span>
+                ))}
+              </div>
+            </div>
 
-                {/* Card Content */}
-                <div className="timeline-card__content">
-                  {/* Header */}
-                  <div className="timeline-card__header">
-                    <h4 className="timeline-card__year">{entry.year}</h4>
-                    <div className="timeline-card__stats">
-                      <div className="timeline-card__stat timeline-card__stat--projects">
-                        <span className="timeline-card__stat-number">{entry.projects}</span>
-                        <span className="timeline-card__stat-label">Projects</span>
-                      </div>
-                      <div className="timeline-card__stat timeline-card__stat--stars">
-                        <span className="timeline-card__stat-icon">⭐</span>
-                        <span className="timeline-card__stat-number">{entry.totalStars}</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Skills Section */}
-                  <div className="timeline-card__skills">
-                    <h5 className="timeline-card__skills-title">Languages</h5>
-                    <div className="timeline-card__skills-grid">
-                      {entry.languages.map((lang, idx) => (
-                        <div
-                          key={lang}
-                          className={`skill-tag skill-tag--${getSkillLevel(lang)}`}
-                          style={{ 
-                            animationDelay: `${idx * 100}ms`,
-                            animation: isVisible ? 'slideInUp 0.6s ease-out forwards' : 'none'
-                          }}
-                        >
-                          <span className="skill-tag__icon">{getLanguageIcon(lang)}</span>
-                          <span className="skill-tag__name">{lang}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Frameworks Section */}
-                  {entry.frameworks.length > 0 && (
-                    <div className="timeline-card__frameworks">
-                      <h5 className="timeline-card__frameworks-title">Frameworks</h5>
-                      <div className="timeline-card__frameworks-grid">
-                        {entry.frameworks.map((framework, idx) => (
-                          <div
-                            key={framework}
-                            className="framework-tag"
-                            style={{ 
-                              animationDelay: `${(entry.languages.length + idx) * 100}ms`,
-                              animation: isVisible ? 'slideInUp 0.6s ease-out forwards' : 'none'
-                            }}
-                          >
-                            <span className="framework-tag__icon">{getFrameworkIcon(framework)}</span>
-                            <span className="framework-tag__name">{framework}</span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-
-                  {/* Code Lines Display */}
-                  <div className="timeline-card__code-lines">
-                    <span className="timeline-card__code-lines-label">
-                      {entry.totalCodeLines ? `${entry.totalCodeLines.toLocaleString()} Code Lines` : 'No Code Data'}
+            {entry.frameworks.length > 0 && (
+              <div style={{ marginTop: 12 }}>
+                <span className="font-mono" style={{ fontSize: '0.64rem', letterSpacing: '0.12em', color: 'var(--paper-mu)' }}>
+                  FRAMEWORKS
+                </span>
+                <div className="flex flex-wrap gap-2" style={{ marginTop: 6 }}>
+                  {entry.frameworks.map((fw) => (
+                    <span
+                      key={fw}
+                      className="font-mono"
+                      style={{ fontSize: '0.68rem', color: 'var(--paper-ink)', border: '1px solid var(--paper-bd)', borderRadius: 3, padding: '2px 8px' }}
+                    >
+                      {fw}
                     </span>
-                  </div>
-
-                  {/* Key Milestones */}
-                  {entry.milestones.length > 0 && (
-                    <div className="timeline-card__milestones">
-                      <h5 className="timeline-card__milestones-title">Key Projects</h5>
-                      <div className="timeline-card__milestones-list">
-                        {entry.milestones.slice(0, 2).map((milestone, idx) => (
-                          <div
-                            key={idx}
-                            className="milestone-item"
-                            style={{ 
-                              animationDelay: `${(entry.languages.length + entry.frameworks.length + idx) * 100}ms`,
-                              animation: isVisible ? 'slideInUp 0.6s ease-out forwards' : 'none'
-                            }}
-                          >
-                            <div className="milestone-item__dot"></div>
-                            <div className="milestone-item__content">
-                              <span className="milestone-item__name">{milestone.project}</span>
-                              <div className="milestone-item__meta">
-                                <span className="milestone-item__stars">⭐ {milestone.stars}</span>
-                                {milestone.language && (
-                                  <span className="milestone-item__language">{milestone.language}</span>
-                                )}
-                              </div>
-                            </div>
-                          </div>
-                        ))}
-                        {entry.milestones.length > 2 && (
-                          <div className="timeline-card__more">
-                            +{entry.milestones.length - 2} more projects
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  )}
+                  ))}
                 </div>
               </div>
-            )
-          })}
-        </div>
-      </div>
+            )}
 
-      {/* Summary Stats */}
-      <div className="timeline__summary">
-        <div className="timeline__summary-card">
-          <div className="timeline__summary-number timeline__summary-number--blue">
-            {timeline.reduce((sum, entry) => sum + entry.projects, 0)}
-          </div>
-          <div className="timeline__summary-label">Total Projects</div>
-        </div>
-        
-        <div className="timeline__summary-card">
-          <div className="timeline__summary-number timeline__summary-number--green">
-            {new Set(timeline.flatMap(entry => entry.languages)).size}
-          </div>
-          <div className="timeline__summary-label">Languages</div>
-        </div>
-        
-        <div className="timeline__summary-card">
-          <div className="timeline__summary-number timeline__summary-number--yellow">
-            {timeline.reduce((sum, entry) => sum + entry.totalStars, 0)}
-          </div>
-          <div className="timeline__summary-label">Total Stars</div>
-        </div>
+            {entry.milestones.length > 0 && (
+              <div style={{ marginTop: 12, borderTop: '1px dashed var(--paper-bd)', paddingTop: 10 }}>
+                {entry.milestones.slice(0, 2).map((m) => (
+                  <div key={m.project} className="flex items-center justify-between gap-2" style={{ fontSize: '0.75rem', marginTop: 4 }}>
+                    <span>{m.project}</span>
+                    <span className="font-mono" style={{ color: 'var(--paper-mu)', fontSize: '0.66rem' }}>
+                      ★ {m.stars}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </button>
+        ))}
       </div>
-
-      {/* Year Overview Modal */}
-      {/* Modal wird außerhalb gerendert */}
     </div>
   )
 }

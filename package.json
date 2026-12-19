@@ -7,6 +7,8 @@
     "setup": "node setup.js",
     "generate": "node scripts/data-generation/generate-static-data.js",
     "generate:terminal": "node scripts/terminal-system/copy-fake-os-structure.js && node scripts/terminal-system/convert-os-structure-to-filesystem.js && node scripts/terminal-system/copy-user-info.js && node scripts/terminal-system/generate-permission-rules.js",
+    "update": "bash scripts/refresh.sh",
+    "probe": "node scripts/data-generation/probe-server.js",
     "dev": "cd frontend && npm run dev",
     "build": "cd frontend && npm run build",
     "start": "cd frontend && npm start"
