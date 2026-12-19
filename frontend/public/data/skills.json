@@ -1,7 +1,7 @@
 {
   "languages": [
     {
-      "name": "TypeScript",
+      "name": "Python",
       "count": 11,
       "level": "Expert",
       "percentage": 100,
@@ -9,7 +9,7 @@
       "icon": ""
     },
     {
-      "name": "Python",
+      "name": "TypeScript",
       "count": 11,
       "level": "Expert",
       "percentage": 100,
@@ -126,5 +126,5 @@
     }
   ],
   "totalLanguages": 10,
-  "lastUpdated": "2026-12-19T02:40:50.738Z"
+  "lastUpdated": "2026-12-19T21:02:06.370Z"
 }

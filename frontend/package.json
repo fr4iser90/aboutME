@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build --webpack",
     "start": "next start",
-    "generate": "node ../scripts/data-generation/refresh-github.js",
+    "generate": "node ../scripts/data-generation/refresh-github.js && node ../scripts/data-generation/sync-images.js",
     "probe": "node ../scripts/data-generation/probe-server.js",
     "update": "bash ../scripts/refresh.sh",
     "test:e2e": "playwright test"
@@ -21,6 +21,7 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.57.0",
+    "sharp": "^0.33.5",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^24",
     "@types/react": "^19",

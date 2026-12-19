@@ -38,6 +38,15 @@ export default function Page() {
   const cfg = ConfigSchema.parse(configJson).features
 
   const github = user.socialLinks?.github || `https://github.com/${user.username}`
+  const aboutExcerpt = user.aboutMe?.content
+    ? user.aboutMe.content
+        .split(/\n## /)[0]
+        .replace(/^#\s+.*\n/, '')
+        .split('\n')
+        .filter((l) => l.trim())
+        .slice(0, 3)
+        .join(' ')
+    : ''
   const featured = projectsFile.projects.filter((p) => p.featured && p.status === 'Active')
   const works = (featured.length ? featured : projectsFile.projects.filter((p) => p.status === 'Active')).slice(0, 6)
   const summary =
@@ -51,9 +60,13 @@ export default function Page() {
 
   return (
     <>
-      <Header github={github} />
+      <span className="regmark tl" aria-hidden="true">+</span>
+      <span className="regmark tr" aria-hidden="true">+</span>
+      <span className="regmark bl" aria-hidden="true">+</span>
+      <span className="regmark br" aria-hidden="true">+</span>
+      <Header github={github} contact={cfg.contact} />
       <main>
-        <Hero user={user} />
+        <Hero user={user} services={services.services} aboutExcerpt={aboutExcerpt} />
         {cfg.projects && <Works projects={works} />}
         <Rack services={services.services} updated={services.updated} />
         {cfg.projects && <Archive projects={projectsFile.projects} summary={summary} />}

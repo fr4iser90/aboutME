@@ -1641,3 +1641,273 @@ a.arch-row:hover { background: rgba(239, 233, 220, 0.05); }
 .terminal-ghost:hover {
   color: var(--accent) !important;
 }
+
+
+/* ==========================================================================
+   v4 — Scrapbook Collage: cream wall, grid paper, physische Objekte.
+   Angehängt NACH dem Original-CSS: gewinnt die Cascade, das Original
+   bleibt unangetastet. Palette: cream · gelb · kraft · grün · anthrazit ·
+   vermillion nur als Markierung.
+   ========================================================================== */
+
+:root {
+  --cream: #f5f0e3;
+  --cream-2: #efe9dc;
+  --paper: #fbf7ec;
+  --gelb: #e8c547;
+  --kraft: #b08968;
+  --gruen: #4a7c59;
+  --anthra: #171512;
+  --verm: #e2492e;
+  /* Hell-Theme-Remap für die bestehenden Komponenten-Klassen */
+  --txt: #2a251e;
+  --mut: #7a7166;
+  --mut-2: #948b7e;
+  --line: rgba(23, 21, 18, 0.16);
+  --line-ink: rgba(23, 21, 18, 0.22);
+  --panel: var(--cream-2);
+  --ink-2: #e9e1cf;
+  --ink-3: #ded4bd;
+}
+
+html { background: var(--cream); }
+body {
+  background:
+    linear-gradient(rgba(23, 21, 18, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23, 21, 18, 0.05) 1px, transparent 1px),
+    var(--cream);
+  background-size: 24px 24px, 24px 24px, auto;
+  color: var(--txt);
+  /* next/font hängt die Variablen an body — die :root-Deklarationen oben
+     sehen sie nicht (var()-Auflösung passiert am Deklarationsort) */
+  --f-disp: var(--font-fraunces);
+  --f-ui: var(--font-inter);
+  --f-mono: var(--font-jetbrains);
+  --f-hand: var(--font-caveat);
+}
+body::before { opacity: 0.03; }
+::selection { background: var(--verm); color: var(--paper); }
+.mlink { color: var(--txt); border-color: var(--line-ink); }
+.mlink:hover { color: var(--verm); border-color: var(--verm); }
+
+/* Registermarken — Druckbogen-Rahmen */
+.regmark {
+  position: fixed; z-index: 6; pointer-events: none;
+  font-family: var(--f-mono), monospace; font-size: 13px;
+  color: rgba(23, 21, 18, 0.45);
+}
+.regmark.tl { top: 10px; left: 12px; }
+.regmark.tr { top: 10px; right: 12px; }
+.regmark.bl { bottom: 10px; left: 12px; }
+.regmark.br { bottom: 10px; right: 12px; }
+
+/* Header auf cream */
+.hdr { background: color-mix(in srgb, var(--cream) 86%, transparent); border-bottom: 1px solid var(--line); }
+.hdr-nav a { color: var(--mut); }
+.hdr-nav a:hover, .hdr-logo { color: var(--anthra); }
+.hdr-burger { color: var(--anthra); border-color: var(--line-ink); }
+
+/* ---------------- Collage-Hero ---------------- */
+.collage { padding: 100px 0 48px; }
+.collage-grid {
+  max-width: 1280px; margin: 0 auto; padding-inline: clamp(16px, 3vw, 40px);
+  display: grid; grid-template-columns: repeat(12, 1fr); grid-auto-rows: 56px;
+  column-gap: 12px; position: relative;
+}
+.c-badge { grid-column: 1 / span 2; grid-row: 1 / span 7; transform: rotate(-2deg); }
+.c-patch { grid-column: 3 / span 4; grid-row: 1 / span 4; transform: rotate(1.2deg); }
+.c-pass { grid-column: 8 / span 5; grid-row: 1 / span 3; transform: rotate(-1.4deg); }
+.c-cut2 { grid-column: 6 / span 2; grid-row: 2 / span 3; }
+.c-sig { grid-column: 3 / span 4; grid-row: 4 / span 3; text-align: center; align-self: center; }
+.c-cut3 { grid-column: 7 / span 2; grid-row: 5 / span 3; transform: rotate(3deg); }
+.c-board { grid-column: 9 / span 4; grid-row: 3 / span 7; transform: rotate(1.6deg); }
+.c-vinyl { grid-column: 1 / span 3; grid-row: 7 / span 4; transform: rotate(-1deg); }
+.c-cut1 { grid-column: 3 / span 2; grid-row: 7 / span 3; }
+.c-sticky { grid-column: 5 / span 4; grid-row: 9 / span 3; transform: rotate(-1.6deg); }
+.c-mono { grid-column: 2 / span 9; grid-row: 12 / span 2; text-align: center; align-self: center; }
+
+/* Lanyard-Badge */
+.badge-lanyard {
+  background: var(--anthra); color: var(--cream);
+  padding: 34px 14px 18px; display: flex; flex-direction: column;
+  align-items: center; gap: 8px; box-shadow: 0 14px 34px rgba(23, 21, 18, 0.25);
+}
+.badge-lanyard .strap {
+  position: absolute; top: -46px; left: 50%; transform: translateX(-50%);
+  width: 26px; height: 52px; background: linear-gradient(var(--anthra), #2c2822);
+}
+.badge-photo { width: 84px; height: 84px; border-radius: 50%; overflow: hidden; border: 2px solid rgba(245, 240, 227, 0.7); }
+.badge-photo img { width: 100%; height: 100%; object-fit: cover; }
+.badge-name { font-family: var(--f-mono), monospace; font-size: 15px; letter-spacing: 0.06em; }
+.badge-sub { font-family: var(--f-mono), monospace; font-size: 10px; color: #b9b1a2; letter-spacing: 0.14em; text-transform: uppercase; }
+
+/* Zerrissenes Papier-Patch + Tape */
+.torn {
+  background: var(--paper); padding: 18px; display: flex; gap: 10px;
+  box-shadow: 0 10px 26px rgba(23, 21, 18, 0.14);
+  clip-path: polygon(0% 6%, 4% 0%, 96% 2%, 100% 8%, 99% 92%, 96% 100%, 3% 98%, 1% 90%);
+}
+.torn img { width: 50%; height: 150px; object-fit: cover; box-shadow: 0 4px 10px rgba(23, 21, 18, 0.18); }
+.torn img:first-of-type { transform: rotate(-1.6deg); }
+.torn img:last-of-type { transform: rotate(1.2deg); }
+.tape { position: absolute; width: 86px; height: 24px; background: rgba(222, 196, 140, 0.72); box-shadow: 0 2px 6px rgba(23, 21, 18, 0.12); }
+.tape.t1 { top: -10px; left: 12%; transform: rotate(-5deg); }
+.tape.t2 { top: -8px; right: 10%; transform: rotate(4deg); }
+
+/* Boarding-Pass */
+.pass {
+  background: var(--paper); border: 1px solid var(--line-ink); padding: 14px 16px;
+  display: flex; flex-direction: column; gap: 6px; box-shadow: 0 10px 26px rgba(23, 21, 18, 0.14);
+}
+.pass-k { font-family: var(--f-mono), monospace; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-size: 14px; color: var(--anthra); }
+.pass-sub { font-family: var(--f-mono), monospace; font-size: 10.5px; color: var(--mut); letter-spacing: 0.12em; text-transform: uppercase; }
+.barcode {
+  height: 26px;
+  background: repeating-linear-gradient(90deg, var(--anthra) 0 2px, transparent 2px 4px, var(--anthra) 4px 7px, transparent 7px 9px, var(--anthra) 9px 10px, transparent 10px 14px);
+}
+
+/* Signatur + Slogan */
+.signame {
+  font-family: var(--f-hand), cursive; font-size: clamp(56px, 7vw, 96px);
+  color: var(--anthra); line-height: 1; transform: rotate(-2deg); margin: 0;
+}
+.slogan { font-family: var(--f-ui), sans-serif; font-size: 11px; letter-spacing: 0.34em; color: var(--mut); margin: 10px 0 0; }
+
+/* Vinyl-Karte (Services als Tracks) */
+.vinylcard {
+  background: var(--paper); padding: 18px; box-shadow: 0 12px 30px rgba(23, 21, 18, 0.16);
+  display: flex; flex-direction: column; gap: 10px;
+}
+.vinyl {
+  width: 92px; height: 92px; aspect-ratio: 1; flex-shrink: 0; border-radius: 50%; margin: 4px auto; position: relative;
+  background: radial-gradient(circle at 50% 50%, var(--gruen) 0 14px, #101010 15px 16px, #1c1c1c 17px 100%);
+}
+.vinyl::after {
+  content: ''; position: absolute; inset: 0; border-radius: 50%;
+  background: repeating-radial-gradient(circle, rgba(255, 255, 255, 0.06) 0 2px, transparent 2px 4px);
+}
+.vc-k { font-family: var(--f-mono), monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--mut); text-align: center; }
+.vinylcard ul { list-style: none; margin: 0; padding: 0; font-family: var(--f-mono), monospace; font-size: 11.5px; color: var(--txt); display: flex; flex-direction: column; gap: 4px; }
+.vinylcard li::before { content: '▸ '; color: var(--verm); }
+
+/* Kraft-Board mit Polaroid-Gruppe */
+.board {
+  background: var(--kraft); padding: 22px 16px 30px; box-shadow: 0 16px 40px rgba(23, 21, 18, 0.22);
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px; position: relative;
+}
+.polaroid-mini { background: var(--paper); padding: 6px 6px 10px; box-shadow: 0 6px 14px rgba(23, 21, 18, 0.25); }
+.polaroid-mini img { width: 100%; height: 96px; object-fit: cover; display: block; }
+.pm0 { transform: rotate(-2.4deg); }
+.pm1 { transform: rotate(1.8deg); }
+.pm2 { transform: rotate(1.2deg); }
+.pm3 { transform: rotate(-1.6deg); }
+.board-cap { position: absolute; right: 10px; bottom: 6px; font-size: 20px; color: var(--paper); transform: rotate(-4deg); }
+
+/* Gelber Notizsticker */
+.sticky {
+  background: var(--gelb); color: #241d0d; padding: 20px 22px;
+  font-family: var(--f-mono), monospace; font-size: 12.5px; line-height: 1.65;
+  box-shadow: 0 12px 26px rgba(23, 21, 18, 0.18); position: relative;
+}
+.sticky::before {
+  content: ''; position: absolute; top: -12px; left: 50%;
+  transform: translateX(-50%) rotate(-2deg); width: 92px; height: 24px;
+  background: rgba(222, 196, 140, 0.72);
+}
+
+/* Cutouts — direkt aufs Grid, ohne Rahmen */
+.cutout { filter: drop-shadow(0 10px 14px rgba(23, 21, 18, 0.28)); width: 100%; height: auto; align-self: end; }
+
+/* Mono-Zeile mit Doodle-Charakter */
+.monoline { font-family: var(--f-mono), monospace; font-size: 12px; color: var(--mut); letter-spacing: 0.04em; }
+
+/* ---------------- Works: verstreute Drucke ---------------- */
+.works { background: transparent; }
+.plate {
+  background: var(--paper); border: 0; padding: 22px 24px 26px;
+  box-shadow: 0 12px 30px rgba(23, 21, 18, 0.14); margin-bottom: 34px; position: relative;
+}
+.plate:nth-of-type(odd) { transform: rotate(-1.2deg); }
+.plate:nth-of-type(even) { transform: rotate(1deg); }
+.plate:hover { transform: rotate(0deg) translateY(-4px); }
+.plate::before {
+  content: ''; position: absolute; top: -10px; left: 50%; width: 84px; height: 22px;
+  background: rgba(222, 196, 140, 0.7); transform: translateX(-50%) rotate(-2deg);
+}
+.plate h3 { color: var(--anthra); }
+.plate p { color: var(--txt); }
+.plate .meta { color: var(--mut); }
+.plate .idx { -webkit-text-stroke-color: rgba(23, 21, 18, 0.28); }
+.plate .more { color: var(--anthra); border-color: var(--anthra); }
+.plate.tint-a { background: var(--gelb); }
+.plate.tint-b { background: var(--kraft); }
+
+/* ---------------- Rack: dunkles Poster, getapet ---------------- */
+.racksec { background: transparent; }
+.rack {
+  position: relative; transform: rotate(0.8deg); border: 0;
+  background: #171512;
+  box-shadow: 0 22px 54px rgba(23, 21, 18, 0.3);
+}
+.rack-bar { background: color-mix(in srgb, var(--acc) 14%, #2a251e); color: #d9d1c1; }
+.rack-row .nm { color: #d9d1c1; }
+.rack-row .nm small, .rack-row .rt { color: #a2988a; }
+.rack::before, .rack::after {
+  content: ''; position: absolute; top: -12px; width: 92px; height: 26px;
+  background: rgba(222, 196, 140, 0.75); box-shadow: 0 2px 6px rgba(23, 21, 18, 0.15); z-index: 2;
+}
+.rack::before { left: 6%; transform: rotate(-4deg); }
+.rack::after { right: 6%; transform: rotate(3deg); }
+
+/* ---------------- Archive: Wand-Kartei ---------------- */
+.arch { background: transparent; }
+.arch > .wrap { background: var(--cream-2); padding-block: 44px; box-shadow: 0 16px 44px rgba(23, 21, 18, 0.16); }
+.arch-search { color: var(--anthra); }
+.arch-row .nm { color: var(--anthra); }
+a.arch-row:hover { background: rgba(23, 21, 18, 0.05); }
+
+/* ---------------- Skills: Blackboard ---------------- */
+.spread { background: transparent; color: #e8e4d8; }
+.spread .disp { color: #f2ede0; }
+.spread-grid {
+  background: #232821; padding: clamp(26px, 4vw, 54px); transform: rotate(-0.4deg);
+  box-shadow: 0 20px 50px rgba(23, 21, 18, 0.3);
+}
+.spread-note { color: #d9d4c5; }
+.film { border-left-color: rgba(245, 240, 227, 0.25); }
+.film li { color: #cfc9ba; }
+.film li b { color: var(--cream); }
+
+/* ---------------- About auf cream ---------------- */
+.about { background: transparent; }
+.polaroid img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+.note { box-shadow: 0 14px 34px rgba(23, 21, 18, 0.18); }
+
+/* ---------------- Footer ---------------- */
+.ftr { border-top: 1px solid var(--line); }
+.ftr-in { color: var(--mut); }
+
+/* ---------------- Terminal: getappter Druck, integrated ---------------- */
+.terminal {
+  background: var(--cream); border: 1px solid var(--line-ink); border-radius: 6px;
+  box-shadow: 0 -18px 50px rgba(23, 21, 18, 0.35);
+}
+.terminal::before, .terminal::after {
+  content: ''; position: absolute; top: -12px; width: 96px; height: 26px;
+  background: rgba(222, 196, 140, 0.75); box-shadow: 0 2px 6px rgba(23, 21, 18, 0.15); z-index: 2;
+}
+.terminal::before { left: 6%; transform: rotate(-4deg); }
+.terminal::after { right: 6%; transform: rotate(3deg); }
+.terminal-output-area { background: #10141a; }
+
+/* ---------------- Mobile: Collage stapelt ---------------- */
+@media (max-width: 900px) {
+  .collage-grid { display: flex; flex-direction: column; gap: 30px; }
+  .collage-grid .obj { transform: none !important; grid-column: auto !important; grid-row: auto !important; }
+  .badge-lanyard { width: 200px; margin: 0 auto; }
+  .board { width: min(420px, 100%); margin: 0 auto; }
+  .vinylcard { width: min(320px, 100%); margin: 0 auto; }
+  .pass { width: min(420px, 100%); margin: 0 auto; }
+  .sticky { width: min(420px, 100%); margin: 0 auto; }
+  .cutout { width: min(220px, 60%); margin: 0 auto; }
+}

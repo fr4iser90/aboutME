@@ -1,24 +1,36 @@
 import { test, expect } from '@playwright/test'
 
-test('home: alle Sektionen rendern mit Live-Daten', async ({ page }) => {
+test('home: Collage-Wand rendert mit Live-Daten, env blendet blog/contact aus', async ({ page }) => {
   await page.goto('/')
-  await expect(page.locator('h1')).toContainText('Patrick')
+  await expect(page.locator('.signame')).toContainText('Patrick B.')
   await expect(page.locator('.plate')).toHaveCount(6)
   await expect(page.locator('.rack-row')).toHaveCount(5)
   expect(await page.locator('.arch-row').count()).toBeGreaterThan(20)
-  await expect(page.locator('.jrow')).toHaveCount(1)
-  await page.locator('.ticket').scrollIntoViewIfNeeded()
-  await expect(page.locator('.ticket')).toBeVisible()
-  await expect(page.locator('.hero-strip')).toContainText('45')
+  // env ist die Wahrheit: ENABLE_BLOG=false / ENABLE_CONTACT=false
+  await expect(page.locator('.jrow')).toHaveCount(0)
+  await expect(page.locator('.ticket')).toHaveCount(0)
+  // Collage-Objekte der Hero-Zone (je 1x, kein Terminal-Fenster auf der Seite)
+  await expect(page.locator('.badge-lanyard')).toHaveCount(1)
+  await expect(page.locator('.pass')).toHaveCount(1)
+  await expect(page.locator('.vinylcard')).toHaveCount(1)
+  await expect(page.locator('.sticky')).toHaveCount(1)
+  await expect(page.locator('.board')).toHaveCount(1)
+  await expect(page.locator('.cutout')).toHaveCount(3)
+  await expect(page.locator('.terminal')).toHaveCount(0)
+  await expect(page.locator('.monoline')).toContainText('45')
+  await expect(page.locator('.regmark')).toHaveCount(4)
 })
 
-test('keine wiederholten Medien: genau 1x note, 1x polaroid, 1x stamp, 1x ticket', async ({ page }) => {
+test('Element-Budget: jedes Objekt ≤ 2x, keine Marquees, Polaroids nur als eine Gruppe', async ({ page }) => {
   await page.goto('/')
   await expect(page.locator('.note')).toHaveCount(1)
   await expect(page.locator('.polaroid')).toHaveCount(1)
-  await expect(page.locator('.stamp')).toHaveCount(1)
-  await expect(page.locator('.ticket')).toHaveCount(1)
+  await expect(page.locator('.polaroid-mini')).toHaveCount(4)
+  await expect(page.locator('.marquee')).toHaveCount(0)
+  await expect(page.locator('.stamp')).toHaveCount(0)
   await expect(page.locator('.rack')).toHaveCount(1)
+  await expect(page.locator('.badge-lanyard')).toHaveCount(1)
+  await expect(page.locator('.sticky')).toHaveCount(1)
 })
 
 test('terminal-gimmick: versteckt, Login am emulierten NixOS-System', async ({ page }) => {

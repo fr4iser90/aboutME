@@ -9,7 +9,18 @@ Datensatz mit Zod — kaputte Daten brechen den Build, statt die Seite kaputt zu
 - Markdown wird per MDX gerendert: `/about` bzw. `/about/en`
 - Die Home-Seite zeigt einen Auszug als Notiz-Karte
 
+## Bilder (Collage)
+- Quelle: `content/data/` — ist **gitignored** (deine Originale bleiben privat)
+- `pnpm generate` resized die Kopien (JPEG ≤ 1600 px, PNG mit Transparenz für
+  Cutouts) nach `frontend/public/images/` und commtet sie als Web-Kopien mit
+- Slot-Zuordnung (welches Bild wo in der Collage hängt):
+  `frontend/src/lib/images.ts` — Datei tauschen, `pnpm generate`, Build, fertig
+- Formate: JPEG für Fotos, PNG mit Alpha für Cutouts (direkt aufs Grid, ohne Rahmen)
+- Fotoalben später einfach als weitere Dateien in `content/data/` + Eintrag in
+  `images.ts` (oder eigener Slot/Block beim Build)
+
 ## Journal / Blog
+- Erscheint nur wenn `ENABLE_BLOG=true` in `.env` — aktuell aus
 - Neue Datei in `content/blog/<slug>.md` mit Frontmatter:
 
 ```yaml
@@ -37,20 +48,17 @@ excerpt: "Ein Satz als Vorschau."
   - **Der Host steht NUR in der Env (`.env` ist gitignored) — niemals committen.**
 
 ## Terminal (CTF-Gimmick)
-- `frontend/public/data/terminal-user-info.json` — ist **gitignored**, liegt nur lokal:
-
-```json
-{
-  "user": "patrick",
-  "sudoPassword": "dein-geheimnis",
-  "flag": "CTF{...}"
-}
-```
-
-- Ohne Datei: Default-Passwort `nixos` (für die Demo ok, vor Production ändern)
+- Credentials kommen aus `.env` (`TERMINAL_HOSTNAME`, `TERMINAL_USERNAME`,
+  `TERMINAL_PASSWORD`, `TERMINAL_ROOTPASSWORD`) → werden beim Build nach
+  `frontend/public/data/terminal-user-info.json` erzeugt (gitignored)
+- Das Terminal bleibt versteckt: Zugang nur über den `···`-Ghost im Footer;
+  es erscheint als getappter Druck, nicht als Fenster auf der Seite
+- Inhalt ist die originalgetreue NixOS-Emulation (Spiegel der Real-Umgebung)
 
 ## Sektionen an/aus
-- `frontend/public/data/config.json` → `features` (projects, skills, aboutMe, blog, contact, terminal)
+- **Env ist die Wahrheit:** `.env` (`ENABLE_BLOG`, `ENABLE_CONTACT`,
+  `ENABLE_TERMINAL`) → `pnpm generate` schreibt `config.json` daraus.
+  Nichts per Hand in `config.json` pflegen — es wird überschrieben.
 
 ## Ablauf nach Änderungen
 ```bash

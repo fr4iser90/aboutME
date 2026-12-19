@@ -13,6 +13,9 @@ frontend/public/data/project-details/
 test-results/
 playwright-report/
 
+# content
+content/data/
+
 # Dependencies
 node_modules/
 .pnp/

@@ -1,3 +1,5 @@
+import { IMG, img } from '@/lib/images'
+
 export default function About({ content }: { content: string | undefined }) {
   const excerpt = content ? content.split(/\n## /)[0].replace(/^#\s+.*\n/, '') : undefined
   return (
@@ -35,7 +37,7 @@ export default function About({ content }: { content: string | undefined }) {
               <div className="sig">patrick b.</div>
             </div>
             <div className="polaroid">
-              <div className="ph">HUNDE·FOTOS<br />FOLGEN</div>
+              <img src={img(IMG.board[3])} alt="Hund" />
               <div className="cap">patrick &amp; co.</div>
             </div>
           </div>

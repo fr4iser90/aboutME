@@ -11,7 +11,7 @@ const LINKS = [
   ['Contact', '#contact'],
 ] as const
 
-export default function Header({ github }: { github: string }) {
+export default function Header({ github, contact }: { github: string; contact: boolean }) {
   const [open, setOpen] = useState(false)
   return (
     <header className="hdr">
@@ -23,7 +23,7 @@ export default function Header({ github }: { github: string }) {
           {open ? 'schließen' : 'menü'}
         </button>
         <nav className={`hdr-nav${open ? ' open' : ''}`}>
-          {LINKS.map(([label, href]) => (
+          {LINKS.filter(([label]) => label !== 'Contact' || contact).map(([label, href]) => (
             <a key={href} href={href} onClick={() => setOpen(false)}>
               {label}
             </a>

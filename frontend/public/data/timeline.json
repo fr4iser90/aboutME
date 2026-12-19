@@ -56,9 +56,9 @@
       "year": 2026,
       "projects": 26,
       "languages": [
+        "Python",
         "TypeScript",
         "JavaScript",
-        "Python",
         "Shell",
         "Vue",
         "HTML",
@@ -66,8 +66,13 @@
         "Rust"
       ],
       "frameworks": [],
-      "totalStars": 29,
+      "totalStars": 30,
       "milestones": [
+        {
+          "project": "OnPrem-AI-Gateway",
+          "stars": 3,
+          "language": "Python"
+        },
         {
           "project": "aboutME",
           "stars": 0,
@@ -77,14 +82,9 @@
           "project": "11i.xyz",
           "stars": 0,
           "language": "JavaScript"
-        },
-        {
-          "project": "NixOSControlCenter",
-          "stars": 5,
-          "language": "Python"
         }
       ]
     }
   ],
-  "lastUpdated": "2026-12-19T02:40:50.739Z"
+  "lastUpdated": "2026-12-19T21:02:06.370Z"
 }

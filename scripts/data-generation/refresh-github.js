@@ -220,7 +220,38 @@ async function main() {
     JSON.stringify({ timeline, lastUpdated: new Date().toISOString() }, null, 2) + '\n'
   )
 
+  // config.json — Env ist die Wahrheit über die Sektionen (.env im Repo-Root)
+  const env = {}
+  try {
+    for (const line of fs.readFileSync(path.join(__dirname, '../../.env'), 'utf8').split('\n')) {
+      const m = line.match(/^\s*([A-Z_]+)\s*=\s*(.*)\s*$/)
+      if (m) env[m[1]] = m[2]
+    }
+  } catch {
+    /* ohne .env: nur Always-on-Sektionen */
+  }
+  const on = (k) => String(env[k] ?? 'true').toLowerCase() === 'true'
+  fs.writeFileSync(
+    path.join(DATA, 'config.json'),
+    JSON.stringify(
+      {
+        features: {
+          projects: true,
+          skills: true,
+          aboutMe: true,
+          blog: on('ENABLE_BLOG'),
+          contact: on('ENABLE_CONTACT'),
+          terminal: on('ENABLE_TERMINAL'),
+        },
+        lastUpdated: new Date().toISOString(),
+      },
+      null,
+      2
+    ) + '\n'
+  )
+
   console.log(`✓ user.json: ${user.followers} Followers, ${user.public_repos} Repos`)
+  console.log(`✓ config.json: blog=${on('ENABLE_BLOG')} contact=${on('ENABLE_CONTACT')} terminal=${on('ENABLE_TERMINAL')}`)
   console.log(`✓ projects.json: ${projects.length} eigene Repos, featured: ${projects.filter((p) => p.featured).map((p) => p.name).join(', ')}`)
   console.log(`✓ skills.json: ${languages.length} Sprachen (${languages.slice(0, 4).map((l) => l.name).join(', ')}…)`)
   console.log(`✓ timeline.json: Jahre ${timeline.map((t) => t.year).join(', ')}`)
