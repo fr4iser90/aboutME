@@ -1,4 +1,3 @@
-const UnoCSS = require('@unocss/webpack')
 const path = require('path')
 
 /** @type {import('next').NextConfig} */
@@ -12,10 +11,6 @@ const nextConfig = {
         hostname: 'avatars.githubusercontent.com',
       },
     ],
-  },
-  webpack: (config) => {
-    config.plugins.push(UnoCSS())
-    return config
   },
 }
 

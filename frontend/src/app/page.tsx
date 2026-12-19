@@ -322,11 +322,7 @@ export default function Home() {
       {/* Projects Section */}
       {config?.features.projects.enabled && (
           <TerminalSection id="projects" title="Projects">
-            <div className="flex justify-between items-center mb-8">
-              <h2 className="text-3xl font-bold neon-text">
-                {currentView === 'featured' ? 'Featured Projects' : 'All Projects'}
-              </h2>
-              
+            <div className="flex justify-end items-center mb-8">
               {config.features.projects.showAll && (
                 <div className="project-filters">
                   <button

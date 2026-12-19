@@ -1,0 +1,100 @@
+/* ==========================================================================
+   Base — Reset, Dokument-Grundlagen, Galaxy-Hintergrund, A11y-Basics
+   ========================================================================== */
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Anker-Sprünge landen nicht unter dem Fixed-Header */
+  scroll-padding-top: calc(var(--header-height) + var(--space-4));
+}
+
+body {
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  line-height: var(--leading-normal);
+  overflow-x: hidden;
+  min-height: 100vh;
+
+  /* Galaxy-Hintergrund: das Bild bleibt, ein Overlay dunkelt es ab,
+     damit Text und Glass-Flächen überall lesbar bleiben */
+  background-image:
+    linear-gradient(180deg, rgba(5, 9, 17, 0.55) 0%, rgba(5, 9, 17, 0.72) 100%),
+    url('/assets/galaxy.png');
+  background-size: cover;
+  background-position: center -50px;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  background-color: var(--bg-primary);
+}
+
+/* Main Content Wrapper */
+.main-content {
+  padding-top: var(--header-height);
+  padding-bottom: 12.5rem; /* 200px — Platz für Footer/Terminal-Easter-Egg */
+  min-height: calc(100vh - 200px);
+  overflow-x: hidden;
+  position: relative;
+  z-index: var(--z-content);
+}
+
+/* Ensure main container doesn't override background */
+.min-h-screen {
+  background: transparent;
+}
+
+/* ---------- A11y: Fokus & Auswahl ---------- */
+
+:focus-visible {
+  outline: 2px solid var(--neon-blue);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: rgba(var(--neon-blue-rgb), 0.35);
+  color: var(--text-primary);
+}
+
+/* ---------- Mobile Performance ----------
+   Auf kleinen Screens: kein fixed background (Repaint-Killer),
+   Animationen pauschal ab, Blur reduziert. */
+@media (max-width: 768px) {
+  body {
+    background-attachment: scroll;
+    -webkit-transform: translateZ(0);
+  }
+
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  /* Nur essenzielle Transitions behalten */
+  .glass-card,
+  .project-card,
+  .skill-card {
+    transition: opacity var(--duration-fast) ease !important;
+  }
+
+  /* Hover-Effekte auf Mobile deaktivieren */
+  .glass-card:hover,
+  .project-card:hover,
+  .skill-card:hover {
+    transform: none !important;
+    box-shadow: none !important;
+  }
+
+  .glass-card,
+  .project-card,
+  .modal,
+  .modal-overlay {
+    backdrop-filter: blur(var(--glass-blur-mobile)) !important;
+    -webkit-backdrop-filter: blur(var(--glass-blur-mobile)) !important;
+  }
+}
