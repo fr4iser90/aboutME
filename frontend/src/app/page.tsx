@@ -4,7 +4,6 @@ import { useEffect, useState } from 'react'
 import HeroSection from '../components/HeroSection'
 import ServicesSection from '../components/ServicesSection'
 import ProjectCard from '../components/ProjectCard'
-import SkillCard from '../components/SkillCard'
 import ContactSection from '../components/ContactSection'
 import Footer from '../components/Footer'
 import Terminal from '../components/Terminal'
@@ -15,6 +14,7 @@ import SkillsTimeline from '../components/SkillsTimeline'
 import YearOverviewModal from '../components/YearOverviewModal'
 import ProjectModal from '../components/ProjectModal'
 import { initTerminalHints } from '../lib/terminalHint'
+import { langColor } from '../lib/lang-colors'
 
 interface UserData {
   username: string
@@ -109,7 +109,11 @@ const EXCLUDED_PROJECTS = ['PIDEA', 'PIDEA-Spark', 'test123']
 export default function Home() {
   const [userData, setUserData] = useState<UserData | null>(null)
   const [projects, setProjects] = useState<Project[]>([])
-  const [skills, setSkills] = useState<Skill[]>([])
+  const [skillGroups, setSkillGroups] = useState<{ languages: Skill[]; frameworks: Skill[]; tools: Skill[] }>({
+    languages: [],
+    frameworks: [],
+    tools: [],
+  })
   const [services, setServices] = useState<Service[]>([])
   const [timeline, setTimeline] = useState<TimelineEntry[]>([])
   const [config, setConfig] = useState<Config | null>(null)
@@ -161,9 +165,11 @@ export default function Home() {
         }
 
         if (skillsData) {
-          setSkills(
-            [...(skillsData.languages || []), ...(skillsData.frameworks || []), ...(skillsData.tools || [])].slice(0, 12)
-          )
+          setSkillGroups({
+            languages: (skillsData.languages || []).slice(0, 6),
+            frameworks: (skillsData.frameworks || []).slice(0, 4),
+            tools: (skillsData.tools || []).slice(0, 4),
+          })
         }
 
         if (servicesData?.services) {
@@ -221,6 +227,7 @@ export default function Home() {
           kicker="01 · Services"
           title="Was ich betreibe"
           note="live auf Core — Status mit npm run probe aktualisieren"
+          align="center"
         >
           <ServicesSection services={services} />
         </TerminalSection>
@@ -250,11 +257,47 @@ export default function Home() {
       )}
 
       {config?.features.skills.enabled && (
-        <TerminalSection id="skills" kicker="03 · Skills" title="Werkzeuge & Sprachen">
-          <div className="grid gap-4" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))' }}>
-            {skills.map((skill, index) => (
-              <SkillCard key={skill.name} skill={skill} index={index} />
-            ))}
+        <TerminalSection id="skills" kicker="03 · Skills" title="Werkzeuge & Sprachen" align="center">
+          <div className="max-w-3xl mx-auto flex flex-col gap-8">
+            <div>
+              <p className="ff-hand" style={{ fontSize: '1.1rem', color: 'var(--desk-mu)' }}>
+                languages —
+              </p>
+              <div className="flex flex-wrap gap-2 mt-3 justify-center">
+                {skillGroups.languages.map((s) => (
+                  <span key={s.name} className="tag-paper">
+                    <span className="lang-dot" style={{ background: langColor(s.name) }} />
+                    {s.name}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <p className="ff-hand" style={{ fontSize: '1.1rem', color: 'var(--desk-mu)' }}>
+                frameworks —
+              </p>
+              <div className="flex flex-wrap gap-2 mt-3 justify-center">
+                {skillGroups.frameworks.map((s) => (
+                  <span key={s.name} className="tag-outline">
+                    {s.name}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <p className="ff-hand" style={{ fontSize: '1.1rem', color: 'var(--desk-mu)' }}>
+                tools —
+              </p>
+              <div className="flex flex-wrap gap-2 mt-3 justify-center">
+                {skillGroups.tools.map((s) => (
+                  <span key={s.name} className="chip-desk">
+                    {s.name}
+                  </span>
+                ))}
+              </div>
+            </div>
           </div>
 
           {config.features.skills.showTimeline && timeline.length > 0 && (
@@ -297,7 +340,7 @@ export default function Home() {
           setSelectedYear(null)
         }}
         yearData={selectedYear}
-        skills={skills}
+        skills={[...skillGroups.languages, ...skillGroups.frameworks, ...skillGroups.tools]}
       />
 
       <ProjectModal

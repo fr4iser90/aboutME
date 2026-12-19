@@ -73,9 +73,9 @@ export default function AboutMeSection({ userData, onAboutMeClick }: AboutMeSect
         />
       </div>
 
-      {/* Index-Karte */}
+      {/* Liniertes Notizpapier */}
       <div
-        className="paper"
+        className="paper paper--note"
         style={{ '--rot': '0.8deg', padding: '24px 28px', maxWidth: 520, flex: '1 1 300px' } as React.CSSProperties}
       >
         <p className="ff-hand" style={{ fontSize: '1.15rem', color: 'var(--paper-mu)' }}>

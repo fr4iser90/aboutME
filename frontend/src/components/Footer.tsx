@@ -23,8 +23,15 @@ export default function Footer({ userData, onTerminalOpen }: FooterProps) {
           >
             github.com/fr4iser90 ↗
           </a>
-          <button onClick={onTerminalOpen} className="btn btn--desk btn--sm">
-            &gt;_ Terminal
+          {/* Versteckter CTF-Trigger: unsichtbar bis Hover; das Hint-System
+              lässt ihn nach 1 Minute subtil aufleuchten. */}
+          <button
+            onClick={onTerminalOpen}
+            className="footer-terminal-btn terminal-ghost"
+            aria-label="Open terminal"
+            title=""
+          >
+            &gt;_
           </button>
         </div>
       </div>

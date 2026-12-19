@@ -33,22 +33,30 @@ export default function SkillsTimeline({ timeline, onYearClick }: SkillsTimeline
         </span>
       </div>
 
-      <div className="grid gap-6" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))' }}>
+      <div className="max-w-3xl mx-auto flex flex-col gap-8">
         {timeline.map((entry, i) => (
           <button
             key={entry.year}
             onClick={() => onYearClick?.(entry)}
             className="paper text-left cursor-pointer"
-            style={{ '--rot': ROTATIONS[i % ROTATIONS.length], padding: '20px 22px' } as React.CSSProperties}
+            style={{
+              '--rot': ROTATIONS[i % ROTATIONS.length],
+              padding: '22px 26px',
+              display: 'flex',
+              gap: 26,
+              alignItems: 'flex-start',
+            } as React.CSSProperties}
           >
-            <div className="flex items-center justify-between gap-3">
-              <span className="ff-display" style={{ fontSize: '1.7rem', fontWeight: 700, color: 'var(--accent)' }}>
+            <span className="flex flex-col items-center gap-1" style={{ flex: 'none' }}>
+              <span className="ff-display" style={{ fontSize: '2.6rem', fontWeight: 700, color: 'var(--accent)', lineHeight: 1, transform: 'rotate(-2deg)' }}>
                 {entry.year}
               </span>
-              <span className="font-mono" style={{ fontSize: '0.68rem', color: 'var(--paper-mu)' }}>
+              <span className="font-mono" style={{ fontSize: '0.64rem', color: 'var(--paper-mu)' }}>
                 {entry.projects} Projects · ★ {entry.totalStars}
               </span>
-            </div>
+            </span>
+
+            <span className="flex-1 min-w-0">
 
             <div style={{ marginTop: 14 }}>
               <span className="font-mono" style={{ fontSize: '0.64rem', letterSpacing: '0.12em', color: 'var(--paper-mu)' }}>
@@ -99,6 +107,7 @@ export default function SkillsTimeline({ timeline, onYearClick }: SkillsTimeline
                 ))}
               </div>
             )}
+            </span>
           </button>
         ))}
       </div>

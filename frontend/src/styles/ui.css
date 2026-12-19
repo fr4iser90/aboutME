@@ -186,6 +186,92 @@
   color: var(--desk-mu);
 }
 
+/* Liniertes Notizpapier (About) */
+.paper--note {
+  background-image: repeating-linear-gradient(
+    transparent 0 27px,
+    rgba(35, 32, 25, 0.12) 27px 28px
+  );
+}
+
+/* Ticket mit seitlichen Kerben (Contact) */
+.ticket {
+  position: relative;
+}
+
+.ticket::before,
+.ticket::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--desk);
+  transform: translateY(-50%);
+}
+
+.ticket::before {
+  left: -9px;
+}
+
+.ticket::after {
+  right: -9px;
+}
+
+/* Ledger-Zeile (Services) */
+.ledger-row {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 14px 4px;
+  border-bottom: 1px dashed rgba(35, 32, 25, 0.25);
+}
+
+.ledger-row:last-child {
+  border-bottom: none;
+}
+
+/* Papiertags mit leicht wechselnder Neigung (Skills) */
+.tag-paper {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--paper);
+  color: var(--paper-ink);
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+  font-size: 0.72rem;
+  padding: 5px 12px;
+  border-radius: 3px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  transform: rotate(-1.5deg);
+}
+
+.tag-paper:nth-child(even) {
+  transform: rotate(1.2deg);
+}
+
+.tag-outline {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+  font-size: 0.72rem;
+  color: var(--desk-mu);
+  border: 1px solid var(--desk-bd);
+  border-radius: 9999px;
+  padding: 4px 12px;
+}
+
+/* Versteckter Terminal-Trigger (CTF-Gimmick) */
+.terminal-ghost {
+  color: var(--desk) !important;
+  border-color: var(--desk) !important;
+}
+
+.terminal-ghost:hover {
+  color: var(--accent) !important;
+}
+
 /* Status-Marker auf Papier-Einträgen */
 .status-tag {
   font-family: var(--font-jetbrains-mono), ui-monospace, monospace;

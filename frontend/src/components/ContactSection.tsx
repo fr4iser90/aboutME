@@ -13,19 +13,19 @@ export default function ContactSection({ userData }: ContactSectionProps) {
 
   return (
     <div
-      className="paper taped"
+      className="paper ticket"
       style={{
-        '--rot': '-0.6deg',
-        maxWidth: 560,
+        '--rot': '-0.8deg',
+        maxWidth: 520,
         margin: '0 auto',
-        padding: '34px 30px',
+        padding: '36px 34px',
         textAlign: 'center',
       } as React.CSSProperties}
     >
       <p className="ff-hand" style={{ fontSize: '1.3rem', color: 'var(--paper-mu)' }}>
         interests? —
       </p>
-      <h3 className="ff-display" style={{ fontSize: '1.7rem', fontWeight: 700, margin: '4px 0 10px' }}>
+      <h3 className="ff-display" style={{ fontSize: '1.9rem', fontWeight: 700, margin: '4px 0 10px' }}>
         Sag Hallo.
       </h3>
       <p style={{ fontSize: '0.85rem', color: 'var(--paper-mu)' }}>
@@ -45,6 +45,10 @@ export default function ContactSection({ userData }: ContactSectionProps) {
           Email
         </a>
       </div>
+
+      <p className="font-mono" style={{ fontSize: '0.62rem', color: 'var(--paper-mu)', marginTop: 18, letterSpacing: '0.14em' }}>
+        ADMIT ONE — HOMELAB TOUR
+      </p>
     </div>
   )
 }

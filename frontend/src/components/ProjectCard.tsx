@@ -25,9 +25,15 @@ interface ProjectCardProps {
   onDetailsClick?: (project: Project) => void
 }
 
-const ROTATIONS = ['-0.6deg', '0.8deg', '-0.9deg', '0.5deg', '-0.4deg', '0.9deg']
+// Wechselnde Formate: tape-Karte, Ticket, plain — pro Karte nur eins.
+const VARIANTS = [
+  { cls: 'taped', rot: '-1deg', dashed: false },
+  { cls: 'ticket', rot: '0.8deg', dashed: true },
+  { cls: '', rot: '-0.6deg', dashed: false },
+]
 
 export default function ProjectCard({ project, index, onDetailsClick }: ProjectCardProps) {
+  const v = VARIANTS[index % VARIANTS.length]
   const hasDescription =
     project.description &&
     project.description.trim() &&
@@ -35,8 +41,8 @@ export default function ProjectCard({ project, index, onDetailsClick }: ProjectC
 
   return (
     <div
-      className="paper"
-      style={{ '--rot': ROTATIONS[index % ROTATIONS.length], padding: '18px 20px' } as React.CSSProperties}
+      className={`paper ${v.cls}`}
+      style={{ '--rot': v.rot, padding: '18px 20px' } as React.CSSProperties}
     >
       <div className="flex items-center justify-between gap-2 font-mono" style={{ fontSize: '0.66rem', color: 'var(--paper-mu)' }}>
         <span>№ {String(index + 1).padStart(3, '0')}</span>
@@ -63,7 +69,10 @@ export default function ProjectCard({ project, index, onDetailsClick }: ProjectC
         </p>
       )}
 
-      <div className="flex gap-2 mt-4 flex-wrap">
+      <div
+        className="flex gap-2 mt-4 flex-wrap"
+        style={v.dashed ? { borderTop: '1px dashed var(--paper-bd)', paddingTop: 12 } : undefined}
+      >
         {onDetailsClick && (
           <button onClick={() => onDetailsClick(project)} className="btn btn--ink btn--sm">
             Details
