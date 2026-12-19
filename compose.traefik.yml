@@ -1,3 +1,9 @@
+# Produktionsversion für den Server (Core) — hinter Traefik auf fr4iser.com.
+# Voraussetzung: externes Docker-Netzwerk "proxy" mit Traefik.
+#
+# Start: docker compose -f compose.traefik.yml up -d --build
+#
+# Version ohne Traefik: compose.yml
 services:
   portfolio:
     build:

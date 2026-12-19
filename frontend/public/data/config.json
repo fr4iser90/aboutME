@@ -1,0 +1,180 @@
+{
+  "features": {
+    "projects": {
+      "enabled": true,
+      "showFeatured": true,
+      "showAll": true,
+      "featuredCriteria": {
+        "minStars": 5,
+        "manualOverride": [],
+        "excludeFromFeatured": []
+      },
+      "categories": {
+        "enabled": true,
+        "customCategories": {
+          "homelab": "Homelab & Infrastructure",
+          "automation": "Automation & Scripts",
+          "web-development": "Web Development",
+          "cli": "Command Line Tools",
+          "raspberry-pi": "Raspberry Pi Projects",
+          "nixos": "NixOS Configurations",
+          "tool": "Tools & Utilities",
+          "security": "Security & Privacy",
+          "gaming": "Gaming Projects",
+          "iot": "IoT & Hardware"
+        }
+      }
+    },
+    "skills": {
+      "enabled": true,
+      "showTimeline": true,
+      "timelineOptions": {
+        "groupByYear": true,
+        "showProgress": true,
+        "includeProjects": true
+      },
+      "categories": {
+        "languages": true,
+        "frameworks": true,
+        "tools": true,
+        "databases": true,
+        "cloud": true
+      }
+    },
+    "aboutMe": {
+      "enabled": true,
+      "markdownFile": "./content/about.md",
+      "showStats": true,
+      "showSocialLinks": true,
+      "customBio": "",
+      "profileImage": ""
+    },
+    "blog": {
+      "enabled": true,
+      "markdownDir": "./content/blog/",
+      "postFormat": "markdown",
+      "showExcerpts": true,
+      "postsPerPage": 5,
+      "categories": true,
+      "tags": true
+    },
+    "contact": {
+      "enabled": false,
+      "service": "netlify",
+      "endpoint": "",
+      "fields": {
+        "name": {
+          "required": true,
+          "label": "Name"
+        },
+        "email": {
+          "required": true,
+          "label": "Email"
+        },
+        "subject": {
+          "required": true,
+          "label": "Subject"
+        },
+        "message": {
+          "required": true,
+          "label": "Message",
+          "type": "textarea"
+        },
+        "company": {
+          "required": false,
+          "label": "Company"
+        },
+        "phone": {
+          "required": false,
+          "label": "Phone"
+        }
+      },
+      "successMessage": "Thank you for your message! I'll get back to you soon.",
+      "errorMessage": "Sorry, there was an error sending your message. Please try again."
+    },
+    "terminal": {
+      "enabled": true,
+      "hostname": "Gaming",
+      "username": "fr4iser",
+      "password": null,
+      "rootPassword": null,
+      "showWelcomeMessage": true,
+      "enableFileSystem": true,
+      "enableCommands": true
+    },
+    "theme": {
+      "enabled": true,
+      "defaultTheme": "dark",
+      "themes": {
+        "dark": {
+          "name": "Dark",
+          "primary": "#6366f1",
+          "secondary": "#8b5cf6",
+          "background": "#0f0f23",
+          "surface": "#1a1a2e",
+          "text": "#ffffff"
+        },
+        "light": {
+          "name": "Light",
+          "primary": "#3b82f6",
+          "secondary": "#6366f1",
+          "background": "#ffffff",
+          "surface": "#f8fafc",
+          "text": "#1e293b"
+        }
+      },
+      "persistChoice": true
+    },
+    "responsive": {
+      "enabled": true,
+      "breakpoints": {
+        "mobile": "768px",
+        "tablet": "1024px",
+        "desktop": "1280px"
+      },
+      "mobileFirst": true,
+      "touchOptimized": true
+    }
+  },
+  "layout": {
+    "header": {
+      "showNavigation": true,
+      "showLogo": true,
+      "sticky": true
+    },
+    "footer": {
+      "showSocialLinks": true,
+      "showCopyright": true,
+      "showTechStack": true
+    },
+    "sections": {
+      "order": [
+        "hero",
+        "about",
+        "projects",
+        "skills",
+        "blog",
+        "contact"
+      ],
+      "spacing": "large"
+    }
+  },
+  "seo": {
+    "title": "Patrick B. - Tech Enthusiast & Homelab Stuff",
+    "description": "Vibecoder mit Leidenschaft für Technologie, Homelab und Automatisierung",
+    "keywords": [
+      "portfolio",
+      "homelab",
+      "nixos",
+      "raspberry-pi",
+      "tech-enthusiast",
+      "hobby-projects",
+      "automation"
+    ],
+    "author": "Patrick B.",
+    "ogImage": "/assets/og-image.png",
+    "twitterCard": "summary_large_image",
+    "canonicalUrl": "https://fr4iser.com"
+  },
+  "lastUpdated": "2025-10-18T13:50:39.065Z"
+}

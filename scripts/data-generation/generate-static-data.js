@@ -755,11 +755,19 @@ async function main() {
       console.log('✅ Generated timeline.json');
     }
 
+    // Defense in depth: Terminal-Passwörter dürfen nie in die committete
+    // config.json (das Frontend nutzt terminal-user-info.json, gitignored)
+    const safeFeatures = JSON.parse(JSON.stringify(config.features));
+    if (safeFeatures.terminal) {
+      safeFeatures.terminal.password = null;
+      safeFeatures.terminal.rootPassword = null;
+    }
+
     // Schreibe Portfolio-Konfiguration für Frontend
     fs.writeFileSync(
       path.join(OUTPUT_DIR, 'config.json'),
       JSON.stringify({
-        features: config.features,
+        features: safeFeatures,
         layout: config.layout,
         seo: config.seo,
         theme: config.theme,

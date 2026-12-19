@@ -107,12 +107,13 @@ module.exports = {
     },
 
     // Terminal Game (optional)
+    // Achtung: Diese Sektion landet in frontend/public/data/config.json, das
+    // committet wird — hier NIE Passwörter eintragen. Das Frontend lädt die
+    // Terminal-Credentials aus terminal-user-info.json (lokal, gitignored).
     terminal: {
       enabled: process.env.ENABLE_TERMINAL === 'true',           // Terminal aktivieren?
       hostname: process.env.TERMINAL_HOSTNAME,                  // Terminal Hostname
       username: process.env.TERMINAL_USERNAME,                   // Terminal Username
-      password: process.env.TERMINAL_PASSWORD,                   // Terminal Password
-      rootPassword: process.env.TERMINAL_ROOTSPASSWORD,          // Root Password
       showWelcomeMessage: true,   // Welcome Message anzeigen
       enableFileSystem: true,    // Fake Filesystem aktivieren
       enableCommands: true       // Terminal Commands aktivieren

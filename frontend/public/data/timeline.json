@@ -1,0 +1,102 @@
+{
+  "timeline": [
+    {
+      "year": 2024,
+      "projects": 4,
+      "languages": [
+        "GDScript",
+        "Shell",
+        "Nix",
+        "JavaScript"
+      ],
+      "frameworks": [],
+      "totalStars": 9,
+      "totalCodeLines": 17396757,
+      "codeLinesByLanguage": {
+        "GDScript": 816262,
+        "Shell": 580852,
+        "Nix": 478806,
+        "JavaScript": 15520837
+      },
+      "milestones": [
+        {
+          "project": "2d_server_backed_client",
+          "stars": 3,
+          "language": "GDScript"
+        },
+        {
+          "project": "NixOs",
+          "stars": 4,
+          "language": "Shell"
+        },
+        {
+          "project": "NixOSControlCenter",
+          "stars": 2,
+          "language": "Nix"
+        }
+      ]
+    },
+    {
+      "year": 2025,
+      "projects": 22,
+      "languages": [
+        "TypeScript",
+        "Python",
+        "Java",
+        "Shell",
+        "Vue",
+        "JavaScript"
+      ],
+      "frameworks": [
+        "fastapi",
+        "nextjs",
+        "docker"
+      ],
+      "totalStars": 12,
+      "totalCodeLines": 101748780,
+      "codeLinesByLanguage": {
+        "TypeScript": 3532914,
+        "Python": 18480132,
+        "Java": 74333,
+        "Shell": 1742556,
+        "Vue": 314660,
+        "JavaScript": 77604185
+      },
+      "milestones": [
+        {
+          "project": "Codebreaker",
+          "stars": 1,
+          "language": "Python"
+        },
+        {
+          "project": "n8n-workflows",
+          "stars": 1,
+          "language": null
+        },
+        {
+          "project": "NoServerConvert",
+          "stars": 1,
+          "language": "Vue"
+        },
+        {
+          "project": "PIDEA",
+          "stars": 6,
+          "language": "JavaScript"
+        },
+        {
+          "project": "ShiftPlanConverter",
+          "stars": 2,
+          "language": "JavaScript"
+        },
+        {
+          "project": "SimpleSecCheck",
+          "stars": 1,
+          "language": "Python"
+        }
+      ]
+    }
+  ],
+  "milestones": [],
+  "lastUpdated": "2025-10-18T13:50:39.065Z",
+  "generatedBy": "timeline-generator"
+}

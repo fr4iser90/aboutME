@@ -1,0 +1,133 @@
+{
+  "languages": [
+    {
+      "name": "JavaScript",
+      "count": 15521,
+      "codeLines": 15520837,
+      "percentage": 67.2,
+      "level": "Expert",
+      "category": "Programming Languages",
+      "icon": "🟨"
+    },
+    {
+      "name": "Python",
+      "count": 3081,
+      "codeLines": 3080022,
+      "percentage": 13.3,
+      "level": "Expert",
+      "category": "Programming Languages",
+      "icon": "🐍"
+    },
+    {
+      "name": "TypeScript",
+      "count": 1178,
+      "codeLines": 1177638,
+      "percentage": 5.1,
+      "level": "Expert",
+      "category": "Programming Languages",
+      "icon": "🔷"
+    },
+    {
+      "name": "GDScript",
+      "count": 817,
+      "codeLines": 816262,
+      "percentage": 3.5,
+      "level": "Expert",
+      "category": "Programming Languages",
+      "icon": "💻"
+    },
+    {
+      "name": "Shell",
+      "count": 581,
+      "codeLines": 580852,
+      "percentage": 2.5,
+      "level": "Expert",
+      "category": "Programming Languages",
+      "icon": "💻"
+    },
+    {
+      "name": "Nix",
+      "count": 479,
+      "codeLines": 478806,
+      "percentage": 2.1,
+      "level": "Expert",
+      "category": "Programming Languages",
+      "icon": "💻"
+    },
+    {
+      "name": "Vue",
+      "count": 315,
+      "codeLines": 314660,
+      "percentage": 1.4,
+      "level": "Expert",
+      "category": "Programming Languages",
+      "icon": "💻"
+    },
+    {
+      "name": "Java",
+      "count": 75,
+      "codeLines": 74333,
+      "percentage": 0.3,
+      "level": "Expert",
+      "category": "Programming Languages",
+      "icon": "☕"
+    }
+  ],
+  "frameworks": [
+    {
+      "name": "fastapi",
+      "count": 1,
+      "codeLines": 0,
+      "percentage": 0,
+      "level": "Beginner",
+      "category": "Frameworks & Libraries",
+      "icon": "⚡"
+    },
+    {
+      "name": "nextjs",
+      "count": 1,
+      "codeLines": 0,
+      "percentage": 0,
+      "level": "Beginner",
+      "category": "Frameworks & Libraries",
+      "icon": "▲"
+    }
+  ],
+  "tools": [
+    {
+      "name": "docker",
+      "count": 3,
+      "codeLines": 0,
+      "percentage": 0,
+      "level": "Intermediate",
+      "category": "Tools & Technologies",
+      "icon": "🐳"
+    }
+  ],
+  "totalLanguages": 8,
+  "totalFrameworks": 2,
+  "totalTools": 1,
+  "lastUpdated": "2025-10-18T13:50:39.061Z",
+  "generatedBy": "github-scraper",
+  "allLanguages": {
+    "GDScript": 816262,
+    "JavaScript": 15520837,
+    "Shell": 580852,
+    "GAP": 14,
+    "TypeScript": 1177638,
+    "Python": 3080022,
+    "CSS": 797807,
+    "Nix": 478806,
+    "Dockerfile": 25149,
+    "HTML": 175999,
+    "Mako": 494,
+    "Java": 74333,
+    "Makefile": 649,
+    "PLpgSQL": 11465,
+    "Vue": 314660,
+    "SCSS": 3695,
+    "PowerShell": 13523,
+    "Batchfile": 8262,
+    "EJS": 29548
+  }
+}

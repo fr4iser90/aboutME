@@ -1,4 +1,13 @@
-data/
+# Generierte Portfolio-Daten (user/projects/skills/blog/timeline/config) werden
+# committet — sie enthalten keine Secrets. Terminal-Daten sind maschinenspezifisch
+# und/oder enthalten Passwörter aus .env und bleiben lokal:
+frontend/public/data/terminal-user-info.json
+frontend/public/data/permission-rules.json
+frontend/public/data/fake-filesystem.json
+frontend/public/data/fake-os-structure.json
+# Legacy/verwaist (keine Referenzen im Repo):
+frontend/public/data/nixos-rebuild.json
+frontend/public/data/project-details/
 
 # Dependencies
 node_modules/

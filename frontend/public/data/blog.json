@@ -1,0 +1,63 @@
+{
+  "posts": [
+    {
+      "id": "became-a-techy",
+      "title": "My Journey to Becoming a tech nerd",
+      "excerpt": "From Linux enthusiast to vibecoder: My personal journey into building things that work.",
+      "content": "\n## The Beginning: Linux Curiosity\n\nI started experimenting with Linux distributions in my teenage years. I was curious about how this operating system worked. I mainly used Windows but kept coming back to Linux.\n\n## The AI Revolution: November 2022\n\n**November 2022** - I discovered ChatGPT. This changed how I learned coding. I had a coding assistant available whenever I needed help.\n\n## Self-Hosting Era: November 2022 - June 2023\n\nFrom **November 2022 to June 2023**, I got into self-hosting. I set up a Debian server and started hosting services. During this time I:\n\n- Learned coding with AI help\n- Copied code snippets and tried to understand them\n- Asked AI to explain things and help with problems\n- Built my first homelab\n\n## Linux Mastery: August 2023\n\n**August 2023** - I committed to Linux. I:\n- Got better at using Linux\n- Improved my homelab setup\n- Started exposing services to the web\n- Switched all devices to Debian\n\n## The NixOS Transition: November 2023\n\n**November 2023** - I discovered NixOS and liked its approach. I:\n- Switched all devices to NixOS\n- Learned to use IDEs\n- Started using reproducible systems\n\n## Learning Through Failure: November 2023 - July 2024\n\n**November 2023 to July 2024** - I had several system failures (\"atomic breaks\"). This taught me about system reliability and backups.\n\n## Version Control and Collaboration: July 2024\n\n**July 2024** - I started using professional development tools:\n- Learned Git and version control\n- Started sharing my NixOS config (hardcoded at first)\n- Understood code management\n\n## First Web Application: August 2024\n\n**August 2024** - I built my first complete web application with:\n- Database integration\n- Backend development\n- Frontend implementation\n\nThe app worked quickly, but I learned that functionality doesn't equal security.\n\n## Game Development Experiment\n\nI also tried game development, creating a proof-of-concept for multiplayer networking:\n- Built custom networking modules for movement and game mechanics\n- Used UDP/TCP protocols instead of Godot's built-in API (TCP only)\n- UDP was way faster but less accurate for position data than TCP, best swould be both i thought\n- Integrated PostgreSQL/ Godot native database with modular translator system\n\n## System Architecture Evolution: December 2024\n\n**December 2024** - I improved my infrastructure:\n- Modularized my NixOS configuration\n- Added automated installation services\n- Enhanced homelab setup\n\n## Hackathon Success: May 2025\n\n**May 2025** - I participated in my first hackathon and got **2nd place**.\n\n## Algorithm Experimentation: June 2025\n\n**June 2025** - I participated in the DevPost Bot Hackathon. I started building a YouTube Algorithm Manager but stopped because it might violate platform rules.\n\n## Privacy-First Applications: June 2025\n\n**June 2025** - I built two privacy-focused projects:\n\n### NoServerConvert\nA browser-based file converter for PDF, images, and audio files. Everything runs locally, no server needed.\n\n### SimpleGardeningCalendar\nA privacy-first gardening calendar with calendar integration. Respects user data while providing useful functionality.\n\n### And several other projects started\n\n**October 2025**\n## Building This Portfolio\n\nThis portfolio shows my journey - a website built with Next.js that showcases my projects and how my skills evolved.\n\n---\n\n*This timeline shows how curiosity and the right tools can transform someone from a Linux enthusiast into someone who builds things that work.*",
+      "publishedAt": "2025-01-16",
+      "updatedAt": "2025-10-18T13:50:39.064Z",
+      "author": "Patrick B.",
+      "category": "Development",
+      "tags": [
+        "journey",
+        "linux",
+        "programming",
+        "ai",
+        "portfolio"
+      ],
+      "featured": true,
+      "draft": false,
+      "slug": "became-a-techy",
+      "readingTime": 3,
+      "image": null
+    },
+    {
+      "id": "building-my-first-portfolio",
+      "title": "Building My First Portfolio",
+      "excerpt": "How I built a fully automated portfolio that fetches data from GitHub and generates static content.",
+      "content": "\n# Building My First Portfolio\n\nCreating a portfolio website is one of the most important projects for any developer. It's not just about showcasing your work—it's about demonstrating your skills, creativity, and attention to detail.\n\n## The Challenge\n\nI wanted to build a portfolio that would:\n- Automatically fetch my GitHub projects\n- Generate static content for fast loading\n- Be fully customizable and maintainable\n- Look professional and modern\n\n## The Solution\n\nI decided to build a **static portfolio generator** that combines the best of both worlds:\n- Dynamic content from GitHub API\n- Static output for optimal performance\n- Markdown support for easy content management\n\n### Key Features\n\n1. **Automated Data Fetching**: The system automatically pulls project data from GitHub\n2. **Smart Filtering**: Only shows relevant projects based on configurable criteria\n3. **Markdown Support**: Easy content management with Markdown files\n4. **Responsive Design**: Works perfectly on all devices\n5. **Theme Support**: Dark and light mode with smooth transitions\n\n## Technical Implementation\n\nThe portfolio uses a Node.js script that:\n- Fetches repository data from GitHub API\n- Processes and filters the data\n- Generates static JSON files\n- Supports blog posts and extended project descriptions\n\n### Architecture\n\n```\nGitHub API → Data Processing → Static JSON → Next.js Frontend\n```\n\nThis approach ensures:\n- **Fast Loading**: Static files load instantly\n- **SEO Friendly**: All content is pre-rendered\n- **Cost Effective**: No server required for hosting\n- **Reliable**: No API rate limits for visitors\n\n## Lessons Learned\n\nBuilding this portfolio taught me several important lessons:\n\n1. **Automation is Key**: Automating repetitive tasks saves time and reduces errors\n2. **Configuration Matters**: Making the system configurable makes it more maintainable\n3. **Performance First**: Static generation provides the best user experience\n4. **Documentation**: Good documentation makes the project accessible to others\n\n## Next Steps\n\nI'm planning to add more features:\n- Blog functionality for sharing insights\n- Skills timeline showing my learning journey\n- Contact form integration\n- More customization options\n\n## Conclusion\n\nBuilding a portfolio is more than just showcasing projects—it's about demonstrating your problem-solving skills and attention to detail. The automated approach I chose allows me to focus on what matters most: creating great projects and sharing knowledge.\n\n*What's your approach to building portfolios? I'd love to hear about your experiences!*\n",
+      "publishedAt": "2025-01-16",
+      "updatedAt": "2025-10-18T13:50:39.064Z",
+      "author": "Patrick B.",
+      "category": "Development",
+      "tags": [
+        "portfolio",
+        "nextjs",
+        "github",
+        "automation"
+      ],
+      "featured": true,
+      "draft": false,
+      "slug": "building-my-first-portfolio",
+      "readingTime": 2,
+      "image": null
+    }
+  ],
+  "totalCount": 2,
+  "categories": [
+    "Development"
+  ],
+  "tags": [
+    "journey",
+    "linux",
+    "programming",
+    "ai",
+    "portfolio",
+    "nextjs",
+    "github",
+    "automation"
+  ],
+  "lastUpdated": "2025-10-18T13:50:39.064Z",
+  "generatedBy": "markdown-processor"
+}
