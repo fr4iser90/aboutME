@@ -5,7 +5,7 @@ interface TerminalSectionProps {
   title: string
   kicker?: string
   note?: string
-  align?: 'left' | 'center'
+  pos?: 'left' | 'center' | 'right'
   children: ReactNode
   className?: string
 }
@@ -15,25 +15,33 @@ export default function TerminalSection({
   title,
   kicker,
   note,
-  align = 'left',
+  pos = 'center',
   children,
   className = '',
 }: TerminalSectionProps) {
-  const centered = align === 'center'
-
   return (
     <section id={id} className={`px-6 py-16 scroll-mt-20 ${className}`}>
       <div className="max-w-6xl mx-auto">
-        <div className={`mb-10 ${centered ? 'text-center' : ''}`}>
-          {kicker && <p className="kicker mb-2">{kicker}</p>}
-          <h2 className="ff-display" style={{ fontSize: '2rem', fontWeight: 700, lineHeight: 1.15 }}>
-            {title}
-          </h2>
-          {note && (
-            <p className="ff-hand" style={{ color: 'var(--desk-mu)', fontSize: '1.05rem', marginTop: 6 }}>
-              {note}
-            </p>
-          )}
+        {/* Titel als schräges Papier-Etikett, Position je Sektion varied */}
+        <div
+          className={`mb-10 flex ${
+            pos === 'center' ? 'justify-center' : pos === 'right' ? 'justify-end' : ''
+          }`}
+        >
+          <div
+            className="paper"
+            style={{ '--rot': '-1.6deg', padding: '10px 18px', maxWidth: '100%' } as React.CSSProperties}
+          >
+            {kicker && <p className="kicker">{kicker}</p>}
+            <h2 className="ff-display" style={{ fontSize: '1.6rem', fontWeight: 700, marginTop: 2, lineHeight: 1.1 }}>
+              {title}
+            </h2>
+            {note && (
+              <p className="ff-hand" style={{ color: 'var(--paper-mu)', fontSize: '0.95rem', marginTop: 4 }}>
+                {note}
+              </p>
+            )}
+          </div>
         </div>
         {children}
       </div>

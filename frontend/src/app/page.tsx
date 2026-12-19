@@ -227,7 +227,7 @@ export default function Home() {
           kicker="01 · Services"
           title="Was ich betreibe"
           note="live auf Core — Status mit npm run probe aktualisieren"
-          align="center"
+          pos="center"
         >
           <ServicesSection services={services} />
         </TerminalSection>
@@ -239,25 +239,34 @@ export default function Home() {
           kicker="02 · Projects"
           title="Aus dem Archiv"
           note="die aktuellen Repo-Stände — Archiviertes bleibt im Archiv"
+          pos="right"
         >
-          <div className="grid gap-6" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))' }}>
+          {/* Versetzte Collage-Reihe statt gleichem Grid */}
+          <div className="flex flex-wrap justify-center" style={{ gap: 24 }}>
             {projects.map((project, index) => (
-              <ProjectCard
+              <div
                 key={project.id}
-                project={project}
-                index={index}
-                onDetailsClick={(p) => {
-                  setSelectedProject(p)
-                  setIsProjectModalOpen(true)
+                style={{
+                  width: index === 0 ? 'min(430px, 100%)' : 'min(310px, 100%)',
+                  marginTop: [0, 48, 12, 64, 24, 40][index % 6],
                 }}
-              />
+              >
+                <ProjectCard
+                  project={project}
+                  index={index}
+                  onDetailsClick={(p) => {
+                    setSelectedProject(p)
+                    setIsProjectModalOpen(true)
+                  }}
+                />
+              </div>
             ))}
           </div>
         </TerminalSection>
       )}
 
       {config?.features.skills.enabled && (
-        <TerminalSection id="skills" kicker="03 · Skills" title="Werkzeuge & Sprachen" align="center">
+        <TerminalSection id="skills" kicker="03 · Skills" title="Werkzeuge & Sprachen" pos="center">
           <div className="max-w-3xl mx-auto flex flex-col gap-8">
             <div>
               <p className="ff-hand" style={{ fontSize: '1.1rem', color: 'var(--desk-mu)' }}>
@@ -315,7 +324,7 @@ export default function Home() {
       )}
 
       {config?.features.aboutMe.enabled && userData?.aboutMe && (
-        <TerminalSection id="about" kicker="04 · About" title="Über mich">
+        <TerminalSection id="about" kicker="04 · About" title="Über mich" pos="left">
           <AboutMeSection
             userData={userData}
             onAboutMeClick={() => setIsAboutMeModalOpen(true)}
