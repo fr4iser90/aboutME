@@ -27,7 +27,6 @@ export default function About({
             <h2 className="disp about-quote">{quote || DEFAULT_QUOTE}</h2>
             <div className="about-body">
               <p>{intro || DEFAULT_INTRO}</p>
-              <span className="handline">zeit ist mir mehr wert als geld.</span>
             </div>
           </div>
           <div data-reveal>
