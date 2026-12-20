@@ -4,7 +4,7 @@ import { useState } from 'react'
 import type { Project } from '@/lib/schemas'
 import ProjectModal from './ProjectModal'
 
-const SPANS = ['w7', 'w5', 'w5', 'w7', 'w6a', 'w6b', 'w8', 'w9']
+const SPANS = ['w8', 'w4', 'w5', 'w7', 'w6a', 'w6b', 'w8', 'w9']
 
 export default function Works({ projects }: { projects: Project[] }) {
   const [open, setOpen] = useState<Project | null>(null)
@@ -21,7 +21,9 @@ export default function Works({ projects }: { projects: Project[] }) {
           {projects.map((p, i) => (
             <article
               key={p.id}
-              className={`plate ${SPANS[i % SPANS.length]} ${i === 0 ? 'tint-a' : i === 3 ? 'tint-b' : ''}`}
+              className={`plate ${SPANS[i % SPANS.length]} ${
+                i === 0 ? 'feature tint-a' : i === 1 ? 'tint-c' : i === 3 ? 'tint-b' : ''
+              }`}
               data-reveal
             >
               <span className="idx">{String(i + 1).padStart(2, '0')}</span>

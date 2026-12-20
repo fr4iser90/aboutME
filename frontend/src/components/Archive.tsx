@@ -68,7 +68,7 @@ export default function Archive({
                 {p.language || '—'}
               </span>
               <span className="stars">★{p.stars}</span>
-              <span className={`stt ${p.status}`}>{p.status.toUpperCase()}</span>
+              <span className={`stt ${p.status.toLowerCase()}`}>{p.status.toUpperCase()}</span>
             </a>
           ))}
           {rows.length === 0 && <p className="mono mut" style={{ padding: 20 }}>nichts gefunden — «{q}»</p>}
