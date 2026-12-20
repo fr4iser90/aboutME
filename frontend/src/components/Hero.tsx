@@ -77,7 +77,7 @@ export default function Hero({
         </div>
 
         <div className="obj fishstrip c-fish" data-reveal>
-          <span className="tape t1" aria-hidden="true" />
+          <span className="tape t1 tp-kraft" aria-hidden="true" />
           {IMG.fishing.map((p, i) => (
             <span key={p} className={`fish-mini f${i}`}>
               <img src={img(p)} alt="" />

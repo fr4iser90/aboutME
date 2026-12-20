@@ -312,7 +312,7 @@ a.arch-row:hover { background: rgba(239, 233, 220, 0.05); }
 .note .sig { font-family: var(--f-hand), cursive; font-size: 22px; color: var(--acc); margin-top: 14px; }
 /* Polaroid — genau 1×, mit Tape (1×) */
 .polaroid { background: #f6f2e8; padding: 12px 12px 14px; transform: rotate(2.2deg); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5); position: relative; margin: -18px 12px 0 auto; width: min(270px, 82%); }
-.polaroid::before { content: ''; position: absolute; top: -12px; left: 50%; transform: translateX(-50%) rotate(-2deg); width: 92px; height: 26px; background: rgba(178, 146, 98, 0.62); }
+.polaroid::before { content: ''; position: absolute; top: -12px; left: 50%; transform: translateX(-50%) rotate(-2deg); width: 92px; height: 26px; background: rgba(222, 196, 140, 0.72); }
 .polaroid .ph { aspect-ratio: 1; border: 1.5px dashed var(--mut); display: grid; place-items: center; color: var(--mut-2); font-family: var(--f-mono), monospace; font-size: 11px; letter-spacing: 0.12em; text-align: center; padding: 10px; }
 .polaroid .cap { font-family: var(--f-hand), cursive; font-size: 19px; color: #4a443a; text-align: center; margin-top: 10px; }
 @media (max-width: 900px) { .about-grid { grid-template-columns: 1fr; } .polaroid { margin: 26px 0 0 auto; } }
@@ -1784,8 +1784,8 @@ body::before { opacity: 0.03; }
    Label-Tapes (.tape) der Skills-Sektion */
 .collage .tape { position: absolute; width: 86px; height: 24px; background: rgba(222, 196, 140, 0.72); box-shadow: 0 2px 6px rgba(23, 21, 18, 0.12); }
 /* Tape-Vielfalt: washi (Default) / clear / kraft — jede Variante höchstens 3× */
-.collage .tape.tp-clear { background: linear-gradient(100deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.22) 45%, rgba(255, 255, 255, 0.45)); }
-.collage .tape.tp-kraft { background: rgba(178, 146, 98, 0.62); }
+.collage .tape.tp-clear { background: linear-gradient(100deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.4) 45%, rgba(255, 255, 255, 0.66)); }
+.collage .tape.tp-kraft { background: rgba(146, 112, 66, 0.66); }
 .collage .tape.t1 { top: -10px; left: 12%; transform: rotate(-5deg); }
 .collage .tape.t2 { top: -8px; right: 10%; transform: rotate(4deg); }
 
@@ -1873,7 +1873,7 @@ body::before { opacity: 0.03; }
   content: ''; position: absolute; top: -12px; left: 50%;
   transform: translateX(-50%) rotate(-2deg); width: 92px; height: 24px;
   /* clear-Variante — keine weiteren tan-Tapes mehr aneinanderreihen */
-  background: linear-gradient(100deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.22) 45%, rgba(255, 255, 255, 0.45));
+  background: linear-gradient(100deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.4) 45%, rgba(255, 255, 255, 0.66));
 }
 
 /* Cutouts — direkt aufs Grid, ohne Rahmen */
