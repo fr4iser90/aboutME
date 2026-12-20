@@ -32,7 +32,7 @@ export default function Hero({
         </div>
 
         <div className="obj torn c-patch" data-reveal>
-          <span className="tape t1" aria-hidden="true" />
+          <span className="tape t1 tp-clear" aria-hidden="true" />
           <span className="tape t2" aria-hidden="true" />
           <img src={img(IMG.patch[0])} alt="" />
           <img src={img(IMG.patch[1])} alt="" />
