@@ -51,7 +51,9 @@ async function main() {
     let name = e.name
     if ((counts.get(name) || 0) > 1 && e.folder) name = `${e.folder}-${name}`
     const dest = path.join(DEST, name)
-    const base = sharp(e.src, { limitInputBytes: 64 * 1024 * 1024 })
+    // .rotate() ohne Argument wendet die EXIF-Orientierung an — sonst stehen
+    // Handypes-Fotos (orientation 6) quer auf der Seite
+    const base = sharp(e.src, { limitInputBytes: 64 * 1024 * 1024 }).rotate()
     if (/\.png$/i.test(e.name)) {
       // Transparenz bleibt erhalten (Cutouts für die Collage)
       await base.resize({ width: 1400, height: 1400, fit: 'inside', withoutEnlargement: true }).png({ compressionLevel: 9, effort: 7 }).toFile(dest)

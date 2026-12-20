@@ -1721,7 +1721,7 @@ body::before { opacity: 0.03; }
 .c-sig { grid-column: 3 / span 4; grid-row: 4 / span 3; text-align: center; align-self: center; }
 .c-cut3 { grid-column: 7 / span 2; grid-row: 5 / span 3; transform: rotate(3deg); }
 .c-board { grid-column: 9 / span 4; grid-row: 3 / span 7; transform: rotate(1.6deg); }
-.c-vinyl { grid-column: 1 / span 3; grid-row: 7 / span 4; transform: rotate(-1deg); }
+.c-vinyl { grid-column: 1 / span 3; grid-row: 7 / span 4; transform: rotate(-1deg); align-self: start; }
 .c-cut1 { grid-column: 3 / span 2; grid-row: 7 / span 3; }
 .c-sticky { grid-column: 5 / span 4; grid-row: 9 / span 3; transform: rotate(-1.6deg); }
 .c-mono { grid-column: 2 / span 7; grid-row: 12 / span 2; text-align: center; align-self: center; }
@@ -1751,9 +1751,11 @@ body::before { opacity: 0.03; }
 .torn img { width: 50%; height: 150px; object-fit: cover; box-shadow: 0 4px 10px rgba(23, 21, 18, 0.18); }
 .torn img:first-of-type { transform: rotate(-1.6deg); }
 .torn img:last-of-type { transform: rotate(1.2deg); }
-.tape { position: absolute; width: 86px; height: 24px; background: rgba(222, 196, 140, 0.72); box-shadow: 0 2px 6px rgba(23, 21, 18, 0.12); }
-.tape.t1 { top: -10px; left: 12%; transform: rotate(-5deg); }
-.tape.t2 { top: -8px; right: 10%; transform: rotate(4deg); }
+/* Klebeband der Collage — nur in .collage, sonst kollidiert es mit den
+   Label-Tapes (.tape) der Skills-Sektion */
+.collage .tape { position: absolute; width: 86px; height: 24px; background: rgba(222, 196, 140, 0.72); box-shadow: 0 2px 6px rgba(23, 21, 18, 0.12); }
+.collage .tape.t1 { top: -10px; left: 12%; transform: rotate(-5deg); }
+.collage .tape.t2 { top: -8px; right: 10%; transform: rotate(4deg); }
 
 /* Boarding-Pass */
 .pass {
