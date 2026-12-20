@@ -167,3 +167,28 @@ Original sonst während des Peels zurückholen.
 400 ms sichtbar im Flug · Badge-Wand = nur Strap (Crop + DOM: photo hidden, bg transparent,
 strap visible, stabil über 1,5 s) · Pass-Exit-Slide nach oben + Open-State ohne Plate ·
 Restore der Wand vollständig.
+
+## 8. Nachbesserung 2 (2026-12-20, User-Feedback nach F8–F11)
+
+**F12 — Original-Fläche blieb beim Peel an der Wand kleben.** Das F11-Hardening
+(`.peel-hidden > *`) verbarg nur die Kinder; die Flächen der Objekte sitzen aber auf dem
+Element selbst (`.board`, `.vinylcard`, `.fishstrip`, `.sticky`, `.torn` tragen ihr
+`background` auf dem Element) → beim Board-Peel blieb hinter dem vergrößerten Clone ein
+nacktes Kraft-Rechteck an der Wand („Pinnwand auch noch im Hintergrund").
+*Fix:* `.peel-hidden { visibility: hidden; }` auf dem Element selbst — verbirgt Fläche,
+Shadow und Pseudo-Elemente komplett. Holder-Klassen (`.tape`, `.board-tape`, `.tp-sticky`,
+`.tp-polaroid`) plus `.strap` bleiben als `visibility: visible`-Ausnahmen stehen
+(visibility ist vererbbar, aber vom Kind überschreibbar — im Render verifiziert: Strap
+zeichnet auf dem versteckten Element). `.peel-stripped` entfällt, Badge läuft über denselben
+Mechanismus.
+
+**F13 — Board wanderte erst nach dem ganzen Lift in den Background.** Die Plate blendete
+bisher bei `liftStart + liftDur` aus; wenn die Karte schon groß war, stand das Board noch
+vorn/undimmt-oben drauf. *Fix:* Plate + Plate-Dim blenden bei `liftStart` aus (0,25 s) —
+sobald der Auszugs-Slide fertig ist, sinkt das Overlap-Objekt gedimmt in den Background,
+während die Karte hebt.
+
+**Verifizierung:** E2E 4/4 · Board-Open: DOM `visibility: hidden`, Crop ohne Nacktes-Fläche ·
+Plate-Opacity 0 bei 1,0 s (Karte groß) + Crop: Board gedimmt im Background · Badge bei
+400 ms: Strap sichtbar / Körper verborgen (Crop) · Fish-Tape bei 400 ms sichtbar im Flug ·
+Pass-Open: Karte vorn, Board gedimmt dahinter.

@@ -55,7 +55,7 @@ export default function PeelManager() {
         st.shadow?.remove()
         st.plate?.remove()
         st.plateDim?.remove()
-        st.el.classList.remove('peel-stripped', 'peel-hidden')
+        st.el.classList.remove('peel-hidden')
         document.body.style.overflow = ''
         lastFocus?.focus?.()
       }
@@ -70,7 +70,7 @@ export default function PeelManager() {
       if (st.shadow) tl.to(st.shadow, { opacity: 0, duration: 0.35, ease: 'power1.out' }, 0)
       tl.add(
         () => {
-          st.el.classList.remove('peel-stripped', 'peel-hidden')
+          st.el.classList.remove('peel-hidden')
           document.body.style.overflow = ''
         },
         0.45
@@ -120,8 +120,7 @@ export default function PeelManager() {
       document.body.appendChild(clone)
       // Klasse statt Inline-Style: GSAP-clearProps in ScrollReveal könnte
       // inline visibility wieder löschen und das Original zurückholen
-      if (spec.strapStays) el.classList.add('peel-stripped')
-      else el.classList.add('peel-hidden')
+      el.classList.add('peel-hidden')
       document.body.style.overflow = 'hidden'
 
       // Occluder-Plate: liegt das Objekt hinter einem anderen, deckt eine statische
@@ -234,10 +233,11 @@ export default function PeelManager() {
       )
       // Landung: Settlement-Kippen, schwere Objekte kippen weniger
       tl.to(clone, { rotation: (1 - spec.weight) * 2.2, duration: 0.28, ease: 'power1.out' }, liftStart + liftDur)
-      // Okklusions-Plate ist nur beim Herausziehen nötig — danach darf das
-      // Original (gedimmt) zurück, der Clone liegt vorn
-      if (plate) tl.to(plate, { opacity: 0, duration: 0.3, ease: 'power1.out' }, liftStart + liftDur)
-      if (plateDim) tl.to(plateDim, { opacity: 0, duration: 0.3, ease: 'power1.out' }, liftStart + liftDur)
+      // Okklusions-Plate ist nur für den Auszugs-Slide nötig: sobald das Blatt
+      // frei ist, wandert das Overlap-Objekt (gedimmt) in den Background —
+      // nicht erst nach dem ganzen Lift, sonst steht das Board lange vorn
+      if (plate) tl.to(plate, { opacity: 0, duration: 0.25, ease: 'power1.out' }, liftStart)
+      if (plateDim) tl.to(plateDim, { opacity: 0, duration: 0.25, ease: 'power1.out' }, liftStart)
     }
 
     const onClick = (e: MouseEvent) => {

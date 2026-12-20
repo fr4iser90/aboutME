@@ -2012,17 +2012,18 @@ a.arch-row:hover { background: rgba(23, 21, 18, 0.05); }
 .peel-occluder { pointer-events: none; }
 /* Dim-Fläche über der Plate, damit die Wand gleichmäßig abdunkelt */
 .peel-dim { position: fixed; background: rgba(23, 21, 18, 0.38); z-index: 94; pointer-events: none; }
-/* Badge-Strap bleibt an der Wand, nur der Badge-Körper verschwindet —
-   Karten-Hintergrund muss mit weg, sonst klebt eine leere Karte an der Wand */
-.peel-hidden > * { visibility: hidden; }
-/* Holder fliegen als Kinder des Originals mit — sie dürfen sichtbar bleiben,
-   sonst verschwindet der Klebestreifen instant mit dem versteckten Eltern-Element */
+/* Das Original verschwindet komplett von der Wand — inkl. eigener Fläche
+   (background/box-shadow auf dem Element selbst), sonst klebt ein leeres
+   farbiges Rechteck (z. B. Kraft-Board) an der Wand hinter dem Clone */
+.peel-hidden { visibility: hidden; }
+/* Holder fliegen als Kinder des Originals mit und bleiben sichtbar
+   (visibility ist vererbbar, aber vom Kind überschreibbar);
+   der Badge-Strap bleibt als Einziger an der Wand */
 .peel-hidden > .tape,
 .peel-hidden > .board-tape,
 .peel-hidden > .tp-sticky,
-.peel-hidden > .tp-polaroid { visibility: visible; }
-.peel-stripped { background: none; box-shadow: none; border: none; }
-.peel-stripped > *:not(.strap) { visibility: hidden; }
+.peel-hidden > .tp-polaroid,
+.peel-hidden > .strap { visibility: visible; }
 .peel-clone { will-change: transform; }
 [data-peel] { cursor: pointer; }
 [data-peel]:focus-visible { outline: 2px dashed var(--acc); outline-offset: 4px; }
