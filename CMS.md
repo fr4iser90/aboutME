@@ -17,6 +17,7 @@ Aus `.env` (gitignored), landet in `user.json` und damit überall auf der Seite:
 | Env-Var | Wo |
 |---|---|
 | `PORTFOLIO_AUTHOR` | Signatur, Header-Slug, Meta-Titel, Footer |
+| `PORTFOLIO_HANDLE` | Badge-Name + Monoline (Alias, sonst GitHub-Username) |
 | `PORTFOLIO_SLOGAN` | Hero-Unterschrift |
 | `PORTFOLIO_TAGLINE` | Badge-Sub, Monoline |
 | `PORTFOLIO_QUOTE` / `PORTFOLIO_INTRO` | About-Sektion (sonst generische Defaults) |

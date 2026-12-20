@@ -162,6 +162,7 @@ function demoMode() {
   writeUser({
     username: 'demo',
     name: env.PORTFOLIO_AUTHOR || 'Max Muster',
+    handle: env.PORTFOLIO_HANDLE,
     bio: 'Homelab, NixOS & Automation — Demo-Persona dieses Templates.',
     avatar: null,
     location: '',
@@ -196,6 +197,7 @@ async function main() {
   writeUser({
     username: user.login,
     name: env.PORTFOLIO_AUTHOR || user.login,
+    handle: env.PORTFOLIO_HANDLE,
     bio: user.bio || 'Homelab, NixOS & Automation — alles selbst gebaut.',
     avatar: user.avatar_url,
     location: user.location || '',

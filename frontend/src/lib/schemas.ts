@@ -5,6 +5,7 @@ export const UserSchema = z.object({
   name: z.string(),
   slogan: z.string().optional(),
   tagline: z.string().optional(),
+  handle: z.string().optional(),
   quote: z.string().optional(),
   intro: z.string().optional(),
   bio: z.string().optional(),

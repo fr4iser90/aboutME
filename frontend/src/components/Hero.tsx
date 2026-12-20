@@ -14,6 +14,7 @@ export default function Hero({
     name?: string
     slogan?: string
     tagline?: string
+    handle?: string
   }
   services: Service[]
   aboutExcerpt: string
@@ -26,7 +27,7 @@ export default function Hero({
           <span className="badge-photo">
             <img src={img(IMG.badge)} alt="" />
           </span>
-          <span className="badge-name">{user.username}</span>
+          <span className="badge-name">{user.handle || user.username}</span>
           <span className="badge-sub">{user.tagline}</span>
         </div>
 
@@ -79,7 +80,7 @@ export default function Hero({
         <img className="obj cutout c-cut3" src={img(IMG.cutout3)} alt="" data-reveal />
 
         <p className="obj monoline c-mono">
-          ~ {user.username} — {user.tagline} · {user.publicRepos} repos · {services.length} services
+          ~ {user.handle || user.username} — {user.tagline} · {user.publicRepos} repos · {services.length} services
         </p>
       </div>
     </section>
