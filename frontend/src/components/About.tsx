@@ -47,7 +47,7 @@ export default function About({
             </div>
             <div className="polaroid">
               <img src={img(IMG.dogs[0])} alt="" />
-              <div className="cap">{author.toLowerCase()} &amp; co.</div>
+              <div className="cap">jonny ♥</div>
             </div>
           </div>
         </div>

@@ -29,7 +29,10 @@ export default function SkillsSpread({ skills, timeline }: { skills: SkillsData;
                 </span>
               ))}
             </div>
-            <p className="spread-note">keine Balken, keine Prozentkreise — nur abgeleitete real use.</p>
+            <p className="spread-note">
+              keine experten-titel, keine balken, keine prozentkreise — nur abgeleitet aus real use: ich hab mir das
+              selber beigebracht und prompte mir den rest an.
+            </p>
           </div>
           <div className="film" data-reveal>
             {timeline

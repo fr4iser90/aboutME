@@ -46,7 +46,8 @@ const CATEGORY_RULES = [
   [/(pi|hdt|autonomous|agent|llm|gateway|kernel|strix)/i, 'Experiment'],
 ]
 
-const LANG_LEVEL = (c) => (c >= 8 ? 'Expert' : c >= 4 ? 'Advanced' : c >= 2 ? 'Intermediate' : 'Beginner')
+// Kein "Expert"-Gelaber — ehrlicher Stand: Erfahrung aus real use, nicht Titel
+const LANG_LEVEL = (c) => (c >= 8 ? 'mit erfahrung' : c >= 4 ? 'geübt' : c >= 2 ? 'mit dabei' : 'neu')
 
 async function getJSON(url) {
   const res = await fetch(url, { headers: { 'User-Agent': 'portfolio-refresh', Accept: 'application/vnd.github+json' } })
@@ -266,13 +267,13 @@ async function main() {
   writeJson('skills.json', {
     languages,
     frameworks: [
-      { name: 'Next.js', count: 1, level: 'Advanced', percentage: Math.round((1 / max) * 100), category: 'Frameworks and Libraries', icon: '' },
-      { name: 'Vue', count: 1, level: 'Intermediate', percentage: Math.round((1 / max) * 100), category: 'Frameworks and Libraries', icon: '' },
+      { name: 'Next.js', count: 1, level: 'geübt', percentage: Math.round((1 / max) * 100), category: 'Frameworks and Libraries', icon: '' },
+      { name: 'Vue', count: 1, level: 'neu', percentage: Math.round((1 / max) * 100), category: 'Frameworks and Libraries', icon: '' },
     ],
     tools: [
-      { name: 'NixOS', count: 3, level: 'Expert', percentage: Math.round((3 / max) * 100), category: 'Tools', icon: '' },
-      { name: 'Docker', count: 3, level: 'Expert', percentage: Math.round((3 / max) * 100), category: 'Tools', icon: '' },
-      { name: 'Git', count: mine.length, level: 'Expert', percentage: 100, category: 'Tools', icon: '' },
+      { name: 'NixOS', count: 3, level: 'im alltag', percentage: Math.round((3 / max) * 100), category: 'Tools', icon: '' },
+      { name: 'Docker', count: 3, level: 'im alltag', percentage: Math.round((3 / max) * 100), category: 'Tools', icon: '' },
+      { name: 'Git', count: mine.length, level: 'im alltag', percentage: 100, category: 'Tools', icon: '' },
     ],
     totalLanguages: languages.length,
     lastUpdated: new Date().toISOString(),

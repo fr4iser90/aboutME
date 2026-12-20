@@ -82,7 +82,7 @@ export default function Hero({
               <img src={img(p)} alt="" />
             </span>
           ))}
-          <span className="fish-cap hand">angeln — fänge</span>
+          <span className="fish-cap hand">hobby angeln</span>
         </div>
 
         <img className="obj cutout c-cut1" src={img(IMG.cutout1)} alt="" data-reveal />
