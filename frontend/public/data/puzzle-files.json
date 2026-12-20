@@ -180,7 +180,7 @@
     {
       "name": "final_flag.txt",
       "type": "flag",
-      "template": "🎉 CONGRATULATIONS! 🎉\n\nYou have successfully escalated privileges to root!\n\nCTF{root_access_master}\n\nYou are now a true hacker!",
+      "template": "CONGRATULATIONS! \n\nYou have successfully escalated privileges to root!\n\nCTF{root_access_master}\n\nYou are now a true hacker!",
       "variables": [],
       "hidden": false,
       "permissions": "-rw-r--r--",
