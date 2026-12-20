@@ -312,7 +312,7 @@ a.arch-row:hover { background: rgba(239, 233, 220, 0.05); }
 .note .sig { font-family: var(--f-hand), cursive; font-size: 22px; color: var(--acc); margin-top: 14px; }
 /* Polaroid — genau 1×, mit Tape (1×) */
 .polaroid { background: #f6f2e8; padding: 12px 12px 14px; transform: rotate(2.2deg); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5); position: relative; margin: -18px 12px 0 auto; width: min(270px, 82%); }
-.polaroid::before { content: ''; position: absolute; top: -12px; left: 50%; transform: translateX(-50%) rotate(-2deg); width: 92px; height: 26px; background: rgba(222, 196, 140, 0.72); }
+.polaroid::before { content: ''; position: absolute; top: -12px; left: 50%; transform: translateX(-50%) rotate(-2deg); width: 92px; height: 26px; background: rgba(180, 172, 158, 0.7); }
 .polaroid .ph { aspect-ratio: 1; border: 1.5px dashed var(--mut); display: grid; place-items: center; color: var(--mut-2); font-family: var(--f-mono), monospace; font-size: 11px; letter-spacing: 0.12em; text-align: center; padding: 10px; }
 .polaroid .cap { font-family: var(--f-hand), cursive; font-size: 19px; color: #4a443a; text-align: center; margin-top: 10px; }
 @media (max-width: 900px) { .about-grid { grid-template-columns: 1fr; } .polaroid { margin: 26px 0 0 auto; } }
@@ -1784,10 +1784,10 @@ body::before { opacity: 0.03; }
    Label-Tapes (.tape) der Skills-Sektion */
 .collage .tape { position: absolute; width: 86px; height: 24px; background: rgba(222, 196, 140, 0.72); box-shadow: 0 2px 6px rgba(23, 21, 18, 0.12); }
 /* Tape-Vielfalt: washi (Default) / clear / kraft — jede Variante höchstens 3× */
-.collage .tape.tp-clear { background: linear-gradient(100deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.4) 45%, rgba(255, 255, 255, 0.66)); }
+.collage .tape.tp-clear { background: linear-gradient(100deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.4) 45%, rgba(255, 255, 255, 0.66)); clip-path: var(--tape-torn); }
 .collage .tape.tp-kraft { background: rgba(146, 112, 66, 0.66); }
 .collage .tape.t1 { top: -10px; left: 12%; transform: rotate(-5deg); }
-.collage .tape.t2 { top: -8px; right: 10%; transform: rotate(4deg); }
+.collage .tape.t2 { top: -8px; right: 10%; transform: rotate(4deg); clip-path: var(--tape-torn); }
 
 /* Boarding-Pass */
 .pass {
@@ -1872,8 +1872,8 @@ body::before { opacity: 0.03; }
 .sticky::before {
   content: ''; position: absolute; top: -12px; left: 50%;
   transform: translateX(-50%) rotate(-2deg); width: 92px; height: 24px;
-  /* clear-Variante — keine weiteren tan-Tapes mehr aneinanderreihen */
-  background: linear-gradient(100deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.4) 45%, rgba(255, 255, 255, 0.66));
+  /* olive + gerissen — eigene Kombination, klar getrennt von allen anderen Streifen */
+  background: rgba(168, 164, 124, 0.65); clip-path: var(--tape-torn);
 }
 
 /* Cutouts — direkt aufs Grid, ohne Rahmen */
@@ -1891,10 +1891,23 @@ body::before { opacity: 0.03; }
 .plate:nth-of-type(odd) { transform: rotate(-1.2deg); }
 .plate:nth-of-type(even) { transform: rotate(1deg); }
 .plate:hover { transform: rotate(0deg) translateY(-4px); }
+/* Gerissene Tape-Kante: ausgefranste Querenden für "abgerissene" Streifen */
+:root {
+  --tape-torn: polygon(1% 0%, 99% 0%, 100% 14%, 96% 30%, 100% 48%, 96% 66%, 100% 84%, 98% 100%, 2% 100%, 0% 82%, 4% 64%, 0% 46%, 4% 28%, 0% 12%);
+}
 .plate::before {
   content: ''; position: absolute; top: -10px; left: 50%; width: 84px; height: 22px;
   background: rgba(222, 196, 140, 0.7); transform: translateX(-50%) rotate(-2deg);
 }
+/* Jeder Klebestreifen auf der Seite ein Unikat: Farbe × Kante × Geometrie.
+   tan-S / kraft-T / clear-S / olive-S / gray-T / ivory-S hier, im Hero clear-T /
+   tan-T / kraft-S / olive-T, About gray-S — keine Kombination doppelt. */
+.works-grid .plate:nth-child(1)::before { left: 16%; width: 76px; height: 22px; transform: rotate(-4deg); background: rgba(222, 196, 140, 0.78); }
+.works-grid .plate:nth-child(2)::before { left: auto; right: 20%; width: 64px; height: 20px; transform: rotate(3deg); background: rgba(146, 112, 66, 0.66); clip-path: var(--tape-torn); }
+.works-grid .plate:nth-child(3)::before { width: 88px; height: 24px; transform: translateX(-50%) rotate(-2deg); background: linear-gradient(100deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.4) 45%, rgba(255, 255, 255, 0.66)); }
+.works-grid .plate:nth-child(4)::before { left: 28%; width: 70px; height: 21px; transform: rotate(5deg); background: rgba(168, 164, 124, 0.65); }
+.works-grid .plate:nth-child(5)::before { left: auto; right: 30%; width: 58px; height: 20px; transform: rotate(-6deg); background: rgba(180, 172, 158, 0.7); clip-path: var(--tape-torn); }
+.works-grid .plate:nth-child(6)::before { width: 82px; height: 23px; transform: translateX(-50%) rotate(2deg); background: rgba(238, 232, 218, 0.9); box-shadow: 0 2px 5px rgba(23, 21, 18, 0.15); }
 .plate h3 { color: var(--anthra); }
 .plate p { color: var(--txt); }
 .plate .meta { color: var(--mut); }
