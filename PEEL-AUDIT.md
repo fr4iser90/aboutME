@@ -100,8 +100,39 @@ unikates Mini-Tape als Halter, wenn gewünscht.
 Sie tragen Tapes, sind aber Link-Ziele (`a`-Targets werden im Click-Handler ignoriert).
 Bewusst so; Peel-System bleibt auf den Collage-Wand beschränkt.
 
-## 5. Vorgeschlagene Wellen
+## 5. Wellen-Plan
 
 - **Welle A (Smoothness):** F2a + F2b → Re-Messung mit demselben rAF-Probe-Skript.
 - **Welle B (Physik-Korrektheit):** F1 (z-pull pass/badge), F3 (stick-slip tapes), F4 (strap bleibt).
 - Danach: gewohnter Zyklus (build → docker → E2E → Screenshots → Commit/Push).
+
+## 6. Nachher — Welle A + B umgesetzt (2026-12-20)
+
+**Umsetzung:**
+- **F2a:** `backdrop-filter: blur(3px)` entfernt, stattdessen reines Dim (`rgba(23,21,18,.38)`).
+- **F2b:** pro-Frame-`drop-shadow`-Tween durch Schatten-Underlay ersetzt
+  (`.peel-shadow`, radial-gradient, nur opacity/transform — compositor-freundlich).
+- **F1:** Occluder-Plate: statische Kopie des Overlap-Objekts (`.peel-occluder`, z 93) über dem
+  Clone (z 92); `.peel-dim` (z 94) dimmt die Plate gleichmäßig mit der Wand. Der Pass rutscht
+  jetzt wirklich aus dem Board heraus. *Gescheiterter Erstversuch:* z-Heben des Original-Boards
+  → wirkungslos, weil das `section`-Stacking-Context jedes innere z-index einsammelt
+  (gemessen: `overlapTop` blieb `clone`).
+- **F3:** Stick-Slip für Tapes: 0.12 s Ablöse-Impuls (kleine Rotation, opacity bleibt 1) →
+  0.4 s Flug (`power2.in`, Distanz 120/-85) → opacity-Fade erst ab t+0.34 s.
+- **F4:** Badge-Strap bleibt an der Wand (`.peel-stripped` verbirgt nur den Badge-Körper),
+  der Clone reist ohne Strap.
+
+**Messwerte (gleiches rAF-Skript, headless software-raster):**
+
+| Peel | mean Frame | p95 | max |
+|---|---|---|---|
+| vorher (A as-is) | 60,1 ms | 233 ms | 233 ms |
+| **nachher** | **23,5 ms** | **33,4 ms** | **50,1 ms** |
+
+Idle bleibt 16,7 ms. Der Wert entspricht der Obergrenze aus der Isolation (Variante D: 22,2 ms) —
+die Mechanik-Add-ons (Plate, Underlay) kosten messbar nichts.
+
+**Verifizierung:** E2E 4/4 · Element-Tabelle nachher grün (Holder bei 140 ms: opacity 1 +
+Inline-Transform = Stick-Slip wie-spec; Pushes, Clone-Scales, Restore unverändert ok) ·
+Pass-initial-Screenshot: Wand unverändert, Pass bleibt hinter dem Board · Badge: Strap visible,
+Body hidden, Clone ohne Strap, Restore sauber · Tape-Flug bei ~250 ms sichtbar an der Wand.

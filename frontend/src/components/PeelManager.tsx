@@ -6,6 +6,8 @@ import gsap from 'gsap'
 type Spec = {
   holders?: string
   pushes?: string[]
+  under?: string
+  strapStays?: boolean
   weight: number
   ease: string
 }
@@ -14,9 +16,9 @@ type Spec = {
    beiseite rutschen müssen, und ein Gewicht für die Hebeträgheit.
    Choreografie: Halter/Pushes weg → Wand tritt zurück → Objekt hebt ab. */
 const SPECS: Record<string, Spec> = {
-  badge: { weight: 0.6, ease: 'power3.out' },
+  badge: { under: '.c-vinyl', strapStays: true, weight: 0.6, ease: 'power3.out' },
   patch: { holders: '.c-patch .tape', pushes: ['.c-cut2'], weight: 0.75, ease: 'power3.out' },
-  pass: { weight: 0.6, ease: 'power3.out' },
+  pass: { under: '.c-board', weight: 0.6, ease: 'power3.out' },
   vinyl: { pushes: ['.c-cut1'], weight: 0.65, ease: 'power3.out' },
   board: { holders: '.c-board .board-tape', weight: 0.95, ease: 'power3.out' },
   sticky: { holders: '.c-sticky .tp-sticky', weight: 0.5, ease: 'power2.out' },
@@ -31,7 +33,15 @@ const SPECS: Record<string, Spec> = {
 export default function PeelManager() {
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    let openState: { id: string; el: HTMLElement; clone: HTMLElement; backdrop: HTMLElement } | null = null
+    let openState: {
+      id: string
+      el: HTMLElement
+      clone: HTMLElement
+      backdrop: HTMLElement
+      shadow?: HTMLElement
+      plate?: HTMLElement
+      plateDim?: HTMLElement
+    } | null = null
     let lastFocus: HTMLElement | null = null
 
     const close = () => {
@@ -42,6 +52,10 @@ export default function PeelManager() {
       const restore = () => {
         st.backdrop.remove()
         st.clone.remove()
+        st.shadow?.remove()
+        st.plate?.remove()
+        st.plateDim?.remove()
+        st.el.classList.remove('peel-stripped')
         st.el.style.visibility = ''
         document.body.style.overflow = ''
         lastFocus?.focus?.()
@@ -54,18 +68,21 @@ export default function PeelManager() {
       const tl = gsap.timeline({ onComplete: restore })
       tl.to(st.clone, { x: 0, y: 0, scale: 1, rotation: 0, duration: 0.5, ease: 'power3.inOut' }, 0)
         .to(st.backdrop, { opacity: 0, duration: 0.4, ease: 'power1.out' }, 0)
-        .add(
-          () => {
-            st.el.style.visibility = ''
-            document.body.style.overflow = ''
-          },
-          0.45
-        )
+      if (st.shadow) tl.to(st.shadow, { opacity: 0, duration: 0.35, ease: 'power1.out' }, 0)
+      tl.add(
+        () => {
+          st.el.classList.remove('peel-stripped')
+          st.el.style.visibility = ''
+          document.body.style.overflow = ''
+        },
+        0.45
+      )
       if (spec.holders) {
         gsap.utils.toArray<HTMLElement>(spec.holders).forEach((h, i) => {
+          const dir = i % 2 ? 1 : -1
           tl.fromTo(
             h,
-            { x: 60, y: -45, rotation: 45, opacity: 0 },
+            { x: dir * 120, y: -85, rotation: dir * 70, opacity: 0 },
             { x: 0, y: 0, rotation: 0, opacity: 1, duration: 0.32, ease: 'back.out(1.7)' },
             0.5 + i * 0.08
           )
@@ -92,6 +109,7 @@ export default function PeelManager() {
       clone.removeAttribute('data-peel')
       clone.style.opacity = '1'
       if (spec.holders) clone.querySelectorAll(spec.holders).forEach((n) => n.remove())
+      if (spec.strapStays) clone.querySelector('.strap')?.remove()
       Object.assign(clone.style, {
         position: 'fixed',
         left: `${rect.left}px`,
@@ -102,8 +120,48 @@ export default function PeelManager() {
         zIndex: '92',
       })
       document.body.appendChild(clone)
-      el.style.visibility = 'hidden'
+      if (spec.strapStays) el.classList.add('peel-stripped')
+      else el.style.visibility = 'hidden'
       document.body.style.overflow = 'hidden'
+
+      // Occluder-Plate: liegt das Objekt hinter einem anderen, deckt eine statische
+      // Kopie dieses Objects den Clone ab — der Clone rutscht dann wirklich
+      // darunter heraus statt sofort vorn aufzutauchen. (Das Original kann nicht
+      // nach oben: das section-Stacking-Context fängt jedes z-index ein.)
+      let plate: HTMLElement | undefined
+      let plateDim: HTMLElement | undefined
+      if (spec.under && !reduced) {
+        const occl = document.querySelector<HTMLElement>(spec.under)
+        if (occl) {
+          const or = occl.getBoundingClientRect()
+          plate = occl.cloneNode(true) as HTMLElement
+          plate.classList.add('peel-occluder')
+          plate.removeAttribute('data-peel')
+          plate.removeAttribute('data-reveal')
+          plate.removeAttribute('role')
+          plate.removeAttribute('tabindex')
+          Object.assign(plate.style, {
+            position: 'fixed',
+            left: `${or.left}px`,
+            top: `${or.top}px`,
+            width: `${or.width}px`,
+            height: `${or.height}px`,
+            margin: '0',
+            zIndex: '93',
+          })
+          document.body.appendChild(plate)
+          plateDim = document.createElement('div')
+          plateDim.className = 'peel-dim'
+          Object.assign(plateDim.style, {
+            left: `${or.left}px`,
+            top: `${or.top}px`,
+            width: `${or.width}px`,
+            height: `${or.height}px`,
+            opacity: '0',
+          })
+          document.body.appendChild(plateDim)
+        }
+      }
 
       const maxW = window.innerWidth * 0.82
       const maxH = window.innerHeight * 0.78
@@ -111,8 +169,21 @@ export default function PeelManager() {
       const dx = window.innerWidth / 2 - (rect.left + rect.width / 2)
       const dy = window.innerHeight / 2 - (rect.top + rect.height / 2)
 
+      // Schatten-Underlay statt drop-shadow-Tween: compositor-freundlich (opacity/transform)
+      const shadow = document.createElement('div')
+      shadow.className = 'peel-shadow'
+      const sw = rect.width * s * 1.25
+      const sh = rect.height * s * 1.25
+      Object.assign(shadow.style, {
+        left: `${window.innerWidth / 2 - sw / 2}px`,
+        top: `${window.innerHeight / 2 - sh / 2}px`,
+        width: `${sw}px`,
+        height: `${sh}px`,
+      })
+      document.body.appendChild(shadow)
+
       backdrop.addEventListener('click', close)
-      openState = { id, el, clone, backdrop }
+      openState = { id, el, clone, backdrop, shadow, plate, plateDim }
 
       if (reduced) {
         backdrop.style.opacity = '1'
@@ -121,43 +192,37 @@ export default function PeelManager() {
       }
 
       const tl = gsap.timeline()
-      // 1) Halter lösen sich vom Kleber; Überlapp-Objekte rutschen beiseite
+      // 1) Halter: Stick-Slip — kleben kurz fest, Ablöse-Impuls, dann Flug;
+      //    opacity erst spät weg, damit der Abzug sichtbar bleibt.
       if (spec.holders) {
         gsap.utils.toArray<HTMLElement>(spec.holders).forEach((h, i) => {
-          tl.to(
-            h,
-            {
-              x: i % 2 ? 70 : -60,
-              y: -50,
-              rotation: i % 2 ? 50 : -45,
-              opacity: 0,
-              duration: 0.32,
-              ease: 'power2.in',
-            },
-            i * 0.07
-          )
+          const dir = i % 2 ? 1 : -1
+          const t0 = i * 0.07
+          tl.to(h, { x: dir * 8, y: -6, rotation: dir * 9, duration: 0.12, ease: 'power1.out' }, t0)
+          tl.to(h, { x: dir * 120, y: -85, rotation: dir * 70, duration: 0.4, ease: 'power2.in' }, t0 + 0.12)
+          tl.to(h, { opacity: 0, duration: 0.16, ease: 'power1.in' }, t0 + 0.34)
         })
       }
+      // Überlapp-Objekte rutschen beiseite
       const pushAt = spec.holders ? 0.16 : 0
       spec.pushes?.forEach((sel, i) => {
         tl.to(sel, { x: 85, y: -26, rotation: 7, duration: 0.4, ease: 'power2.out' }, pushAt + i * 0.05)
       })
-      // 2) Wand tritt zurück, Objekt hebt ab zur Kamera — Trägheit pro Gewicht
+      // 2) Wand tritt zurück (auch die Occluder-Fläche), Objekt hebt ab — Trägheit pro Gewicht
       const liftAt = pushAt + 0.3
       const liftDur = 0.55 + spec.weight * 0.35
       tl.to(backdrop, { opacity: 1, duration: 0.35, ease: 'power1.in' }, liftAt - 0.12)
+      if (plateDim) tl.to(plateDim, { opacity: 1, duration: 0.35, ease: 'power1.in' }, liftAt - 0.12)
       tl.fromTo(
         clone,
-        { x: 0, y: 0, scale: 1, filter: 'drop-shadow(0 10px 16px rgba(23,21,18,0.28))' },
-        {
-          x: dx,
-          y: dy,
-          scale: s,
-          duration: liftDur,
-          ease: spec.ease,
-          transformOrigin: 'center center',
-          filter: 'drop-shadow(0 36px 60px rgba(23,21,18,0.45))',
-        },
+        { x: 0, y: 0, scale: 1 },
+        { x: dx, y: dy, scale: s, duration: liftDur, ease: spec.ease, transformOrigin: 'center center' },
+        liftAt
+      )
+      tl.fromTo(
+        shadow,
+        { opacity: 0, scale: 0.85 },
+        { opacity: 1, scale: 1, duration: liftDur, ease: spec.ease, transformOrigin: 'center center' },
         liftAt
       )
       // Landung: Settlement-Kippen, schwere Objekte kippen weniger

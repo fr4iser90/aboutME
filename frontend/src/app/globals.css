@@ -2002,7 +2002,18 @@ a.arch-row:hover { background: rgba(23, 21, 18, 0.05); }
 .terminal-output-area { background: #10141a; }
 
 /* ---------------- Peel-Interaktion: Objekt wird von der Wand abgehoben ---------------- */
-.peel-backdrop { position: fixed; inset: 0; background: rgba(23, 21, 18, 0.34); backdrop-filter: blur(3px); opacity: 0; z-index: 90; }
+.peel-backdrop { position: fixed; inset: 0; background: rgba(23, 21, 18, 0.38); opacity: 0; z-index: 90; }
+/* Schatten-Underlay: weiche Radiale statt teurem drop-shadow-Filter pro Frame */
+.peel-shadow {
+  position: fixed; opacity: 0; z-index: 91; pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(23, 21, 18, 0.42), rgba(23, 21, 18, 0) 68%);
+}
+/* Statische Kopie des Overlap-Objekts als Okklusions-Plate über dem Clone */
+.peel-occluder { pointer-events: none; }
+/* Dim-Fläche über der Plate, damit die Wand gleichmäßig abdunkelt */
+.peel-dim { position: fixed; background: rgba(23, 21, 18, 0.38); z-index: 94; pointer-events: none; }
+/* Badge-Strap bleibt an der Wand, nur der Badge-Körper verschwindet */
+.peel-stripped > *:not(.strap) { visibility: hidden; }
 .peel-clone { will-change: transform; }
 [data-peel] { cursor: pointer; }
 [data-peel]:focus-visible { outline: 2px dashed var(--acc); outline-offset: 4px; }
