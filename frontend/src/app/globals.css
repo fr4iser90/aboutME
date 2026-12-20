@@ -2012,7 +2012,16 @@ a.arch-row:hover { background: rgba(23, 21, 18, 0.05); }
 .peel-occluder { pointer-events: none; }
 /* Dim-Fläche über der Plate, damit die Wand gleichmäßig abdunkelt */
 .peel-dim { position: fixed; background: rgba(23, 21, 18, 0.38); z-index: 94; pointer-events: none; }
-/* Badge-Strap bleibt an der Wand, nur der Badge-Körper verschwindet */
+/* Badge-Strap bleibt an der Wand, nur der Badge-Körper verschwindet —
+   Karten-Hintergrund muss mit weg, sonst klebt eine leere Karte an der Wand */
+.peel-hidden > * { visibility: hidden; }
+/* Holder fliegen als Kinder des Originals mit — sie dürfen sichtbar bleiben,
+   sonst verschwindet der Klebestreifen instant mit dem versteckten Eltern-Element */
+.peel-hidden > .tape,
+.peel-hidden > .board-tape,
+.peel-hidden > .tp-sticky,
+.peel-hidden > .tp-polaroid { visibility: visible; }
+.peel-stripped { background: none; box-shadow: none; border: none; }
 .peel-stripped > *:not(.strap) { visibility: hidden; }
 .peel-clone { will-change: transform; }
 [data-peel] { cursor: pointer; }

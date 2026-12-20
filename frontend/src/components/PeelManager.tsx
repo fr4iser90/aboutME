@@ -55,8 +55,7 @@ export default function PeelManager() {
         st.shadow?.remove()
         st.plate?.remove()
         st.plateDim?.remove()
-        st.el.classList.remove('peel-stripped')
-        st.el.style.visibility = ''
+        st.el.classList.remove('peel-stripped', 'peel-hidden')
         document.body.style.overflow = ''
         lastFocus?.focus?.()
       }
@@ -71,8 +70,7 @@ export default function PeelManager() {
       if (st.shadow) tl.to(st.shadow, { opacity: 0, duration: 0.35, ease: 'power1.out' }, 0)
       tl.add(
         () => {
-          st.el.classList.remove('peel-stripped')
-          st.el.style.visibility = ''
+          st.el.classList.remove('peel-stripped', 'peel-hidden')
           document.body.style.overflow = ''
         },
         0.45
@@ -120,8 +118,10 @@ export default function PeelManager() {
         zIndex: '92',
       })
       document.body.appendChild(clone)
+      // Klasse statt Inline-Style: GSAP-clearProps in ScrollReveal könnte
+      // inline visibility wieder löschen und das Original zurückholen
       if (spec.strapStays) el.classList.add('peel-stripped')
-      else el.style.visibility = 'hidden'
+      else el.classList.add('peel-hidden')
       document.body.style.overflow = 'hidden'
 
       // Occluder-Plate: liegt das Objekt hinter einem anderen, deckt eine statische
@@ -130,10 +130,14 @@ export default function PeelManager() {
       // nach oben: das section-Stacking-Context fängt jedes z-index ein.)
       let plate: HTMLElement | undefined
       let plateDim: HTMLElement | undefined
+      let exitY = 0
       if (spec.under && !reduced) {
         const occl = document.querySelector<HTMLElement>(spec.under)
         if (occl) {
           const or = occl.getBoundingClientRect()
+          // Nach oben rausziehen, bis das Blatt die Oberkante des Overlap-
+          // Objekts verlassen hat — danach frei zur Kamera
+          exitY = Math.min(140, Math.max(0, rect.bottom - or.top + 14))
           plate = occl.cloneNode(true) as HTMLElement
           plate.classList.add('peel-occluder')
           plate.removeAttribute('data-peel')
@@ -198,9 +202,9 @@ export default function PeelManager() {
         gsap.utils.toArray<HTMLElement>(spec.holders).forEach((h, i) => {
           const dir = i % 2 ? 1 : -1
           const t0 = i * 0.07
-          tl.to(h, { x: dir * 8, y: -6, rotation: dir * 9, duration: 0.12, ease: 'power1.out' }, t0)
-          tl.to(h, { x: dir * 120, y: -85, rotation: dir * 70, duration: 0.4, ease: 'power2.in' }, t0 + 0.12)
-          tl.to(h, { opacity: 0, duration: 0.16, ease: 'power1.in' }, t0 + 0.34)
+          tl.to(h, { x: dir * 10, y: -8, rotation: dir * 12, duration: 0.18, ease: 'power1.out' }, t0)
+          tl.to(h, { x: dir * 120, y: -85, rotation: dir * 70, duration: 0.55, ease: 'power1.in' }, t0 + 0.18)
+          tl.to(h, { opacity: 0, duration: 0.22, ease: 'power1.in' }, t0 + 0.55)
         })
       }
       // Überlapp-Objekte rutschen beiseite
@@ -213,20 +217,27 @@ export default function PeelManager() {
       const liftDur = 0.55 + spec.weight * 0.35
       tl.to(backdrop, { opacity: 1, duration: 0.35, ease: 'power1.in' }, liftAt - 0.12)
       if (plateDim) tl.to(plateDim, { opacity: 1, duration: 0.35, ease: 'power1.in' }, liftAt - 0.12)
-      tl.fromTo(
+      // Phase 1: aus dem Overlap-Objekt herausziehen (nach oben)
+      const liftStart = liftAt + (exitY > 0 ? 0.22 : 0)
+      if (exitY > 0) tl.to(clone, { y: -exitY, duration: 0.32, ease: 'power2.out' }, liftAt - 0.05)
+      // Phase 2: frei zur Kamera
+      tl.to(
         clone,
-        { x: 0, y: 0, scale: 1 },
         { x: dx, y: dy, scale: s, duration: liftDur, ease: spec.ease, transformOrigin: 'center center' },
-        liftAt
+        liftStart
       )
       tl.fromTo(
         shadow,
         { opacity: 0, scale: 0.85 },
         { opacity: 1, scale: 1, duration: liftDur, ease: spec.ease, transformOrigin: 'center center' },
-        liftAt
+        liftStart
       )
       // Landung: Settlement-Kippen, schwere Objekte kippen weniger
-      tl.to(clone, { rotation: (1 - spec.weight) * 2.2, duration: 0.28, ease: 'power1.out' }, liftAt + liftDur)
+      tl.to(clone, { rotation: (1 - spec.weight) * 2.2, duration: 0.28, ease: 'power1.out' }, liftStart + liftDur)
+      // Okklusions-Plate ist nur beim Herausziehen nötig — danach darf das
+      // Original (gedimmt) zurück, der Clone liegt vorn
+      if (plate) tl.to(plate, { opacity: 0, duration: 0.3, ease: 'power1.out' }, liftStart + liftDur)
+      if (plateDim) tl.to(plateDim, { opacity: 0, duration: 0.3, ease: 'power1.out' }, liftStart + liftDur)
     }
 
     const onClick = (e: MouseEvent) => {

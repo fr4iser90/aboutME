@@ -136,3 +136,34 @@ die Mechanik-Add-ons (Plate, Underlay) kosten messbar nichts.
 Inline-Transform = Stick-Slip wie-spec; Pushes, Clone-Scales, Restore unverändert ok) ·
 Pass-initial-Screenshot: Wand unverändert, Pass bleibt hinter dem Board · Badge: Strap visible,
 Body hidden, Clone ohne Strap, Restore sauber · Tape-Flug bei ~250 ms sichtbar an der Wand.
+
+## 7. Nachbesserung (2026-12-20, User-Feedback nach Welle A+B)
+
+**F8 — Plate lag vorn auf dem vergrößerten Clone.** Im Open-State deckte die Board-Plate
+das vergrößerte Pass rechts ab. Fix: Plate + Plate-Dim blenden am Lift-Ende aus (0,3 s) —
+das Original-Board (gedimmt) erscheint dahinter, der Clone liegt vorn.
+
+**F9 — Auszugs-Richtung.** Der Pass wurde previously mittig zum Center gezogen (quer über
+Board-Fläche). Neu: Phase 1 zieht das Blatt **nach oben** aus der Oberkante des Overlap-
+Objekts heraus (`exitY = rect.bottom − occl.top + 14`, gedeckelt 140 px), Phase 2 hebt frei
+zur Kamera. Gilt für Pass (Board) und Badge (Vinyl).
+
+**F10 — Leere Karte klebte an der Wand (Badge).** `.peel-stripped` verbarg nur die Kinder,
+der Karten-Hintergrund blieb. Fix: `.peel-stripped { background: none; box-shadow: none;
+border: none; }` — an der Wand bleibt nur der Strap.
+
+**F11 — Klebestreifen verschwand instant (Fish, eigentlich alle).** Die fliegenden Halter
+sind Kinder des Originals; das Original wird beim Peel versteckt → der Tape-Flug war ab
+Frame 1 unsichtbar. Fix: `.peel-hidden > *` verbarg die Kinder, die Holder-Klassen
+(`.tape`, `.board-tape`, `.tp-sticky`, `.tp-polaroid`) bleiben `visibility: visible` und
+fliegen sichtbar. Physikalisch korrekt: das vergrößerte Blatt liegt vorn vor der Wand,
+der Tape-Flug dahinter.
+
+**Hardening:** Verbergen des Originals umgestellt von Inline-`visibility` auf Klasse
+(`.peel-hidden`) — GSAP-`clearProps` aus ScrollReveal kann Inline-Styles löschen und das
+Original sonst während des Peels zurückholen.
+
+**Verifizierung:** E2E 4/4 · Board-Tape bei 300 ms sichtbar im Flug (Crop) · Fish-Tape bei
+400 ms sichtbar im Flug · Badge-Wand = nur Strap (Crop + DOM: photo hidden, bg transparent,
+strap visible, stabil über 1,5 s) · Pass-Exit-Slide nach oben + Open-State ohne Plate ·
+Restore der Wand vollständig.
