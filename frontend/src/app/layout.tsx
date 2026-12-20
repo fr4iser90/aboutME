@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { Inter, Fraunces, JetBrains_Mono, Caveat } from 'next/font/google'
 import userJson from '../../public/data/user.json'
+import PeelManager from '../components/PeelManager'
 import './globals.css'
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
@@ -19,6 +20,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="de">
       <body className={`${inter.variable} ${fraunces.variable} ${jetbrains.variable} ${caveat.variable}`}>
         {children}
+        <PeelManager />
       </body>
     </html>
   )

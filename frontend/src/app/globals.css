@@ -312,7 +312,10 @@ a.arch-row:hover { background: rgba(239, 233, 220, 0.05); }
 .note .sig { font-family: var(--f-hand), cursive; font-size: 22px; color: var(--acc); margin-top: 14px; }
 /* Polaroid — genau 1×, mit Tape (1×) */
 .polaroid { background: #f6f2e8; padding: 12px 12px 14px; transform: rotate(2.2deg); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5); position: relative; margin: -18px 12px 0 auto; width: min(270px, 82%); }
-.polaroid::before { content: ''; position: absolute; top: -12px; left: 50%; transform: translateX(-50%) rotate(-2deg); width: 92px; height: 26px; background: rgba(180, 172, 158, 0.7); }
+/* Polaroid-Tape als echtes Element — Same Prinzip */
+.tp-polaroid { position: absolute; top: -12px; left: 50%; transform: translateX(-50%) rotate(-2deg); width: 92px; height: 26px; background: rgba(180, 172, 158, 0.7); }
+/* Board-Halter: der Kleber unten am Board — löst sich beim Klick zuerst */
+.board-tape { position: absolute; bottom: -10px; left: 34%; width: 76px; height: 22px; background: rgba(188, 140, 110, 0.6); transform: rotate(-3deg); box-shadow: 0 2px 6px rgba(23, 21, 18, 0.12); }
 .polaroid .ph { aspect-ratio: 1; border: 1.5px dashed var(--mut); display: grid; place-items: center; color: var(--mut-2); font-family: var(--f-mono), monospace; font-size: 11px; letter-spacing: 0.12em; text-align: center; padding: 10px; }
 .polaroid .cap { font-family: var(--f-hand), cursive; font-size: 19px; color: #4a443a; text-align: center; margin-top: 10px; }
 @media (max-width: 900px) { .about-grid { grid-template-columns: 1fr; } .polaroid { margin: 26px 0 0 auto; } }
@@ -1869,10 +1872,10 @@ body::before { opacity: 0.03; }
   font-family: var(--f-mono), monospace; font-size: 12.5px; line-height: 1.65;
   box-shadow: 0 12px 26px rgba(23, 21, 18, 0.18); position: relative;
 }
-.sticky::before {
-  content: ''; position: absolute; top: -12px; left: 50%;
+/* Sticky-Tape als echtes Element (kein ::before), damit es sich beim Klick ablöst */
+.tp-sticky {
+  position: absolute; top: -12px; left: 50%;
   transform: translateX(-50%) rotate(-2deg); width: 92px; height: 24px;
-  /* olive + gerissen — eigene Kombination, klar getrennt von allen anderen Streifen */
   background: rgba(168, 164, 124, 0.65); clip-path: var(--tape-torn);
 }
 
@@ -1997,6 +2000,12 @@ a.arch-row:hover { background: rgba(23, 21, 18, 0.05); }
 .terminal::before { left: 6%; transform: rotate(-4deg); }
 .terminal::after { right: 6%; transform: rotate(3deg); }
 .terminal-output-area { background: #10141a; }
+
+/* ---------------- Peel-Interaktion: Objekt wird von der Wand abgehoben ---------------- */
+.peel-backdrop { position: fixed; inset: 0; background: rgba(23, 21, 18, 0.34); backdrop-filter: blur(3px); opacity: 0; z-index: 90; }
+.peel-clone { will-change: transform; }
+[data-peel] { cursor: pointer; }
+[data-peel]:focus-visible { outline: 2px dashed var(--acc); outline-offset: 4px; }
 
 /* ---------------- Mobile: eigene Komposition, kein Desktop-Stapel ----------------
    Leichte Kippwinkel + seitliche Versätze halten die Collage-Identität,
