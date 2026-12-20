@@ -1,0 +1,107 @@
+# Peel-Audit — Collage-Elemente, Choreografie, Befunde
+
+Stand: 2026-12-20 · Branche `static` · Methode: Playwright-Proben (Element-für-Element),
+Stacking-Check via `elementFromPoint`, FPS-Messung via rAF-Timestamps in headless Chromium.
+
+> Hinweis FPS: headless rendert software-seitig (kein GPU). Absolute Werte sind damit
+> pessimistisch, die **relativen Kosten** (A/B/C/D) sind aber belastbar. Idle = 16,7 ms (60 fps).
+
+---
+
+## 1. Stacking-Reihenfolge (gemessen, DOM-Order ohne z-index)
+
+DOM-Reihenfolge Hero: `badge → patch → pass → sig → vinyl → board → sticky → fish → cut1 → cut2 → cut3 → mono`.
+Spätere Elemente liegen oben. Empirisch bestätigt an den Überlappungs-Zentren:
+
+| Oberfläche | Unterfläche | Confirmed |
+|---|---|---|
+| `.c-fish` | `.c-board` | ✓ |
+| `.c-board` | `.c-pass` | ✓ ← **Pass hängt hinter dem Board** |
+| `.c-cut2` | `.c-patch` | ✓ (Push-Partner des Patch) |
+| `.c-cut1` | `.c-vinyl` | ✓ (Push-Partner des Vinyl) |
+| `.c-vinyl` | `.c-badge` | ✓ (kleine Überlappung, 1 Zeile) |
+| `.c-sig` | `.c-patch` | ✓ (Text liegt auf Patch-Kante — unkritisch) |
+
+## 2. Elemente-Inventar (12 Peel-Ziele)
+
+Gemess pro Element: Klick → t+140 ms Holder-Status → t+500 ms Push → t+1500 ms Clone/Backdrop →
+Escape +1400 ms Restore.
+
+| Element | Medium / Charakter | Halter (DOM) | Überlappung | Push | weight / ease | Holder-Mid (140 ms) | Clone-Scale | Restore |
+|---|---|---|---|---|---|---|---|---|
+| badge | Lanyard-Badge, schwarz | **keiner** (Strap reist im Clone mit) | unter vinyl | — | 0.6 / power3 | kein-halter | 1.88 | ✓ |
+| patch | Foto-Patch, Risskante | `.tape` ×2 (clear + torn) | über patch liegt cut2 | `.c-cut2` | 0.75 / power3 | opacity 0.91, inline-T ✓ | 2.98 | ✓ |
+| pass | Boarding-Pass, Stempel+Handschrift | **keiner** | **hinter board** | — | 0.6 / power3 | kein-halter | 2.38 | ✓ |
+| vinyl | Vinyl-Karte, Playlist | **keiner** | über vinyl liegt cut1 | `.c-cut1` | 0.65 / power3 | kein-halter | 2.47 | ✓ |
+| board | Kraft-Board, 4 Polaroids, Caption | `.board-tape` (unten) | über pass, unter fish | — | 0.95 / power3 | opacity 0.94, inline-T ✓ | 1.86 | ✓ |
+| sticky | Gelber Notizzettel, Mono-Text | `.tp-sticky` (olive, gerissen) | keine | — | 0.5 / power2 | opacity 0.94 ✓ | 2.98 | ✓ |
+| fish | Angeln-Strip, 3 Polaroids, Handschrift | `.tp-kraft` | über board | — | 0.55 / power2 | opacity 0.92 ✓ | 2.97 | ✓ |
+| cut1 | Jonny-Cutout (Pudel) | keiner (klebt) | über vinyl | — | 0.35 / power2 | kein-halter | 3.00 | ✓ |
+| cut2 | Chihuahua-Cutout (laufend) | keiner (klebt) | über patch | — | 0.35 / power2 | kein-halter | 2.95 | ✓ |
+| cut3 | Chihuahua-Cutout (liegend) | keiner (klebt) | keine | — | 0.35 / power2 | kein-halter | 3.00 | ✓ |
+| note | Archiv-Notiz (About-Sektion) | keiner | keine | — | 0.5 / power2 | kein-halter | ✓ (Klick verifiziert) | ✓ |
+| polaroid | Polaroid jonny ♥ (About-Sektion) | `.tp-polaroid` | keine | — | 0.5 / power2 | opacity 0.92 ✓ | 2.32 | ✓ |
+
+**Basics auf allen Elementen grün:** Holder fliegen (Inline-Transform + opacity-Fade),
+Pushes rutschen (patch→cut2, vinyl→cut1), Clone fixiert + backdrop geblurred, Scale gewichtet,
+Restore vollständig (Clone weg, Holder opacity 1, Body-Overflow zurück, Fokus zurück).
+
+## 3. Smoothness-Messung (Patch-Peel, 1,7 s)
+
+| Variante | mean Frame | p95 | max |
+|---|---|---|---|
+| Idle (ohne Peel) | 16,7 ms | — | — |
+| **A** as-is | **60,1 ms** | 233 ms | 233 ms |
+| **B** ohne `backdrop-filter: blur(3px)` | 44,3 ms | 166 ms | 166 ms |
+| **C** ohne Clone-`drop-shadow`-Tween | 43,3 ms | 83 ms | 83 ms |
+| **D** blur + shadow beide aus | **22,2 ms** | 33 ms | 50 ms |
+
+Lesart: **blur ≈ +16 ms/Frame, drop-shadow-Tween ≈ +17 ms/Frame** (CPU-Raster).
+Beide sind die Jank-Quellen; der Rest (Transforms, Holder-Flug) ist ok.
+
+## 4. Befunde & Fix-Liste
+
+**F1 — Pass zieht nicht aus dem Board heraus.**
+Der Clone startet mit z-index 92 sofort *vor* dem Board, obwohl der Pass auf der Wand *hinter*
+dem Board liegt → die Illusion „aus dem Hintergrund gezogen" fehlt.
+*Fix:* Clone für Pass (und badge/vinyl analog) zunächst unter dem Board starten
+(z-index unter `.c-board`), sobald die Clone-Rect die Board-Rect verlässt, auf 92 heben —
+das Sheet wird sichtbar aus dem Board herausgezogen und kommt dann nach vorn.
+
+**F2 — Smoothness (siehe Messung).**
+*Fix a:* `backdrop-filter: blur(3px)` entfernen, stattdessen reine Dim-Schicht
+(`rgba(23,21,18,.38)`) — der Depth-Effekt kommt ohnehin aus Scale + Schatten.
+*Fix b:* `filter: drop-shadow` nicht mehr pro Frame tweedeen, sondern einmalig beim Lift-Start
+setzen und die Tiefen-Entwicklung über eine separate Schatten-Underlay-Fläche (opacity/transform,
+compositor-freundlich) andeuten. Ziel headless: mean ≤ 30 ms.
+
+**F3 — Klebestreifen-Abzug barely sichtbar.**
+`power2.in` + Early-Fade + verdeckte Startposition (board-tape unter fish, patch-tapes knapp)
+⇒ zum t≈180 ms hat das Tape kaum bewegt und ist fast durchsichtig; der „Abzieheffekt" liegt
+hinter der Occlusion.
+*Fix:* Stick-Slip: erste ~30 % der Zeit langsame Ablöse-Impuls (kleiner Rotation-/Y-Impuls,
+opacity bleibt 1), dann Flug; opacity erst in den letzten 40 % ausblenden; Flugdistanz vergrößern.
+
+**F4 — Badge-Strap verschwindet von der Wand.**
+Der Strap ist Kind des Badge-Elements → beim Peel verschwindet er together mit dem Original
+(sichtbar), im Clone reist eine Kopie mit. Physikalisch hängt das Badge am Strap: der Strap
+bleibt an der Wand, das Badge kommt ab.
+*Fix (Vorschlag):* beim Open das Original nicht komplett hidden, sondern nur
+`badge-photo/badge-name/badge-sub` ausblenden, Strap bleibt; Clone excludet `.strap`.
+
+**F5 — Cutouts ohne Halter = korrekt.**
+Cutouts „kleben" (Collage-Kleber, kein Tape) → reines Heben ist physikalisch richtig. Keep.
+
+**F6 — note ohne Halter = bewusst.**
+Notiz liegt ohne Tape auf der Wand ( Archiv-Zettel); kein Tape nötig. Optional: eigenes
+unikates Mini-Tape als Halter, wenn gewünscht.
+
+**F7 — Works-Plates sind keine Peel-Ziele.**
+Sie tragen Tapes, sind aber Link-Ziele (`a`-Targets werden im Click-Handler ignoriert).
+Bewusst so; Peel-System bleibt auf den Collage-Wand beschränkt.
+
+## 5. Vorgeschlagene Wellen
+
+- **Welle A (Smoothness):** F2a + F2b → Re-Messung mit demselben rAF-Probe-Skript.
+- **Welle B (Physik-Korrektheit):** F1 (z-pull pass/badge), F3 (stick-slip tapes), F4 (strap bleibt).
+- Danach: gewohnter Zyklus (build → docker → E2E → Screenshots → Commit/Push).
