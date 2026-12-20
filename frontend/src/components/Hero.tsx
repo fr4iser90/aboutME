@@ -41,7 +41,8 @@ export default function Hero({
         <div className="obj pass c-pass" data-reveal>
           <span className="pass-k">portfolio · design × technology</span>
           <span className="pass-sub">admit one — est. 2019 → present</span>
-          <span className="barcode" aria-hidden="true" />
+          <span className="pass-stamp" aria-hidden="true">alles selbst gebaut</span>
+          <span className="pass-hand hand">kein cloud-abo — nur zeit.</span>
         </div>
 
         <div className="obj c-sig" data-reveal>

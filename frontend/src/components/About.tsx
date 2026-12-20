@@ -2,7 +2,7 @@ import { IMG, img } from '@/lib/images'
 
 const DEFAULT_QUOTE = '„Ich baue nicht für demos. Ich baue, weil ich es selbst nutze.“'
 const DEFAULT_INTRO =
-  'Homelab auf NixOS, Container auf Core, Code auf GitHub — der Stack ist klein, aber komplett selbst getragen.'
+  'Homelab auf NixOS, Container auf meinem Server zuhause, Code auf GitHub — der Stack ist klein, aber komplett selbst getragen.'
 
 export default function About({
   content,
