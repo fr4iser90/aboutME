@@ -474,14 +474,28 @@ async function getCurrentPermissions(path: string, filesystem: FakeFileSystem): 
   return 'rw-r--r--'
 }
 
+// Owner/Group folgen dem Username aus der Terminal-OS-Struktur (real oder Demo)
+let osUserCache: string | null = null
+async function osUsername(): Promise<string> {
+  if (osUserCache) return osUserCache
+  let name = 'user'
+  try {
+    const res = await fetch('/data/fake-os-structure.json')
+    const data = await res.json()
+    name = data?.system?.username || 'user'
+  } catch {
+    name = 'user'
+  }
+  osUserCache = name
+  return name
+}
+
 async function getCurrentOwner(path: string, filesystem: FakeFileSystem): Promise<string> {
-  // Simulate getting current owner - this should be dynamic based on context
-  return 'fr4iser' // This is a simulation function, keeping static for now
+  return osUsername()
 }
 
 async function getCurrentGroup(path: string, filesystem: FakeFileSystem): Promise<string> {
-  // Simulate getting current group - this should be dynamic based on context
-  return 'fr4iser' // This is a simulation function, keeping static for now
+  return osUsername()
 }
 
 function getUserGroups(user: string): string[] {

@@ -1,0 +1,70 @@
+{
+  "projects": [
+    {
+      "id": 1,
+      "name": "demo-homelab",
+      "description": "Selbst gehostete Services, als Compose-Stack (Demo-Eintrag).",
+      "githubUrl": "https://github.com/example/demo-homelab",
+      "language": "Shell",
+      "stars": 5,
+      "forks": 1,
+      "featured": true,
+      "category": "NixOS",
+      "technologies": ["Shell"],
+      "demoUrl": null,
+      "status": "Active",
+      "createdAt": "2024-01-01T00:00:00Z",
+      "updatedAt": "2026-12-01T00:00:00Z"
+    },
+    {
+      "id": 2,
+      "name": "demo-gateway",
+      "description": "On-Premises-API-Gateway mit Vision-Pipeline (Demo-Eintrag).",
+      "githubUrl": "https://github.com/example/demo-gateway",
+      "language": "Python",
+      "stars": 3,
+      "forks": 0,
+      "featured": true,
+      "category": "Experiment",
+      "technologies": ["Python"],
+      "demoUrl": null,
+      "status": "Active",
+      "createdAt": "2024-06-01T00:00:00Z",
+      "updatedAt": "2026-12-10T00:00:00Z"
+    },
+    {
+      "id": 3,
+      "name": "demo-web",
+      "description": "Statische Portfolio-Seite (du liest gerade eine Demo-Version).",
+      "githubUrl": "https://github.com/example/demo-web",
+      "language": "TypeScript",
+      "stars": 2,
+      "forks": 0,
+      "featured": false,
+      "category": "Web",
+      "technologies": ["TypeScript"],
+      "demoUrl": null,
+      "status": "Active",
+      "createdAt": "2025-01-01T00:00:00Z",
+      "updatedAt": "2026-12-15T00:00:00Z"
+    },
+    {
+      "id": 4,
+      "name": "demo-tools",
+      "description": "Kleine Automatisierungs-Skripte (Demo-Eintrag).",
+      "githubUrl": "https://github.com/example/demo-tools",
+      "language": "Python",
+      "stars": 1,
+      "forks": 0,
+      "featured": false,
+      "category": "Automation",
+      "technologies": ["Python"],
+      "demoUrl": null,
+      "status": "Archived",
+      "createdAt": "2023-01-01T00:00:00Z",
+      "updatedAt": "2024-01-01T00:00:00Z"
+    }
+  ],
+  "lastUpdated": "2026-12-20T00:00:00Z",
+  "summary": { "own": 4, "active": 3, "archived": 1, "forks": 0 }
+}

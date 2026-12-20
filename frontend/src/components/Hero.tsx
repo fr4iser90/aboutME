@@ -7,7 +7,14 @@ export default function Hero({
   services,
   aboutExcerpt,
 }: {
-  user: { followers: number; publicRepos: number; username: string }
+  user: {
+    followers: number
+    publicRepos: number
+    username: string
+    name?: string
+    slogan?: string
+    tagline?: string
+  }
   services: Service[]
   aboutExcerpt: string
 }) {
@@ -19,15 +26,15 @@ export default function Hero({
           <span className="badge-photo">
             <img src={img(IMG.badge)} alt="" />
           </span>
-          <span className="badge-name">fr4iser</span>
-          <span className="badge-sub">nixos · self-hosted</span>
+          <span className="badge-name">{user.username}</span>
+          <span className="badge-sub">{user.tagline}</span>
         </div>
 
         <div className="obj torn c-patch" data-reveal>
           <span className="tape t1" aria-hidden="true" />
           <span className="tape t2" aria-hidden="true" />
-          <img src={img(IMG.patch[0])} alt="Hund" />
-          <img src={img(IMG.patch[1])} alt="Hund" />
+          <img src={img(IMG.patch[0])} alt="" />
+          <img src={img(IMG.patch[1])} alt="" />
         </div>
 
         <div className="obj pass c-pass" data-reveal>
@@ -37,8 +44,8 @@ export default function Hero({
         </div>
 
         <div className="obj c-sig" data-reveal>
-          <h1 className="signame">Patrick B.</h1>
-          <p className="slogan">ICH BAUE, DANN DENKE ICH NACH</p>
+          <h1 className="signame">{user.name}</h1>
+          {user.slogan && <p className="slogan">{user.slogan}</p>}
         </div>
 
         <div className="obj vinylcard c-vinyl" data-reveal>
@@ -67,13 +74,12 @@ export default function Hero({
           {aboutExcerpt}
         </div>
 
-        <img className="obj cutout c-cut1" src={img(IMG.cutoutJonny)} alt="" data-reveal />
-        <img className="obj cutout c-cut2" src={img(IMG.cutoutMinPin)} alt="" data-reveal />
-        <img className="obj cutout c-cut3" src={img(IMG.cutoutMinPin2)} alt="" data-reveal />
+        <img className="obj cutout c-cut1" src={img(IMG.cutout1)} alt="" data-reveal />
+        <img className="obj cutout c-cut2" src={img(IMG.cutout2)} alt="" data-reveal />
+        <img className="obj cutout c-cut3" src={img(IMG.cutout3)} alt="" data-reveal />
 
         <p className="obj monoline c-mono">
-          ~ fr4iser — nixos, docker &amp; co. · {user.publicRepos} repos · {services.length} services · alles selbst
-          gebaut
+          ~ {user.username} — {user.tagline} · {user.publicRepos} repos · {services.length} services
         </p>
       </div>
     </section>

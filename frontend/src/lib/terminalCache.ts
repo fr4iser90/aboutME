@@ -126,12 +126,12 @@ class TerminalCacheService {
       userId,
       username,
       isLoggedIn: false,
-      currentPath: '/home/fr4iser',
+      currentPath: `/home/${username}`,
       commandHistory: [],
       terminalOutput: [],
       filesystemState: {
         currentUser: username,
-        currentPath: '/home/fr4iser',
+        currentPath: `/home/${username}`,
         deletedFiles: []
       },
       lastActivity: Date.now(),

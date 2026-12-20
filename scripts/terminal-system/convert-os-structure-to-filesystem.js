@@ -156,8 +156,8 @@ fi`;
     
     if (fileName === '.gitconfig') {
       return `[user]
-	name = fr4iser
-	email = fr4iser@example.com
+	name = user
+	email = user@example.com
 
 [core]
 	editor = nano

@@ -1,4 +1,5 @@
-# Produktionsversion für den Server (Core) — hinter Traefik auf fr4iser.com.
+# Produktionsversion für den Server (Core) — hinter Traefik.
+# Domain kommt aus der Env: PORTFOLIO_DOMAIN=deine.domain (sonst example.com).
 # Voraussetzung: externes Docker-Netzwerk "proxy" mit Traefik.
 #
 # Start: docker compose -f compose.traefik.yml up -d --build
@@ -28,12 +29,12 @@ services:
 
       # HTTP Router (redirects to HTTPS)
       - "traefik.http.routers.portfolio-http.entrypoints=web"
-      - "traefik.http.routers.portfolio-http.rule=Host(`fr4iser.com`)"
+      - "traefik.http.routers.portfolio-http.rule=Host(`${PORTFOLIO_DOMAIN:-example.com}`)"
       - "traefik.http.routers.portfolio-http.middlewares=redirect-to-https"
 
       # HTTPS Router
       - "traefik.http.routers.portfolio.entrypoints=websecure"
-      - "traefik.http.routers.portfolio.rule=Host(`fr4iser.com`)"
+      - "traefik.http.routers.portfolio.rule=Host(`${PORTFOLIO_DOMAIN:-example.com}`)"
       - "traefik.http.routers.portfolio.tls=true"
       - "traefik.http.routers.portfolio.tls.certresolver=http_resolver"
       - "traefik.http.routers.portfolio.middlewares=portfolio-rate-limit"

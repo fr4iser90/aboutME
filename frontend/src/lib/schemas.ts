@@ -3,6 +3,10 @@ import { z } from 'zod'
 export const UserSchema = z.object({
   username: z.string(),
   name: z.string(),
+  slogan: z.string().optional(),
+  tagline: z.string().optional(),
+  quote: z.string().optional(),
+  intro: z.string().optional(),
   bio: z.string().optional(),
   avatar: z.string().optional().nullable(),
   followers: z.number(),

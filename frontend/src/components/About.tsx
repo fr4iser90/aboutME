@@ -1,6 +1,20 @@
 import { IMG, img } from '@/lib/images'
 
-export default function About({ content }: { content: string | undefined }) {
+const DEFAULT_QUOTE = '„Ich baue nicht für demos. Ich baue, weil ich es selbst nutze.“'
+const DEFAULT_INTRO =
+  'Homelab auf NixOS, Container auf Core, Code auf GitHub — der Stack ist klein, aber komplett selbst getragen.'
+
+export default function About({
+  content,
+  author,
+  quote,
+  intro,
+}: {
+  content: string | undefined
+  author: string
+  quote?: string
+  intro?: string
+}) {
   const excerpt = content ? content.split(/\n## /)[0].replace(/^#\s+.*\n/, '') : undefined
   return (
     <section className="about" id="about">
@@ -10,14 +24,9 @@ export default function About({ content }: { content: string | undefined }) {
             <p className="kicker">
               <b>05</b> — über mich
             </p>
-            <h2 className="disp about-quote">
-              „Ich baue nicht für demos. Ich baue, weil ich es selbst nutze.“
-            </h2>
+            <h2 className="disp about-quote">{quote || DEFAULT_QUOTE}</h2>
             <div className="about-body">
-              <p>
-                Krankenpfleger by day, Tech by night: Homelab auf NixOS, Container auf Core, Code auf GitHub —
-                der Stack ist klein, aber komplett selbst getragen.
-              </p>
+              <p>{intro || DEFAULT_INTRO}</p>
             </div>
           </div>
           <div data-reveal>
@@ -34,11 +43,11 @@ export default function About({ content }: { content: string | undefined }) {
               <a className="mlink" href="/about/en">
                 en →
               </a>
-              <div className="sig">patrick b.</div>
+              <div className="sig">{author.toLowerCase()}</div>
             </div>
             <div className="polaroid">
-              <img src={img(IMG.board[3])} alt="Hund" />
-              <div className="cap">patrick &amp; co.</div>
+              <img src={img(IMG.board[3])} alt="" />
+              <div className="cap">{author.toLowerCase()} &amp; co.</div>
             </div>
           </div>
         </div>

@@ -1,21 +1,22 @@
 // Collage-Slots. Quellen: content/data/ (gitignored, privat);
 // Web-Kopien erzeugt scripts/data-generation/sync-images.js → public/images/.
 // Wer tauschen will: hier den Dateinamen ändern, `pnpm generate`, fertig.
+// Die Demo-Persona liefert Platzhalter unter denselben Namen (example/data/images).
 export const IMG = {
   // Lanyard-Badge (Rundfoto)
-  badge: 'Jonny.png',
+  badge: 'badge.png',
   // zerrissenes Papier-Patch (zwei Fotos, wie Referenz)
-  patch: ['IMG-20230419-WA0002.jpg', '20260612_132909.jpg'],
+  patch: ['patch-1.jpg', 'patch-2.jpg'],
   // Cutouts — direkt aufs Grid gelegt, ohne Rahmen
-  cutoutJonny: 'Jonny_cutout.png',
-  cutoutMinPin: 'IMG-20230419-WA0002_cutout.png',
-  cutoutMinPin2: 'IMG_20230908_124040211_HDR_cutout.png',
+  cutout1: 'cutout-1.png',
+  cutout2: 'cutout-2.png',
+  cutout3: 'cutout-3.png',
   // Kraft-Board: Polaroid-Gruppe
-  board: ['IMG_20230908_124040211_HDR.jpg', 'IMG-20230530-WA0067.jpg', '20260507_162015.jpg', '20260512_140007.jpg'],
+  board: ['board-1.jpg', 'board-2.jpg', 'board-3.jpg', 'board-4.jpg'],
   // Angeln — für spätere Blätter/Alben
-  fishing: ['IMG-20220529-WA0007.jpg', 'IMG-20230530-WA0006.jpg', 'IMG-20220911-WA0011.jpg', 'IMG-20230421-WA0015.jpg'],
+  fishing: ['fishing-1.jpg', 'fishing-2.jpg', 'fishing-3.jpg', 'fishing-4.jpg'],
   // Alltag
-  everyday: ['IMG-20230715-WA0009.jpg', '20260621_211535.jpg', 'IMG-20240510-WA0004.jpg', '20260920_142953609_HDR.jpg'],
+  everyday: ['everyday-1.jpg', 'everyday-2.jpg', 'everyday-3.jpg', 'everyday-4.jpg'],
 } as const
 
 export const img = (name: string) => `/images/${name}`

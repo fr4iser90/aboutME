@@ -1,0 +1,73 @@
+{
+  "system": {
+    "username": "max",
+    "hostname": "demo"
+  },
+  "filesystem": {
+    "home": {
+      "max": {
+        ".bashrc": "file",
+        ".zshrc": "file",
+        ".gitconfig": "file",
+        ".vimrc": "file",
+        ".about.md": "file",
+        ".ssh": {
+          "id_rsa": "file",
+          "id_rsa.pub": "file",
+          "known_hosts": "file"
+        },
+        ".config": {
+          "nixos": {
+            "user.nix": "file"
+          }
+        },
+        "documents": {
+          "notizen.txt": "file",
+          "todo.md": "file",
+          "hint.md": "file",
+          "credentials.txt": "file",
+          "flag.txt": "file"
+        },
+        "projects": {
+          "demo-homelab": {
+            "flake.nix": "file",
+            "README.md": "file"
+          },
+          "demo-gateway": {
+            "compose.yaml": "file",
+            "README.md": "file"
+          },
+          "demo-web": {
+            "README.md": "file"
+          },
+          "backup_tool.sh": "file",
+          "secret.bin": "file",
+          "final_flag.txt": "file"
+        },
+        "pictures": {
+          "demo": {
+            "bild1.jpg": "file",
+            "bild2.jpg": "file"
+          }
+        }
+      }
+    },
+    "etc": {
+      "nixos": {
+        "configuration.nix": "file",
+        "hardware-configuration.nix": "file"
+      },
+      "hostname": "file"
+    },
+    "opt": {
+      "stacks": {
+        "compose.yaml": "file"
+      }
+    },
+    "var": {
+      "log": {
+        "system.log": "file"
+      }
+    }
+  }
+}

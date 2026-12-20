@@ -6,6 +6,7 @@
     "dev": "next dev",
     "build": "next build --webpack",
     "start": "next start",
+    "setup": "node ../scripts/data-generation/setup.js",
     "generate": "node ../scripts/data-generation/refresh-github.js && node ../scripts/data-generation/sync-images.js",
     "probe": "node ../scripts/data-generation/probe-server.js",
     "update": "bash ../scripts/refresh.sh",

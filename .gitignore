@@ -1,6 +1,15 @@
-# Generierte Portfolio-Daten (user/projects/skills/blog/timeline/config) werden
-# committet — sie enthalten keine Secrets. Terminal-Daten sind maschinenspezifisch
-# und/oder enthalten Passwörter aus .env und bleiben lokal:
+# Persönliche Inhalte & generierte Artefakte bleiben lokal — das Repo enthält
+# nur die Demo-Persona unter example/ (pnpm setup seedyt content/, .env, Bilder).
+# Terminal-Daten sind maschinenspezifisch und/oder enthalten Passwörter aus .env:
+/content/
+frontend/public/images/
+frontend/public/data/user.json
+frontend/public/data/projects.json
+frontend/public/data/skills.json
+frontend/public/data/timeline.json
+frontend/public/data/stories.json
+frontend/public/data/services.json
+frontend/public/data/config.json
 frontend/public/data/terminal-user-info.json
 frontend/public/data/permission-rules.json
 frontend/public/data/fake-filesystem.json

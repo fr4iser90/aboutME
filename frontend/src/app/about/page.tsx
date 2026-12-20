@@ -4,7 +4,10 @@ import Link from 'next/link'
 import userJson from '../../../public/data/user.json'
 import { UserSchema } from '@/lib/schemas'
 
-export const metadata: Metadata = { title: 'Über mich — Patrick B.' }
+export async function generateMetadata(): Promise<Metadata> {
+  const user = UserSchema.parse(userJson)
+  return { title: `Über mich — ${user.name}` }
+}
 
 export default function AboutPage() {
   const user = UserSchema.parse(userJson)

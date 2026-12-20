@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { Inter, Fraunces, JetBrains_Mono, Caveat } from 'next/font/google'
+import userJson from '../../public/data/user.json'
 import './globals.css'
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
@@ -8,7 +9,7 @@ const jetbrains = JetBrains_Mono({ subsets: ['latin'], variable: '--font-jetbrai
 const caveat = Caveat({ subsets: ['latin'], variable: '--font-caveat' })
 
 export const metadata: Metadata = {
-  title: 'Patrick B. — Creative Archive',
+  title: `${(userJson as { name?: string }).name ?? 'Creative Archive'} — Creative Archive`,
   description:
     'Homelab, NixOS & Automation — kuratiertes Portfolio: selected works, Live-Rack, Projekt-Archiv, Journal.',
 }

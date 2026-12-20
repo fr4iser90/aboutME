@@ -64,20 +64,20 @@ export default function Page() {
       <span className="regmark tr" aria-hidden="true">+</span>
       <span className="regmark bl" aria-hidden="true">+</span>
       <span className="regmark br" aria-hidden="true">+</span>
-      <Header github={github} contact={cfg.contact} />
+      <Header github={github} contact={cfg.contact} author={user.name} />
       <main>
         <Hero user={user} services={services.services} aboutExcerpt={aboutExcerpt} />
         {cfg.projects && <Works projects={works} />}
         <Rack services={services.services} updated={services.updated} />
         {cfg.projects && <Archive projects={projectsFile.projects} summary={summary} />}
         {cfg.skills && <SkillsSpread skills={skills} timeline={timeline} />}
-        {cfg.aboutMe && <About content={user.aboutMe?.content} />}
+        {cfg.aboutMe && <About content={user.aboutMe?.content} author={user.name} quote={user.quote} intro={user.intro} />}
         {cfg.blog && stories.length > 0 && <Journal stories={stories} />}
-        {cfg.contact && <Contact github={github} />}
+        {cfg.contact && <Contact github={github} author={user.name} />}
       </main>
       <ScrollReveal />
       {cfg.terminal && (
-        <TerminalGate userData={{ name: user.name, username: user.username }} />
+        <TerminalGate userData={{ name: user.name, username: user.username }} github={github} />
       )}
     </>
   )

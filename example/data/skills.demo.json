@@ -1,0 +1,16 @@
+{
+  "languages": [
+    { "name": "Python", "count": 8, "level": "Expert", "percentage": 100, "category": "Programming Languages" },
+    { "name": "TypeScript", "count": 6, "level": "Expert", "percentage": 75, "category": "Programming Languages" },
+    { "name": "Shell", "count": 4, "level": "Advanced", "percentage": 50, "category": "Programming Languages" }
+  ],
+  "frameworks": [
+    { "name": "Next.js", "count": 1, "level": "Advanced", "percentage": 13, "category": "Frameworks and Libraries" }
+  ],
+  "tools": [
+    { "name": "Docker", "count": 5, "level": "Expert", "percentage": 63, "category": "Tools" },
+    { "name": "Git", "count": 4, "level": "Expert", "percentage": 50, "category": "Tools" }
+  ],
+  "totalLanguages": 3,
+  "lastUpdated": "2026-12-20T00:00:00Z"
+}

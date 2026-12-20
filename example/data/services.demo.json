@@ -1,0 +1,50 @@
+{
+  "services": [
+    {
+      "id": "demo-gateway",
+      "name": "Demo Gateway",
+      "description": "On-Premises-Gateway (Demo)",
+      "stack": ["Docker", "Python"],
+      "domain": "gateway.example",
+      "status": "running",
+      "repo": "example/demo-gateway"
+    },
+    {
+      "id": "demo-web",
+      "name": "Demo Web",
+      "description": "Statische Seite (Demo)",
+      "stack": ["Docker", "Next.js"],
+      "domain": "www.example",
+      "status": "running",
+      "repo": "example/demo-web"
+    },
+    {
+      "id": "demo-wiki",
+      "name": "Demo Wiki",
+      "description": "Internes Wiki (Demo)",
+      "stack": ["Docker"],
+      "domain": "wiki.example",
+      "status": "running",
+      "repo": null
+    },
+    {
+      "id": "demo-git",
+      "name": "Demo Git",
+      "description": "Selbst gehosteter Git-Server (Demo)",
+      "stack": ["Docker"],
+      "domain": "git.example",
+      "status": "running",
+      "repo": null
+    },
+    {
+      "id": "demo-cloud",
+      "name": "Demo Cloud",
+      "description": "Datei-Sync (Demo)",
+      "stack": ["Docker"],
+      "domain": null,
+      "status": "running",
+      "repo": null
+    }
+  ],
+  "updated": "2026-12-20T00:00:00Z"
+}

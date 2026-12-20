@@ -11,13 +11,26 @@ const LINKS = [
   ['Contact', '#contact'],
 ] as const
 
-export default function Header({ github, contact }: { github: string; contact: boolean }) {
+export default function Header({
+  github,
+  contact,
+  author,
+}: {
+  github: string
+  contact: boolean
+  author: string
+}) {
   const [open, setOpen] = useState(false)
+  const slug = author
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
   return (
     <header className="hdr">
       <div className="wrap hdr-in">
         <a className="hdr-logo" href="#top">
-          ~/patrick-b<span className="caret">_</span>
+          ~/{slug}
+          <span className="caret">_</span>
         </a>
         <button className="hdr-burger" aria-label="Menü" onClick={() => setOpen(!open)}>
           {open ? 'schließen' : 'menü'}

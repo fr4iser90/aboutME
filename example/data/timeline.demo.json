@@ -1,0 +1,25 @@
+{
+  "timeline": [
+    {
+      "year": 2025,
+      "projects": 2,
+      "languages": ["Python", "TypeScript"],
+      "totalStars": 3,
+      "milestones": [
+        { "project": "demo-gateway", "stars": 2, "language": "Python" },
+        { "project": "demo-web", "stars": 1, "language": "TypeScript" }
+      ]
+    },
+    {
+      "year": 2026,
+      "projects": 2,
+      "languages": ["Python", "Shell"],
+      "totalStars": 6,
+      "milestones": [
+        { "project": "demo-homelab", "stars": 4, "language": "Shell" },
+        { "project": "demo-gateway", "stars": 2, "language": "Python" }
+      ]
+    }
+  ],
+  "lastUpdated": "2026-12-20T00:00:00Z"
+}

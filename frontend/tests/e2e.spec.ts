@@ -1,8 +1,25 @@
 import { test, expect } from '@playwright/test'
+import { readFileSync } from 'node:fs'
+
+// Die Tests lesen die lokale Wahrheit (user.json, services.json,
+// terminal-user-info.json) und prüfen, dass die Seite sie spiegelt —
+// funktioniert für die Demo-Persona genauso wie für echte Inhalte.
+const user = JSON.parse(readFileSync('public/data/user.json', 'utf8'))
+const services: { name: string }[] = JSON.parse(
+  readFileSync('public/data/services.json', 'utf8')
+).services
+const aboutProbe =
+  (user.aboutMe?.content ?? '')
+    .split('\n')
+    .map((l: string) => l.trim())
+    .filter((l: string) => l.length > 20 && !l.startsWith('#'))[0]
+    ?.slice(0, 40) ?? ''
+const serviceSlug = services[0]?.name.toLowerCase().replace(/\s+/g, '-') ?? ''
+const story = JSON.parse(readFileSync('public/data/stories.json', 'utf8')).stories[0]
 
 test('home: Collage-Wand rendert mit Live-Daten, env blendet blog/contact aus', async ({ page }) => {
   await page.goto('/')
-  await expect(page.locator('.signame')).toContainText('Patrick B.')
+  await expect(page.locator('.signame')).toContainText(user.name)
   await expect(page.locator('.plate')).toHaveCount(6)
   await expect(page.locator('.rack-row')).toHaveCount(5)
   expect(await page.locator('.arch-row').count()).toBeGreaterThan(20)
@@ -17,7 +34,7 @@ test('home: Collage-Wand rendert mit Live-Daten, env blendet blog/contact aus', 
   await expect(page.locator('.board')).toHaveCount(1)
   await expect(page.locator('.cutout')).toHaveCount(3)
   await expect(page.locator('.terminal')).toHaveCount(0)
-  await expect(page.locator('.monoline')).toContainText('45')
+  await expect(page.locator('.monoline')).toContainText(String(user.publicRepos))
   await expect(page.locator('.regmark')).toHaveCount(4)
 })
 
@@ -50,23 +67,25 @@ test('terminal-gimmick: versteckt, Login am emulierten NixOS-System', async ({ p
   await inp.fill(cred.password)
   await inp.press('Enter')
   await expect(page.locator('.terminal-output')).toContainText(`@${cred.hostname}`, { timeout: 8000 })
-  // versteckte about-Datei spiegelt den Website-Text
-  await inp.fill('cat .about.md')
-  await inp.press('Enter')
-  await expect(page.locator('.terminal-output')).toContainText('Krankenpfleger', { timeout: 8000 })
+  // versteckte about-Datei spiegelt den Website-Text (aus user.json abgeleitet)
+  if (aboutProbe) {
+    await inp.fill('cat .about.md')
+    await inp.press('Enter')
+    await expect(page.locator('.terminal-output')).toContainText(aboutProbe, { timeout: 8000 })
+  }
   // ps -a spiegelt die echten Services aus services.json
   await inp.fill('ps -a')
   await inp.press('Enter')
-  await expect(page.locator('.terminal-output')).toContainText('onpremai-gateway', { timeout: 8000 })
+  await expect(page.locator('.terminal-output')).toContainText(serviceSlug, { timeout: 8000 })
   await page.locator('.terminal-close-btn').click()
   await expect(page.locator('.terminal')).toBeHidden()
 })
 
 test('about + journal: MDX aus content/ gerendert', async ({ page }) => {
   await page.goto('/about')
-  await expect(page.locator('.mdx').getByText('Was ich mache')).toBeVisible()
+  await expect(page.locator('.mdx')).toContainText(aboutProbe)
   await page.goto('/about/en')
-  await expect(page.locator('.mdx').getByText('What I do')).toBeVisible()
-  await page.goto('/journal/became-a-techy')
-  await expect(page.locator('h1')).toContainText('Becoming a tech')
+  await expect(page.locator('.mdx')).toBeVisible()
+  await page.goto(`/journal/${story.slug}`)
+  await expect(page.locator('h1')).toContainText(story.title)
 })

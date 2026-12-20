@@ -4,7 +4,13 @@ import { useEffect, useRef, useState } from 'react'
 import Terminal from './Terminal'
 import { initTerminalHints, stopTerminalHints } from '@/lib/terminalHint'
 
-export default function TerminalGate({ userData }: { userData: { name: string; username: string } | null }) {
+export default function TerminalGate({
+  userData,
+  github,
+}: {
+  userData: { name: string; username: string } | null
+  github: string
+}) {
   const [open, setOpen] = useState(false)
   const btnRef = useRef<HTMLButtonElement>(null)
 
@@ -23,9 +29,9 @@ export default function TerminalGate({ userData }: { userData: { name: string; u
     <>
       <footer className="ftr">
         <div className="wrap ftr-in">
-          <span>© 2026 patrick b. — static archive · next.js · docker · nixos</span>
+          <span>© 2026 {userData?.name ?? 'archiv'} — static archive · next.js · docker</span>
           <span className="flex items-center gap-4">
-            <a className="mlink" href="https://github.com/fr4iser90" target="_blank" rel="noreferrer">
+            <a className="mlink" href={github} target="_blank" rel="noreferrer">
               github →
             </a>
             <button
