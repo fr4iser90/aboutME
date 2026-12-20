@@ -48,6 +48,7 @@ test('Element-Budget: jedes Objekt ≤ 2x, keine Marquees, Polaroids nur als ein
   await expect(page.locator('.rack')).toHaveCount(1)
   await expect(page.locator('.badge-lanyard')).toHaveCount(1)
   await expect(page.locator('.sticky')).toHaveCount(1)
+  await expect(page.locator('.fishstrip')).toHaveCount(1)
 })
 
 test('terminal-gimmick: versteckt, Login am emulierten NixOS-System', async ({ page }) => {

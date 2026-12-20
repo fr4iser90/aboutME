@@ -38,9 +38,11 @@ Ohne `GITHUB_USERNAME` läuft der Generator im **Demo-Modus**: Beispieldaten aus
   Cutouts) nach `frontend/public/images/` (gitignored)
 - Slot-Zuordnung (welches Bild wo in der Collage hängt):
   `frontend/src/lib/images.ts` — Datei tauschen, `pnpm generate`, Build, fertig
-- Slot-Namen: `badge`, `patch-1/2`, `cutout-1/2/3`, `board-1..4`,
-  `fishing-1..4`, `everyday-1..4` — die Demo-Persona liefert Platzhalter
-  unter denselben Namen (`example/data/images`)
+- Slots: `badge` (Porträt), `patch-1/2`, `cutout-1/2/3`, `dogs` (4 Polaroids),
+  `fishing` (Foto-Streifen) — die Demo-Persona liefert Platzhalter unter
+  denselben Namen (`example/data/images`)
+- Unterordner in `content/data/` (z. B. pro Thema/Hund) werden rekursiv
+  eingelesen und flach abgelegt; Namenskonflikte bekommen den Ordner-Praefix
 - Formate: JPEG für Fotos, PNG mit Alpha für Cutouts (direkt aufs Grid, ohne Rahmen)
 - Fotoalben später einfach als weitere Dateien in `content/data/` + Eintrag in
   `images.ts` (oder eigener Slot/Block beim Build)

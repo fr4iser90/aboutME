@@ -1724,7 +1724,8 @@ body::before { opacity: 0.03; }
 .c-vinyl { grid-column: 1 / span 3; grid-row: 7 / span 4; transform: rotate(-1deg); }
 .c-cut1 { grid-column: 3 / span 2; grid-row: 7 / span 3; }
 .c-sticky { grid-column: 5 / span 4; grid-row: 9 / span 3; transform: rotate(-1.6deg); }
-.c-mono { grid-column: 2 / span 9; grid-row: 12 / span 2; text-align: center; align-self: center; }
+.c-mono { grid-column: 2 / span 7; grid-row: 12 / span 2; text-align: center; align-self: center; }
+.c-fish { grid-column: 9 / span 4; grid-row: 10 / span 3; transform: rotate(-2.2deg); }
 
 /* Lanyard-Badge */
 .badge-lanyard {
@@ -1802,6 +1803,18 @@ body::before { opacity: 0.03; }
 .pm2 { transform: rotate(1.2deg); }
 .pm3 { transform: rotate(-1.6deg); }
 .board-cap { position: absolute; right: 10px; bottom: 6px; font-size: 20px; color: var(--paper); transform: rotate(-4deg); }
+
+/* Angeln: getappter Foto-Streifen */
+.fishstrip {
+  background: var(--paper); padding: 12px 10px 6px; position: relative;
+  display: flex; gap: 8px; box-shadow: 0 10px 26px rgba(23, 21, 18, 0.16);
+}
+.fish-mini { flex: 1; background: var(--cream); padding: 5px 5px 16px; box-shadow: 0 5px 12px rgba(23, 21, 18, 0.2); }
+.fish-mini img { width: 100%; height: 86px; object-fit: cover; display: block; }
+.fish-mini.f0 { transform: rotate(-2deg); }
+.fish-mini.f1 { transform: rotate(1.6deg); }
+.fish-mini.f2 { transform: rotate(-1.2deg); }
+.fish-cap { position: absolute; right: 10px; bottom: -20px; font-size: 18px; color: var(--mut); transform: rotate(-3deg); }
 
 /* Gelber Notizsticker */
 .sticky {
@@ -1910,4 +1923,5 @@ a.arch-row:hover { background: rgba(23, 21, 18, 0.05); }
   .pass { width: min(420px, 100%); margin: 0 auto; }
   .sticky { width: min(420px, 100%); margin: 0 auto; }
   .cutout { width: min(220px, 60%); margin: 0 auto; }
+  .fishstrip { width: min(420px, 100%); margin: 0 auto; }
 }

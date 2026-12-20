@@ -46,7 +46,7 @@ export default function About({
               <div className="sig">{author.toLowerCase()}</div>
             </div>
             <div className="polaroid">
-              <img src={img(IMG.board[3])} alt="" />
+              <img src={img(IMG.dogs[0])} alt="" />
               <div className="cap">{author.toLowerCase()} &amp; co.</div>
             </div>
           </div>

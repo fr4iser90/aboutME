@@ -63,16 +63,26 @@ export default function Hero({
         </div>
 
         <div className="obj board c-board" data-reveal>
-          {IMG.board.map((p, i) => (
+          {IMG.dogs.map((p, i) => (
             <span key={p} className={`polaroid-mini pm${i}`}>
               <img src={img(p)} alt="" />
             </span>
           ))}
-          <span className="board-cap hand">capture moments</span>
+          <span className="board-cap hand">jonny · kira · mimi &amp; shiro</span>
         </div>
 
         <div className="obj sticky c-sticky" data-reveal>
           {aboutExcerpt}
+        </div>
+
+        <div className="obj fishstrip c-fish" data-reveal>
+          <span className="tape t1" aria-hidden="true" />
+          {IMG.fishing.map((p, i) => (
+            <span key={p} className={`fish-mini f${i}`}>
+              <img src={img(p)} alt="" />
+            </span>
+          ))}
+          <span className="fish-cap hand">angeln — fänge</span>
         </div>
 
         <img className="obj cutout c-cut1" src={img(IMG.cutout1)} alt="" data-reveal />

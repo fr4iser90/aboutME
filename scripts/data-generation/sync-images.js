@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Content-Pipeline: content/data/** → frontend/public/images/**
-// Die Quellen sind gitignored (privat); die Web-Kopien (gesized) stehen im Repo
-// und landen über den Docker-Build-Kontext ./frontend auf der Seite.
+// Unterordner (z. B. Jonny/, Kira/, Angeln/) werden rekursiv gelesen und
+// flach abgelegt (Basename); Namenskonflikte bekommen den Ordner-Praefix.
+// Die Web-Kopien (gesized) sind gitignored und landen im Docker-Build auf der Seite.
 const fs = require('fs')
 const path = require('path')
 const { createRequire } = require('module')
@@ -20,20 +21,38 @@ try {
 }
 
 const IMG_RE = /\.(jpe?g|png|webp)$/i
+const sanitize = (s) => s.replace(/[^A-Za-z0-9._-]+/g, '-').replace(/^[-.]+|[-.]+$/g, '')
+
+function walk(dir, folder = null) {
+  const out = []
+  for (const ent of fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name, 'de'))) {
+    const p = path.join(dir, ent.name)
+    if (ent.isDirectory()) out.push(...walk(p, sanitize(ent.name)))
+    else if (IMG_RE.test(ent.name)) out.push({ src: p, name: ent.name, folder })
+  }
+  return out
+}
 
 async function main() {
   if (!fs.existsSync(SRC)) {
     console.error(`FEHLER: ${SRC} fehlt`)
     process.exit(1)
   }
+  // alte Web-Kopien entfernen — public/images spiegelt exakt content/data
+  fs.rmSync(DEST, { recursive: true, force: true })
   fs.mkdirSync(DEST, { recursive: true })
-  const files = fs.readdirSync(SRC).filter((f) => IMG_RE.test(f)).sort()
+
+  const entries = walk(SRC)
+  const counts = new Map()
+  for (const e of entries) counts.set(e.name, (counts.get(e.name) || 0) + 1)
+
   let copied = 0
-  for (const f of files) {
-    const src = path.join(SRC, f)
-    const dest = path.join(DEST, f)
-    const base = sharp(src, { limitInputBytes: 64 * 1024 * 1024 })
-    if (/\.png$/i.test(f)) {
+  for (const e of entries) {
+    let name = e.name
+    if ((counts.get(name) || 0) > 1 && e.folder) name = `${e.folder}-${name}`
+    const dest = path.join(DEST, name)
+    const base = sharp(e.src, { limitInputBytes: 64 * 1024 * 1024 })
+    if (/\.png$/i.test(e.name)) {
       // Transparenz bleibt erhalten (Cutouts für die Collage)
       await base.resize({ width: 1400, height: 1400, fit: 'inside', withoutEnlargement: true }).png({ compressionLevel: 9, effort: 7 }).toFile(dest)
     } else {
@@ -41,7 +60,7 @@ async function main() {
     }
     copied++
   }
-  console.log(`✓ images: ${copied} Dateien content/data → frontend/public/images`)
+  console.log(`✓ images: ${copied} Dateien (rekursiv) content/data → frontend/public/images`)
 }
 
 main().catch((e) => {
