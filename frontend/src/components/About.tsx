@@ -30,7 +30,7 @@ export default function About({
             </div>
           </div>
           <div data-reveal>
-            <div className="note" data-peel="note" role="button" tabIndex={0} aria-label="Notiz abheben und vergrößern">
+            <div className="note" data-lift="note" role="button" tabIndex={0} aria-label="Notiz abheben und vergrößern">
               <h4>aus dem archiv — notiz</h4>
               {excerpt ? (
                 <p>{excerpt.split('\n').filter((l) => l.trim()).slice(0, 2).join(' ')}</p>
@@ -45,7 +45,7 @@ export default function About({
               </a>
               <div className="sig">{author.toLowerCase()}</div>
             </div>
-            <div className="polaroid" data-peel="polaroid" role="button" tabIndex={0} aria-label="Polaroid abheben und vergrößern">
+            <div className="polaroid" data-lift="polaroid" role="button" tabIndex={0} aria-label="Polaroid abheben und vergrößern">
               <span className="tp-polaroid" aria-hidden="true" />
               <img src={img(IMG.dogs[0])} alt="" />
               <div className="cap">jonny ♥</div>

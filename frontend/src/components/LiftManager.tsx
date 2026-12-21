@@ -22,7 +22,7 @@ const SPECS: Record<string, Spec> = {
   polaroid: { holders: '.polaroid .tp-polaroid', weight: 0.5, ease: 'power2.out' },
 }
 
-export default function PeelManager() {
+export default function LiftManager() {
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     let openState: {
@@ -49,7 +49,7 @@ export default function PeelManager() {
         st.plate?.remove()
         st.plateDim?.remove()
         st.fly?.remove()
-        st.el.classList.remove('peel-hidden')
+        st.el.classList.remove('lift-hidden')
         document.body.style.overflow = ''
         lastFocus?.focus?.()
       }
@@ -64,7 +64,7 @@ export default function PeelManager() {
       if (st.shadow) tl.to(st.shadow, { opacity: 0, duration: 0.35, ease: 'power1.out' }, 0)
       tl.add(
         () => {
-          st.el.classList.remove('peel-hidden')
+          st.el.classList.remove('lift-hidden')
           document.body.style.overflow = ''
         },
         0.45
@@ -86,13 +86,13 @@ export default function PeelManager() {
       lastFocus = el
 
       const backdrop = document.createElement('div')
-      backdrop.className = 'peel-backdrop'
+      backdrop.className = 'lift-backdrop'
       document.body.appendChild(backdrop)
 
       const clone = el.cloneNode(true) as HTMLElement
-      clone.classList.add('peel-clone')
+      clone.classList.add('lift-clone')
       clone.removeAttribute('data-reveal')
-      clone.removeAttribute('data-peel')
+      clone.removeAttribute('data-lift')
       clone.style.opacity = '1'
       if (spec.holders) clone.querySelectorAll(spec.holders).forEach((n) => n.remove())
       if (spec.strapStays) clone.querySelector('.strap')?.remove()
@@ -108,7 +108,7 @@ export default function PeelManager() {
       document.body.appendChild(clone)
       // Klasse statt Inline-Style: GSAP-clearProps in ScrollReveal könnte
       // inline visibility wieder löschen und das Original zurückholen
-      el.classList.add('peel-hidden')
+      el.classList.add('lift-hidden')
       document.body.style.overflow = 'hidden'
 
       // Occluder-Plate: liegt das Objekt hinter einem anderen, deckt eine statische
@@ -126,8 +126,8 @@ export default function PeelManager() {
           // Objekts verlassen hat — danach frei zur Kamera
           exitY = Math.min(140, Math.max(0, rect.bottom - or.top + 14))
           plate = occl.cloneNode(true) as HTMLElement
-          plate.classList.add('peel-occluder')
-          plate.removeAttribute('data-peel')
+          plate.classList.add('lift-occluder')
+          plate.removeAttribute('data-lift')
           plate.removeAttribute('data-reveal')
           plate.removeAttribute('role')
           plate.removeAttribute('tabindex')
@@ -142,7 +142,7 @@ export default function PeelManager() {
           })
           document.body.appendChild(plate)
           plateDim = document.createElement('div')
-          plateDim.className = 'peel-dim'
+          plateDim.className = 'lift-dim'
           Object.assign(plateDim.style, {
             left: `${or.left}px`,
             top: `${or.top}px`,
@@ -162,7 +162,7 @@ export default function PeelManager() {
 
       // Schatten-Underlay statt drop-shadow-Tween: compositor-freundlich (opacity/transform)
       const shadow = document.createElement('div')
-      shadow.className = 'peel-shadow'
+      shadow.className = 'lift-shadow'
       const sw = rect.width * s * 1.25
       const sh = rect.height * s * 1.25
       Object.assign(shadow.style, {
@@ -179,7 +179,7 @@ export default function PeelManager() {
       let fly: HTMLElement | undefined
       if (spec.holders && !reduced) {
         fly = document.createElement('div')
-        fly.className = 'peel-fly'
+        fly.className = 'lift-fly'
         document.body.appendChild(fly)
         document.querySelectorAll(spec.holders).forEach((h) => {
           const r = h.getBoundingClientRect()
@@ -253,8 +253,8 @@ export default function PeelManager() {
     const onClick = (e: MouseEvent) => {
       const target = e.target as HTMLElement
       if (target.closest('a, button')) return
-      const t = target.closest?.('[data-peel]') as HTMLElement | null
-      if (t) open(t, t.dataset.peel!)
+      const t = target.closest?.('[data-lift]') as HTMLElement | null
+      if (t) open(t, t.dataset.lift!)
     }
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -262,10 +262,10 @@ export default function PeelManager() {
         return
       }
       if ((e.key === 'Enter' || e.key === ' ') && document.activeElement instanceof HTMLElement) {
-        const t = document.activeElement.closest?.('[data-peel]') as HTMLElement | null
+        const t = document.activeElement.closest?.('[data-lift]') as HTMLElement | null
         if (t) {
           e.preventDefault()
-          open(t, t.dataset.peel!)
+          open(t, t.dataset.lift!)
         }
       }
     }

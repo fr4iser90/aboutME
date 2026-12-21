@@ -145,7 +145,7 @@ export const SCENE: DeskObject[] = [
 
 export const byId: Record<string, DeskObject> = Object.fromEntries(SCENE.map((o) => [o.id, o]))
 
-/* PeelManager-Konsum: nur Objekte mit motion haben einen Lift */
+/* LiftManager-Konsum: nur Objekte mit motion haben einen Lift */
 export const MOTION_SPECS: Record<string, DeskMotion> = Object.fromEntries(
   SCENE.filter((o) => o.motion).map((o) => [o.id, o.motion!])
 )

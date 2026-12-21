@@ -408,10 +408,12 @@ Ein professioneller Ablauf braucht eine einzige Quelle + messbare Regeln.
   **Tuck** = deklarierte Verdeckung · **Sicht-Anteil** = gemessener Anteil der
   Objekt-Fläche · **Identity-Zone** = Informationsträger eines Objekts (Brief =
   Textblock, Vinyl = Tracklist, Archiv = Label, Laptop = Schirmzeilen …) ·
-  **Lift** = die Interaktion (Code-Name bleibt `peel`, bis R2).
-- **Rename (entschieden):** Doku + aria-labels ab jetzt „lift"; kompletter Code-Rename
-  (`PeelManager → LiftManager`, `.peel-* → .lift-*`) als EIN mechanischer Commit in R2 —
-  nicht jetzt, damit der W2-Diff sauber bleibt.
+  **Lift** = die Interaktion (Code-Name seit R2: `lift`).
+- **Rename (entschieden, erledigt in R2):** Doku + aria-labels seit §9 „lift"; der
+  komplette Code-Rename (`PeelManager → LiftManager`, `.peel-* → .lift-*`,
+  `data-peel → data-lift`) lief als EIN mechanischer Commit in R2. Die historischen
+  Abschnitte §§6–8 und PEEL-AUDIT.md behalten die alte Bezeichnung als Audit-Spur
+  (F-Nummern werden in Code-Kommentaren zitiert).
 
 ### 9.2 Sichtbarkeits-Budget (berechenbar, nicht geschätzt)
 - **Regel I (Identity):** die Identity-Zone eines interaktiven Objekts ist in allen

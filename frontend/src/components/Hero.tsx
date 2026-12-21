@@ -51,7 +51,7 @@ export default function Hero({
           className="obj letter c-letter"
           style={pos(byId.letter)}
           data-reveal
-          data-peel="letter"
+          data-lift="letter"
           role="button"
           tabIndex={0}
           aria-label="Brief öffnen: About"
@@ -67,7 +67,7 @@ export default function Hero({
           className="obj works c-works"
           style={pos(byId.works)}
           data-reveal
-          data-peel="works"
+          data-lift="works"
           role="button"
           tabIndex={0}
           aria-label="Works-Ordner öffnen"
@@ -92,7 +92,7 @@ export default function Hero({
           className="obj notebook c-notebook"
           style={pos(byId.notebook)}
           data-reveal
-          data-peel="notebook"
+          data-lift="notebook"
           role="button"
           tabIndex={0}
           aria-label="Notizbuch öffnen: Skills"
@@ -107,7 +107,7 @@ export default function Hero({
           className="obj badge-lanyard c-badge"
           style={pos(byId.badge)}
           data-reveal
-          data-peel="badge"
+          data-lift="badge"
           role="button"
           tabIndex={0}
           aria-label="Badge abheben und vergrößern"
@@ -125,7 +125,7 @@ export default function Hero({
           className="obj photostrip c-strip"
           style={pos(byId.strip)}
           data-reveal
-          data-peel="strip"
+          data-lift="strip"
           role="button"
           tabIndex={0}
           aria-label="Foto-Strip abheben: Hunde"
@@ -144,7 +144,7 @@ export default function Hero({
           className="obj vinylcard c-vinyl"
           style={pos(byId.vinyl)}
           data-reveal
-          data-peel="vinyl"
+          data-lift="vinyl"
           role="button"
           tabIndex={0}
           aria-label="Vinyl abheben: Playlist"
@@ -166,7 +166,7 @@ export default function Hero({
           className="obj folder c-archive"
           style={pos(byId.archive)}
           data-reveal
-          data-peel="archive"
+          data-lift="archive"
           role="button"
           tabIndex={0}
           aria-label="Archivmappe öffnen"
@@ -183,7 +183,7 @@ export default function Hero({
           className="obj tag c-tag"
           style={pos(byId.tag)}
           data-reveal
-          data-peel="tag"
+          data-lift="tag"
           role="button"
           tabIndex={0}
           aria-label="Kontakt-Tag öffnen"
@@ -198,7 +198,7 @@ export default function Hero({
           className="obj laptop c-laptop"
           style={pos(byId.laptop)}
           data-reveal
-          data-peel="laptop"
+          data-lift="laptop"
           role="button"
           tabIndex={0}
           aria-label="Laptop: Terminal-Schirm"
@@ -220,7 +220,7 @@ export default function Hero({
           className="obj envelope c-envelope"
           style={pos(byId.envelope)}
           data-reveal
-          data-peel="envelope"
+          data-lift="envelope"
           role="button"
           tabIndex={0}
           aria-label="Briefumschlag öffnen: Notizen"
@@ -240,7 +240,7 @@ export default function Hero({
           src={img(IMG.cutout1)}
           alt=""
           data-reveal
-          data-peel="cut1"
+          data-lift="cut1"
           role="button"
           tabIndex={0}
           aria-label="Cutout abheben und vergrößern"
@@ -251,7 +251,7 @@ export default function Hero({
           src={img(IMG.cutout2)}
           alt=""
           data-reveal
-          data-peel="cut2"
+          data-lift="cut2"
           role="button"
           tabIndex={0}
           aria-label="Cutout abheben und vergrößern"
@@ -262,7 +262,7 @@ export default function Hero({
           src={img(IMG.cutout3)}
           alt=""
           data-reveal
-          data-peel="cut3"
+          data-lift="cut3"
           role="button"
           tabIndex={0}
           aria-label="Cutout abheben und vergrößern"

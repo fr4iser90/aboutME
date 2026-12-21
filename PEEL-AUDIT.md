@@ -1,5 +1,9 @@
 # Peel-Audit — Collage-Elemente, Choreografie, Befunde
 
+> **Rename 21.12. (R2):** Die Interaktion heißt im Code seitdem `lift` (`LiftManager`,
+> `.lift-*`, `data-lift`). Dieses Audit-Log behält Titel und F-Nummern als Spur —
+> Code-Kommentare verweisen weiter auf F1–F14.
+
 Stand: 2026-12-20 · Branche `static` · Methode: Playwright-Proben (Element-für-Element),
 Stacking-Check via `elementFromPoint`, FPS-Messung via rAF-Timestamps in headless Chromium.
 
