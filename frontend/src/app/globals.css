@@ -1761,7 +1761,11 @@ body::before { opacity: 0.03; }
    Padding in px — %-Padding referiert die Stage-Breite und schob den
    Brief bei kleinen Viewports ins Foto-Strip (Gate R1) */
 .letter {
-  background: var(--tex-paper), var(--paper); border: 1px solid var(--line-ink);
+  /* R6b: Knicke/Lichtkanten — Papier darf nicht wie ein Druck-Fluss lesen */
+  background:
+    linear-gradient(112deg, rgba(23, 18, 12, 0.045) 0%, rgba(255, 255, 255, 0.5) 16%, rgba(255, 255, 255, 0) 40%, rgba(23, 18, 12, 0.035) 76%, rgba(255, 255, 255, 0.4) 100%),
+    var(--tex-paper), var(--paper);
+  border: 1px solid var(--line-ink);
   box-shadow: 0 10px 26px rgba(23, 21, 18, 0.16);
   padding: 22px 26px; position: relative;
   display: flex; flex-direction: column; gap: 10px;
@@ -1789,7 +1793,11 @@ body::before { opacity: 0.03; }
 .wu1 { left: 6%; right: -3%; top: 10%; bottom: -4%; transform: rotate(2.4deg); }
 .wu2 { left: -4%; right: 8%; top: 16%; bottom: -2%; transform: rotate(-3deg); }
 .works-top {
-  position: absolute; inset: 0 0 12% 0; background: var(--tex-paper), var(--paper);
+  /* R6b: Lichtkante oben, Schattensaum unten — die Karte liegt auf dem Stapel */
+  position: absolute; inset: 0 0 12% 0;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0) 12%, rgba(23, 18, 12, 0) 82%, rgba(23, 18, 12, 0.07) 100%),
+    var(--tex-paper), var(--paper);
   border: 1px solid var(--line-ink); box-shadow: 0 8px 22px rgba(23, 21, 18, 0.22);
   padding: 5% 6%; display: flex; flex-direction: column; gap: 3%;
 }
@@ -1879,7 +1887,12 @@ body::before { opacity: 0.03; }
 /* Laptop: dunkler Deckel mit Terminal-Schirm + Base mit Trackpad-Nut */
 .laptop { position: relative; }
 .lp-lid {
-  position: absolute; inset: 0 0 24% 0; background: #141210;
+  /* R6b: Scanlines + Glass-Sheen — der Schirm ist Glas, nicht matte Fläche */
+  position: absolute; inset: 0 0 24% 0;
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0 1px, rgba(0, 0, 0, 0) 1px 3px),
+    linear-gradient(115deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0) 38%),
+    #141210;
   border: 1px solid #3a352e; border-radius: 8px 8px 2px 2px;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45); padding: 7% 7%; overflow: hidden;
 }
@@ -1889,14 +1902,26 @@ body::before { opacity: 0.03; }
 .lp-base {
   position: absolute; left: -3%; right: -3%; bottom: 0; height: 24%;
   background: linear-gradient(#403a31, #2a251f); border-radius: 2px 2px 10px 10px;
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35), inset 0 2px 3px rgba(0, 0, 0, 0.45);
+}
+/* R6b: Tastatur als zwei Key-Reihen — von oben ist der Deckel nie eine plane Leiste */
+.lp-base::before {
+  content: ''; position: absolute; left: 7%; right: 7%; top: 14%; height: 42%;
+  background:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.5) 0 5px, rgba(255, 255, 255, 0.07) 5px 7px) 0 0 / 100% 46% no-repeat,
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.5) 0 5px, rgba(255, 255, 255, 0.07) 5px 7px) 0 100% / 100% 46% no-repeat;
+  border-radius: 2px;
 }
 .lp-base::after { content: ''; position: absolute; left: 50%; top: 0; width: 16%; height: 26%; background: #221e19; transform: translateX(-50%); border-radius: 0 0 4px 4px; }
 .term-dots { position: absolute; right: 8%; bottom: 6%; color: #79d079; font-family: var(--f-mono), monospace; letter-spacing: 0.3em; text-shadow: 0 0 6px rgba(121, 208, 121, 0.7); }
 
 /* Briefumschlag: Kraft mit Marke, Stempel und Handschrift */
 .envelope {
-  background: var(--tex-kraft), var(--kraft); box-shadow: 0 8px 22px rgba(23, 21, 18, 0.2);
+  /* R6b: Deckel-Krümmung wie beim Notizbuch — Kraft bekommt Licht und Kante */
+  background:
+    linear-gradient(100deg, rgba(255, 248, 235, 0.08) 0%, rgba(0, 0, 0, 0) 45%, rgba(23, 18, 12, 0.10) 100%),
+    var(--tex-kraft), var(--kraft);
+  box-shadow: 0 8px 22px rgba(23, 21, 18, 0.2);
   position: relative; padding: 5% 6%;
 }
 .env-stamp {
@@ -1952,7 +1977,9 @@ body::before { opacity: 0.03; }
 
 /* Lanyard-Badge */
 .badge-lanyard {
-  background: var(--anthra); color: var(--cream);
+  /* R6b: Laminat-Sheen — die Badge-Karte ist bedruckt, nicht gefärbt */
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0) 42%), var(--anthra);
+  color: var(--cream);
   padding: 34px 14px 18px; display: flex; flex-direction: column;
   align-items: center; gap: 8px; box-shadow: 0 14px 34px rgba(23, 21, 18, 0.25);
 }

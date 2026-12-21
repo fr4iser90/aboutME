@@ -525,8 +525,14 @@ Ein professioneller Ablauf braucht eine einzige Quelle + messbare Regeln.
   dunklerer Buchrücken, aufgeklebtes Label mit Rotation + Schatten;
   Platzhalter „abgeleitet aus real use" ersetzt durch „aus echten projekten
   abgeleitet". Geometrie unverändert → Gates 17/17, Inspektor-Screenshots
-  (groß) + Mobile + Desktop reviewt. Der nächste Realismus-Schritt (Foto-
-  Material aus den User-Fotos, 3D-Prototyp) folgt §10.1/§10.2.
+  (groß) + Mobile + Desktop reviewt. R6b (User-Entscheidung „CSS-Pass zuerst
+  fertig"): dieselbe Material-Disziplin auf die übrigen Hauptobjekte — Brief
+  (Knicke/Lichtkanten), Works-Karte (Lichtkante oben, Schattensaum unten: die
+  Karte liegt auf dem Stapel), Umschlag (Deckel-Krümmung), Laptop (Scanlines +
+  Glass-Sheen, Tastatur als zwei Key-Reihen, Scharnier-Schatten), Badge
+  (Laminat-Sheen); Objekt-Shots bei dpr 2 reviewt, E2E 17/17. Der nächste
+  Realismus-Schritt (Foto-Material aus den User-Fotos, 3D-Prototyp) folgt
+  §10.1/§10.2.
 
 ## 10. Foto-Pipeline, 3D-Deferenz, CTF-Ausbau (ab 21.12, Goal-Lauf)
 
