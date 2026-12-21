@@ -30,8 +30,7 @@ export default function SkillsSpread({ skills, timeline }: { skills: SkillsData;
               ))}
             </div>
             <p className="spread-note">
-              keine experten-titel, keine balken, keine prozentkreise — nur abgeleitet aus real use: ich hab mir das
-              selber beigebracht und prompte mir den rest an.
+              <b>Note:</b> The above skills are based on my GitHub repositories and contributions. The languages and tools are ranked by the number of repositories I have worked on, as well as my proficiency level in each.
             </p>
           </div>
           <div className="film" data-reveal>
