@@ -135,3 +135,245 @@ Bewusst **nicht** nachgebaut: das Terminal-Fenster der Referenz (User-Entscheidu
    entfernt; Regressionstests in `tests/test_auth_models.py` + `test_vision_route.py`
    (Suite: 449 passed)
 4. **Verifiziert end-to-end:** 1,9-MB-PNG läuft durch den CLI-Bildpfad (davor 400)
+
+---
+
+## 6. V5-Kandidat (21.12.2026) — „Creative's Desk / Personal Design Archive“
+
+**Status: Notiz + Durchdenken auf User-Wunsch — KEINE Umsetzung, keine Code-Änderung.**
+
+**User-Idee:** Pinnwand abschaffen; Konzept wird Schreibtisch-Collage: Dinge liegen
+übereinander, sind teils verdeckt, wurden verschoben, gesammelt, bearbeitet — statt
+ange pinned. Persönlicher, hochwertiger, weniger Pinterest-/Scrapbook-Template.
+Element-Ideen: Fotos, Briefe, Notebook, Kaffee, etc.
+
+**Einschätzung:** Ja — und weniger Bruch als Vervollständigung von v4: die Wand besteht
+bereits aus physikalischen Objekten; es fehlt die Benutzungs-Erzählung (ange pinned =
+statisch, hingelegt = bearbeitet). Das Interaktions-Modell wird ehrlicher: die bisherigen
+Occlusion-Hacks (F1, F8, F9, F13 — Pass hängt hinter dem Board) entstehen exakt aus
+„hängt dahinter"; am Desk ist Stapelung die natürliche Ordnung: das obere Objekt wird
+zuerst weggehoben, das darunterliegende legt sich frei. Der Peel-Kern (Clone, Gewichte,
+Settle, Stick-Slip, Backdrop, Restore) überlebt fast unverändert; wechseln Material-
+Vokabular, Layout-Grammatik und Halter. Der Settle-Intro in ScrollReveal inszeniert die
+Objekte bereits „auf den Tisch gelegt" — die Desk-Sprache ist im Motion-System angelegt.
+
+### 6.1 Fläche
+- Desk bleibt **Papier**: Cream-Grid vollflächig (Identität bleibt), kein wörtliches
+  Holz-Feld (braun/grau als Basis ist Tabu; Holz läge zudem als Stock-Illustration auf).
+- Der Desk wird über **Props am Rand** lesbar: Kaffeerand-Fleck (nur Fleck), Bleistift +
+  Radierkrümel in der Margin, Washi-Tape-Rolle in der Ecke, Paperclip-Streuung — Props
+  ohne Peel, jedes ≤ 1×.
+
+### 6.2 Objekt-Vokabular (Budget: je ≤ 2×, jeder Streifen/Clip ein Unikat)
+| Desk-Objekt | Inhalt (Mapping aus v4) |
+|---|---|
+| Briefe/Umschläge (Airmail-Streifen, Handschrift) | About-Text, Contact |
+| Notebook/Sketchbook (Cover + Gummiband oder Tape) | Works-Intro bzw. Skills |
+| Polaroids, Filmstreifen | Fotos (bleiben) |
+| Postkarten/Drucke, variede Formate | Works |
+| Vinyl-Sleeve (bleibt) | Playlist/Services |
+| Badge mit **aufgewickeltem** Lanyard (liegt, nicht hängt) | Identität — Strap bleibt, wie jetzt |
+| Sticky-Notes, Archiv-Karten | Notizen, Archive |
+| Cutouts als Sticker (mit Peeleffekt-Kante) | Hunde |
+- Halter-Vielfalt als neue Trinität: **Washi-Tape** (Stick-Slip bleibt),
+  **Paperclip** (rutscht mit klackendem Mini-Impuls ab), **Gummiband** (dehnt, schnappt
+  zurück) — nie identisch gestapelt, Variante-Zählung wie in den Design-Regeln.
+
+### 6.3 Stapelung statt Hängen
+- Physikalische Stapel-Reihenfolge pro Zone; Überlappungen nur **teilweise** (echte Stapel
+  verdecken nie ganz) → **Occluder-Plate entfällt als Klasse**: Phase-1-Auszug wird zum
+  natürlichen „oberes Objekt beiseite schieben, dann eigenes heben".
+- DOM-Order = Stapel-Order (wie jetzt), aber das Layout wird als Stapel komponiert, nicht
+  als Gitter-Wand.
+
+### 6.4 Was überlebt / was wechselt
+- **Überlebt:** PeelManager-Kern (SPECS, Clone, Gewichte, Settle, Restore), Palette/Typo/
+  Handschrift, verstecktes Terminal, Daten-Pipeline, E2E- + Screenshot-Harness,
+  Element-Budget-Regeln.
+- **Wechselt:** Hero-Layout (Wand → Desk-Zonen), Objekt-Materialien (Board → Notebook
+  usw.), Halter-CSS, SPECS `under` → `stack`-Reihen, Intro-Feintuning.
+
+### 6.5 Risiken
+- (a) Drift in generische Desk-Illustration → Gegenmittel: Dichte, Überlappungen,
+  Druck-/Scan-Materialität und Handschrift behalten; der Desk ist eine **Fläche**, keine
+  3D-Szene.
+- (b) Mobile: Zonen stapeln vertikal, gleiche Responsive-Disziplin wie jetzt.
+- (c) Aufwand: Umbau von Hero + About in Wellen, kein Rewrite; Peel-Mechanik wiederverwendbar.
+
+### 6.6 Entscheidungen, die wir vorher gemeinsam treffen sollten
+1. Fläche: Papier-Desk (Empfehlung) vs. Holz-Zone am Rand?
+2. Sektionen als Desk-Zonen auf einem langen Desk vs. separate „Blätter" (Works-Verstreuung
+   liest schon als verstreute Drucke)?
+3. Kaffee: reiner Rand-Fleck (Empfehlung) vs. Tasse als echtes Prop?
+4. Halter-Trinität Washi/Paperclip/Gummiband bestätigen (Empfehlung)?
+5. F14 (Tape wirkt kleben) im Halter-Redesign mitführen statt separat fixen (Empfehlung).
+
+---
+
+## 7. V5b-Kandidat (21.12.2026) — „One Desk. One Viewport.“ (notiert + analysiert, KEINE Umsetzung)
+
+**Bezug:** Der Gegenvorschlag aus §6 (Papier-Desk, scrollbar) bleibt eigenständige Option —
+User überlegt noch. V5b nutzt dieselbe Material-/Objektsprache, ersetzt aber die
+Scroll-Architektur durch eine einzige Komposition.
+
+**Idee (User + externe Analyse, 21.12.):** Desktop = eine einzige, nicht scrollbare
+Komposition („digitales Stillleben"): alle Inhalte liegen gleichzeitig auf dem Desk als
+echte HTML-Objekte (keine flache Grafik). Objekte sind zugleich Navigation: Klick öffnet
+das jeweilige Detail. Mobile = eigenständiges, vertikal scrollbares Layout.
+
+### 7.1 Verdict: Ist es schwieriger?
+Zweiteilige Antwort — die Befürchtung trifft das Schwierige, aber nicht das Animations-Teil:
+
+- **Interaktions-/Animationstechnik: nein, die haben wir schon.** Das Peel-System
+  (Clone, Lift-to-Camera, Backdrop, Restore, Escape/Fokus) ist genau die Detail-Inszenierung
+  für „Objekt anklicken → Inhalt kommt zum Betrachter". Es fehlt nur ein zweiter Open-Modus
+  für lange Inhalte (Papiere-Bogen-Overlay).
+- **Layout-/Kuratierungs-Arbeit: ja, deutlich.** Die eigentliche Schwierigkeit sitzt dort,
+  wo die externe Analyse sie richtig sieht: endliche Viewport-Fläche vs. Inhaltsmenge.
+  Zwei Hebel machen das beherrschbar:
+  1. **Desk = Teaser-Fläche:** nur ~10–14 Objekte liegen sichtbar auf dem Desk; der volle
+     Inhalt (Works-Liste, Skills, Archiv, About, Kontakt) lebt in Overlays, die aus den
+     Objekten heraus „aufgefaltet" werden. Kuratierung wird damit Design-Aufgabe
+     („was liegt auf dem Desk?") statt Platzproblem.
+  2. **Viewport-Range ehrlich definieren:** flüssig non-scroll nur ab z. B. 1280×720
+     (Aspect > 1,2); darunter greift das vertikale Scroll-Layout (Mobile-Fallback ist
+     ohnehin nötig). Kein `overflow: hidden`-Erzwingen, sondern zwei echte Layouts.
+
+### 7.2 Technische Linie (Empfehlung)
+1. **Zonen-Grid statt fester Pixel-Komposition:** Desk-Zonen als CSS-Grid-Areas (Identität
+   links oben, Works Mitte, Archiv rechts, Kontakt unten rechts …), Objekte sitzen in
+   Zonen mit Rotation/Teilüberlappung — asymmetrisch bleibt, aber strukturiert.
+2. **Fluid skalieren:** Objekt-Größen in `vmin`/`clamp()`, Typo mit Clamp + Floor
+   (A11y-Minimum). Keine feste Design-Canvas mit `transform: scale` (Text scharf, Zoom und
+   Font-Scaling funktionieren); Scale-Canvas nur als Notnagel für Lücken im Fluid-Bereich.
+3. **Zwei Open-Modi:** physischer Lift (bestehender Peel-Clone) für kurze/Identitäts-Objekte
+   (Badge, Notiz, Polaroid, Filmstreifen); Papiere-Bogen-Overlay für Listen/Fließtext
+   (Works, Skills, Archiv, About, Kontakt) — größere Blatt-Fläche mit echtem Inhalt,
+   Close via ×/Escape.
+4. **Tastatur/A11y:** Tab-Ordnung = Desk-Ordnung; Fokus-Ring als gedruckter Ring (Print-
+   Ästhetik); `aria-modal` auf Overlays; DOM behält semantische Headings/Links — Screenreader
+   lesen die Komposition wie ein Dokument; `prefers-reduced-motion` wie jetzt respektiert.
+5. **Was einfacher wird:** keine Scroll-Triggers, keine Parallax, keine Sektions-Übergänge.
+   First-Paint ist dichter, SSG bleibt. Harness erweitern: Multi-Viewport-Gate
+   (1280×720, 1440×900, 1920×1080 + Mobile) im E2E-/Screenshot-Zyklus.
+
+### 7.3 Objekt-als-Navigation (konkretes Mapping)
+| Desk-Objekt | Öffnet | Modus |
+|---|---|---|
+| Badge (Identität) | Profil-/About-Karte | Lift |
+| Fotostapel/Polaroid | Foto-Wall (Dogs) | Lift |
+| Brief/Umschlag | About-Text | Bogen |
+| Notebook/Sketchbook | Skills | Bogen |
+| Archivmappe/Karten | Projekt-Archiv (Suche/Kategorien) | Bogen |
+| Works-Postkarten (je 1 Klick) | Projektdetail | Bogen |
+| Vinyl-Sleeve | Playlist/Services | Lift |
+| Umschlag Kontakt | Kontakt | Bogen |
+| Dunkler Druck „···" am Rand | Terminal (versteckter Zugang — s. 7.4.4) | Lift |
+- Halter wie §6.2 (Washi/Clip/Gummiband); jedes Navigations-Objekt max. 1×, Cutouts als
+  Sticker ohne Ziel.
+
+### 7.4 Entscheidungen, die wir vorher treffen müssen
+1. **Kuratierung:** Desk zeigt nur Teaser (~10–14 Objekte), voller Inhalt in Overlays —
+   zustimmen? Das ist die eigentliche Bedingung für V5b.
+2. **Min-Viewport:** flüssig non-scroll ab ≥ 1280×720, darunter vertikales Layout — ok?
+3. **Zwei Open-Modi** (Lift vs. Bogen) bestätigen?
+4. **Terminal-Zugang:** auf dem One-Viewport-Desk ein dezentes Desk-Prop (kleiner dunkler
+   Druck „···") als Zugang, oder Footer-Ghost behalten?
+5. **Mobile:** scrollbare §6-Layouts als Fallback wiederverwenden oder eigene kompilierte
+   Mobile-Komposition?
+6. **Reihenfolge:** Empfehlung: direkt V5b als Zielbild, aber in Wellen — (1) Desk-Objekte +
+   Halter auf scrollbarer Fläche (= V5a-Stand), (2) Zonen-Grid + Bogen-Overlay-Modus,
+   (3) Non-Scroll-Range + Fallback. Erst dann ist der Non-Scroll-Umbau ein Layout-, kein
+   Mechanik-Problem.
+
+### 7.5 Risiko-Check gegen die externe Analyse (Kurzantworten)
+- „Wenig Platz für Inhalte" → gelöst durch Overlay-Kuratierung (7.1.1)
+- „Kleinere Monitore schwieriger" → Viewport-Range + Fallback (7.1.2)
+- „Typo/Beschreibungen zu klein" → Text in Overlays, nicht auf dem Desk; Clamp-Floor
+- „Responsive anspruchsvoll" → stimmt; daher Multi-Viewport-Harness als Gate
+- „Nur echte HTML-Elemente" → ok, kein Bild-Flattening; Props (Kaffee-Fleck etc.) als
+  kleine CSS-/SVG-Flächen
+
+---
+
+## 8. V5-Zielbild (21.12.2026) — Entscheidungen fest, Komposition validiert
+
+**Status:** Zielbild + Strategie ausgearbeitet; **keine Umsetzung, kein Commit.**
+Visueller Layout-Entwurf (interaktiv, Viewport-Umschalter + Annotations-/Layer-Toggle):
+Artifact „One Desk — Layout-Entwurf V5", Quelle `/tmp/desk-mock.html`.
+
+### 8.1 Festgelegte Entscheidungen (User, 21.12.)
+1. 10–14 kuratierte Desk-Objekte; Desk = visuelle Navigation, keine volle Inhaltsdarstellung
+2. Non-Scroll-Desktop ab 1280×720; darunter eigenes Fallback; Mindestgröße an Inhalten
+   validiert (§8.3)
+3. Zwei Open-Modi: Physical Lift (kurze Inhalte) + Paper-Overlay (umfangreiche Inhalte)
+4. Terminal bleibt dezentes dunkles Desk-Objekt (Teil der Creative-Technologist-Identität)
+5. Mobile: eigenständige vertikale Paper-Workspace-Komposition, keine Skalierung
+6. Wellen: (1) Desk-Objekte + visuelle Sprache, (2) Overlay-Mechanik, (3) Non-Scroll-Zonen
+Zusätzlich: Cream-Grid bleibt Hintergrund; kein Holz, keine realistische Desk-Fotografie;
+Objekte aus Papier/Fotografie/Atelier-Props; Hierarchie 3 Haupt / Sekundär / Deko;
+nicht alles interaktiv; kuratierte Komposition; Overlays wie echte Dokumente.
+
+### 8.2 Komposition (Positionen in % der Viewport-Fläche, gemessen am Mockup)
+**H1 — Hauptobjekte (3):**
+| Objekt | pos | Größe | z | öffnet |
+|---|---|---|---|---|
+| Works-Stack (3 Karten fächerförmig) | 30/16 | 38×50 | 40 | sheet: Works-Ordner |
+| Brief/Airmail (About) | 3.5/28 | 26×19 | 30 | sheet: About |
+| Notebook/Sketchbook (Skills) | 70/10 | 25×34 | 30 | sheet: Skills |
+**H2 — Sekundär (6):**
+| Objekt | pos | Größe | z | Modus |
+|---|---|---|---|---|
+| Badge (Lanyard aufgewickelt) | 4/5 | 8.5×20 | 35 | lift: Profil |
+| Foto-Strip (3 Polaroids) | 7.5/56 | 22×11 | 32 | lift: Dogs |
+| Vinyl-Sleeve | 36/62 | 13×16 | 20 | lift: Playlist/Services |
+| Archivmappe | 71/40 | 22×22 | 29 | sheet: Archiv |
+| Kontakt-Tag | 76/76 | 12×8 | 33 | sheet: Kontakt |
+| Terminal-Druck „···" | 20.5/44 | 9×6.5 | 25 | lift: Terminal |
+**Deko (5, nicht interaktiv):** Kaffee-Rand 66/34 (z12), Bleistift 44/88 (z10),
+Washi-Rolle 92/4 (z12), Paperclips 60/58 (z45), Motto-Sticky 26.5/58 (z45) — 14 Objekte.
+
+**Layering — nur partielle Kanten-/Eck-Tucks (Sicht-Anteile gemessen):**
+- Brief > Terminal-Druck (42–46 % sichtbar) · Works-Stack > Vinyl (69 %) ·
+  Notebook > Archiv (78 %) · Notebook > Kaffee-Rand (~50 % verborgen, Fleck-Spur) ·
+  Clips + Sticky liegen ÜBER dem Stack („verschoben/bearbeitet"-Spuren).
+- Sonst keine Überlappungen zwischen interaktiven Objekten (auf allen 5 Viewports gemessen).
+
+### 8.3 Mindestgrößen-Validierung (gemessen, nicht geschätzt)
+Methode: Mockup als Mess-Instrument, Playwright über 5 Viewports; Kriterien: keine
+Out-of-Bounds-Objekte, keine unbeabsichtigten Kollisionen interaktiver Objekte,
+Label-Font-Floor ≥ 11 px, Tucks halten ≥ 40 % Sichtbarkeit.
+| Viewport | min-Label | Kollisionen | out-of-bounds |
+|---|---|---|---|
+| 1280×720 | 11 px | keine | keine |
+| 1366×768 | 12 px | keine | keine |
+| 1440×900 | 13 px | keine | keine |
+| 1920×1080 | 17 px | keine | keine |
+| 1152×648 | **10 px** | — | — |
+→ **1280×720 ist die echte Untergrenze** (darunter fällt der Label-Floor unter 11 px).
+Fließtext sitzt nicht auf dem Desk, sondern in den Overlays (viewport-unabhängig
+≥ 14–15 px) — die bindende Schranke ist der Label-Floor, genau das misst die Tabelle.
+
+### 8.4 Technische Umsetzungs-Strategie
+- Desktop: `100dvh`-Container; `overflow: hidden` nur innerhalb
+  `@media (min-width:1280px) and (min-height:720px)`; darunter normaler Fluss.
+- Zonen-Grid (12×8 benannte Bereiche) + Objekte als absolute Kinder in %; Größen in
+  `clamp(vw/vmin, floor)`; keine transform-scale-Canvas (Text scharf, Zoom/a11y ok).
+- PeelManager-Erweiterung: `mode: 'lift' | 'sheet'` in SPECS. Sheet = GSAP-FLIP von der
+  Objekt-Rect zur zentrierten Papiere-Blech-Fläche mit echtem React-Inhalt
+  (`role=dialog`, `aria-modal`, Escape/× schließt); Papier-Sprache: Deckle-Kante via
+  clip-path, Knick-Falte, Satzspiegel, Handschrift-Annotation — keine SaaS-Rounded-Corners,
+  kein Blur-Backdrop.
+- A11y: Tab-Ordnung = DOM = Desk-Ordnung; gedruckter Fokus-Ring;
+  `prefers-reduced-motion` wie jetzt; semantisches DOM bleibt (Headings/Links).
+- Harness: E2E + Screenshots auf 4 Viewports + Mindestgrößen-Probe (Label ≥ 11 px,
+  Kollisions-Check gegen die intendierte Tuck-Liste) als Gate für Welle 3.
+
+### 8.5 Wellen (Umsetzungs-Reihenfolge)
+- **W1:** Desk-Objekte + Material-Sprache auf der bestehenden Scroll-Seite (Hero-Collage →
+  Desk-Zonen); Halter-Trinität Washi/Paperclip/Gummiband; F14 mitführen (Tape-Flug auf
+  eigene Peel-Lage über dem Clone).
+- **W2:** Sheet-Overlay-Modus + Navigations-Mapping (9 Ziele); Lift bleibt bei Badge/
+  Strip/Vinyl/Terminal.
+- **W3:** Non-Scroll-Range + Fallback + Mobile-Paper-Workspace; Harness-Gate; danach der
+  gewohnte Zyklus (build → docker → E2E → Screenshots → Commit/Push).

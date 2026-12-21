@@ -12,20 +12,20 @@ type Spec = {
   ease: string
 }
 
-/* Pro Objekt: Halter (Tape), die sich zuerst lösen, Überlapp-Objekte, die
-   beiseite rutschen müssen, und ein Gewicht für die Hebeträgheit.
-   Choreografie: Halter/Pushes weg → Wand tritt zurück → Objekt hebt ab. */
+/* Pro Objekt: Halter, die sich zuerst lösen, das Overlap-Objekt, unter dem
+   das Objekt liegt (Desk-Stapelung), und ein Gewicht für die Hebeträgheit.
+   Choreografie: Halter weg → Wand tritt zurück → Objekt hebt ab. */
 const SPECS: Record<string, Spec> = {
-  badge: { under: '.c-vinyl', strapStays: true, weight: 0.6, ease: 'power3.out' },
-  patch: { holders: '.c-patch .tape', pushes: ['.c-cut2'], weight: 0.75, ease: 'power3.out' },
-  pass: { under: '.c-board', weight: 0.6, ease: 'power3.out' },
-  vinyl: { pushes: ['.c-cut1'], weight: 0.65, ease: 'power3.out' },
-  board: { holders: '.c-board .board-tape', weight: 0.95, ease: 'power3.out' },
-  sticky: { holders: '.c-sticky .tp-sticky', weight: 0.5, ease: 'power2.out' },
-  fish: { holders: '.c-fish .tape', weight: 0.55, ease: 'power2.out' },
-  cut1: { weight: 0.35, ease: 'power2.out' },
-  cut2: { weight: 0.35, ease: 'power2.out' },
-  cut3: { weight: 0.35, ease: 'power2.out' },
+  letter: { holders: '.c-letter .washi', weight: 0.75, ease: 'power3.out' },
+  works: { weight: 0.95, ease: 'power3.out' },
+  notebook: { weight: 0.9, ease: 'power3.out' },
+  badge: { strapStays: true, weight: 0.6, ease: 'power3.out' },
+  strip: { holders: '.c-strip .washi', weight: 0.55, ease: 'power2.out' },
+  vinyl: { under: '.c-works', weight: 0.65, ease: 'power3.out' },
+  archive: { holders: '.c-archive .clip', under: '.c-notebook', weight: 0.7, ease: 'power3.out' },
+  tag: { weight: 0.5, ease: 'power2.out' },
+  term: { weight: 0.5, ease: 'power2.out' },
+  // About-Sektion bleibt unverändert
   note: { weight: 0.5, ease: 'power2.out' },
   polaroid: { holders: '.polaroid .tp-polaroid', weight: 0.5, ease: 'power2.out' },
 }
@@ -41,6 +41,7 @@ export default function PeelManager() {
       shadow?: HTMLElement
       plate?: HTMLElement
       plateDim?: HTMLElement
+      fly?: HTMLElement
     } | null = null
     let lastFocus: HTMLElement | null = null
 
@@ -55,6 +56,7 @@ export default function PeelManager() {
         st.shadow?.remove()
         st.plate?.remove()
         st.plateDim?.remove()
+        st.fly?.remove()
         st.el.classList.remove('peel-hidden')
         document.body.style.overflow = ''
         lastFocus?.focus?.()
@@ -77,13 +79,7 @@ export default function PeelManager() {
       )
       if (spec.holders) {
         gsap.utils.toArray<HTMLElement>(spec.holders).forEach((h, i) => {
-          const dir = i % 2 ? 1 : -1
-          tl.fromTo(
-            h,
-            { x: dir * 120, y: -85, rotation: dir * 70, opacity: 0 },
-            { x: 0, y: 0, rotation: 0, opacity: 1, duration: 0.32, ease: 'back.out(1.7)' },
-            0.5 + i * 0.08
-          )
+          tl.fromTo(h, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: 'power1.out' }, 0.5 + i * 0.08)
         })
       }
       spec.pushes?.forEach((sel, i) => {
@@ -185,8 +181,30 @@ export default function PeelManager() {
       })
       document.body.appendChild(shadow)
 
+      // F14: Halter fliegen als Kopien auf eigener Lage ÜBER dem Clone — der
+      // ganze Streifen ist als Abzug lesbar statt eines Schlitze unter dem Clone
+      const flyers: HTMLElement[] = []
+      let fly: HTMLElement | undefined
+      if (spec.holders && !reduced) {
+        fly = document.createElement('div')
+        fly.className = 'peel-fly'
+        document.body.appendChild(fly)
+        document.querySelectorAll(spec.holders).forEach((h) => {
+          const r = h.getBoundingClientRect()
+          const c = h.cloneNode(true) as HTMLElement
+          Object.assign(c.style, {
+            left: `${r.left}px`,
+            top: `${r.top}px`,
+            width: `${r.width}px`,
+            height: `${r.height}px`,
+          })
+          fly!.appendChild(c)
+          flyers.push(c)
+        })
+      }
+
       backdrop.addEventListener('click', close)
-      openState = { id, el, clone, backdrop, shadow, plate, plateDim }
+      openState = { id, el, clone, backdrop, shadow, plate, plateDim, fly }
 
       if (reduced) {
         backdrop.style.opacity = '1'
@@ -198,7 +216,7 @@ export default function PeelManager() {
       // 1) Halter: Stick-Slip — kleben kurz fest, Ablöse-Impuls, dann Flug;
       //    opacity erst spät weg, damit der Abzug sichtbar bleibt.
       if (spec.holders) {
-        gsap.utils.toArray<HTMLElement>(spec.holders).forEach((h, i) => {
+        flyers.forEach((h, i) => {
           const dir = i % 2 ? 1 : -1
           const t0 = i * 0.07
           tl.to(h, { x: dir * 10, y: -8, rotation: dir * 12, duration: 0.18, ease: 'power1.out' }, t0)

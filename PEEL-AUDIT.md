@@ -192,3 +192,24 @@ während die Karte hebt.
 Plate-Opacity 0 bei 1,0 s (Karte groß) + Crop: Board gedimmt im Background · Badge bei
 400 ms: Strap sichtbar / Körper verborgen (Crop) · Fish-Tape bei 400 ms sichtbar im Flug ·
 Pass-Open: Karte vorn, Board gedimmt dahinter.
+
+## 9. Beobachtung F14 — Tape am Hero wirkt „kleben“ (21.12.2026, notiert, NICHT gefixt)
+
+User-Report nach `f2c5a27`: „beim hero bleibt der klebestreifen kleben.“
+Gemessen am Patch-Peel (getBoundingClientRect-Zeitreihe t+200…800):
+
+- Die Tapes (`.t1`/`.t2`, `top: -10/-8px`, h 24px) ragen nur ~10 px über die Object-Kante
+  hinaus; der Clone deckt bis zum Lift die komplette Object-Rect ab → sichtbar ist nur ein
+  dünner Überstand, der Rest liegt unter dem Clone.
+- Der Stick-Slip-Impuls bewegt die Tapes in den ersten 0,4 s um nur ~15–20 px → liest sich
+  als „klebt noch“. Der Flug wird erst ab t≈0,5 s sichtbar (wenn der Clone hebt), auf der
+  Wand-Lage unter Clone/Backdrop → schmal, gedimmt; Opacity-Fade bis ≈0,8 s.
+- Netto-Wahrnehmung: der Streifen bleibt kleben und verschwindet dann — der
+  „Abzieheffekt“ fehlt. Board/Fish wirken besser, nur weil deren Tapes weiter überstehen
+  (`bottom: -10px`, größere Überstände).
+
+Richtungen für später (Empfehlung: im V5-Holder-Redesign mitnehmen, s. DESIGN-CONCEPT §6):
+- (a) Tapes beim Flug auf eine eigene Lage ÜBER dem Clone heben (Peel-Layer), dann ist der
+  ganze Streifen als Abziehen lesbar.
+- (b) Physikalisch ehrlich: Tape klebt auf der Object-Vorderseite → reist die ersten Frames
+  mit dem Clone mit und löst sich dann von der Wand.

@@ -66,7 +66,13 @@ export default function Page() {
       <span className="regmark br" aria-hidden="true">+</span>
       <Header github={github} contact={cfg.contact} author={user.name} />
       <main>
-        <Hero user={user} services={services.services} aboutExcerpt={aboutExcerpt} />
+        <Hero
+          user={user}
+          services={services.services}
+          aboutExcerpt={aboutExcerpt}
+          worksCount={works.length}
+          quote={user.quote}
+        />
         {cfg.projects && <Works projects={works} />}
         <Rack services={services.services} updated={services.updated} />
         {cfg.projects && <Archive projects={projectsFile.projects} summary={summary} />}

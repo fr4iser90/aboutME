@@ -51,27 +51,12 @@ export default function ScrollReveal() {
       }
     )
 
-    // Dezente Parallax auf Cutouts + Board (Rotationen mitziehen, damit die
-    // Inline-Transform die CSS-Kipp-Winkel nicht überschreibt)
-    const parallax: Array<[string, number, number]> = [
-      ['.c-cut1', 40, 0],
-      ['.c-cut2', -30, 0],
-      ['.c-cut3', 55, 3],
-      ['.c-board', -22, 1.6],
-    ]
-    const par = parallax.map(([sel, dist, rot]) =>
-      gsap.to(sel, {
-        y: dist,
-        rotation: rot,
-        ease: 'none',
-        scrollTrigger: { trigger: '.collage', start: 'top top', end: 'bottom top', scrub: true },
-      }).scrollTrigger!
-    )
+    // Parallax entfällt mit dem Desk (W1): die Stage ist eine flächige
+    // Komposition, kein Scroll-Vorhang.
 
     return () => {
       triggers.forEach((t) => t.kill())
       settle.kill()
-      par.forEach((t) => t.kill())
     }
   }, [])
   return null

@@ -2,10 +2,16 @@ import { IMG, img } from '@/lib/images'
 
 type Service = { id: string; name: string; domain: string | null }
 
+/* V5 "One Desk" — die Hero-Zone ist eine kuratierte Desk-Komposition (Zielbild:
+   DESIGN-CONCEPT.md §8.2). Hierarchie: 3 Hauptobjekte (Brief, Works-Stack,
+   Notebook), 6 Sekundär, 5 Deko-Artefakte ohne Interaktion. Halter-Trinität:
+   washi / paperclip / gummiband — nie identisch gestapelt. */
 export default function Hero({
   user,
   services,
   aboutExcerpt,
+  worksCount,
+  quote,
 }: {
   user: {
     followers: number
@@ -18,10 +24,66 @@ export default function Hero({
   }
   services: Service[]
   aboutExcerpt: string
+  worksCount: number
+  quote?: string
 }) {
   return (
-    <section className="collage" id="top">
-      <div className="collage-grid">
+    <section className="collage desk" id="top">
+      <div className="desk-stage">
+        {/* H1 — Brief/Airmail: About */}
+        <div
+          className="obj letter c-letter"
+          data-reveal
+          data-peel="letter"
+          role="button"
+          tabIndex={0}
+          aria-label="Brief öffnen: About"
+        >
+          <span className="washi w-letter" aria-hidden="true" />
+          <h1 className="signame">{user.name}</h1>
+          {user.slogan && <p className="slogan">{user.slogan}</p>}
+          <p className="letter-ex">{aboutExcerpt}</p>
+        </div>
+
+        {/* H1 — Works-Stack: verstreute Drucke, oberste Karte öffnet den Ordner */}
+        <div
+          className="obj works c-works"
+          data-reveal
+          data-peel="works"
+          role="button"
+          tabIndex={0}
+          aria-label="Works-Ordner öffnen"
+        >
+          <span className="works-under wu1">
+            <img src={img(IMG.patch[0])} alt="" />
+          </span>
+          <span className="works-under wu2">
+            <img src={img(IMG.fishing[0])} alt="" />
+          </span>
+          <span className="works-top">
+            <span className="works-k">selected works</span>
+            <span className="works-sub">
+              {worksCount} projekte · seit 2019
+            </span>
+            <span className="pass-stamp">alles selbst gebaut</span>
+          </span>
+        </div>
+
+        {/* H1 — Notebook/Sketchbook: Skills */}
+        <div
+          className="obj notebook c-notebook"
+          data-reveal
+          data-peel="notebook"
+          role="button"
+          tabIndex={0}
+          aria-label="Notizbuch öffnen: Skills"
+        >
+          <span className="nb-band" aria-hidden="true" />
+          <span className="nb-label">skills · notizbuch</span>
+          <span className="nb-hand hand">abgeleitet aus real use</span>
+        </div>
+
+        {/* H2 — Badge (Strap bleibt an der Wand) */}
         <div
           className="obj badge-lanyard c-badge"
           data-reveal
@@ -38,46 +100,32 @@ export default function Hero({
           <span className="badge-sub">{user.tagline}</span>
         </div>
 
+        {/* H2 — Foto-Strip: die Hunde */}
         <div
-          className="obj torn c-patch"
+          className="obj photostrip c-strip"
           data-reveal
-          data-peel="patch"
+          data-peel="strip"
           role="button"
           tabIndex={0}
-          aria-label="Fotopatch abheben und vergrößern"
+          aria-label="Foto-Strip abheben: Hunde"
         >
-          <span className="tape t1 tp-clear" aria-hidden="true" />
-          <span className="tape t2" aria-hidden="true" />
-          <img src={img(IMG.patch[0])} alt="" />
-          <img src={img(IMG.patch[1])} alt="" />
+          <span className="washi w-strip" aria-hidden="true" />
+          {IMG.dogs.slice(0, 3).map((p, i) => (
+            <span key={p} className={`polaroid-mini pm${i}`}>
+              <img src={img(p)} alt="" />
+            </span>
+          ))}
+          <span className="strip-cap hand">jonny · kira · mimi &amp; shiro</span>
         </div>
 
-        <div
-          className="obj pass c-pass"
-          data-reveal
-          data-peel="pass"
-          role="button"
-          tabIndex={0}
-          aria-label="Boarding-Pass abheben und vergrößern"
-        >
-          <span className="pass-k">portfolio · design × technology</span>
-          <span className="pass-sub">admit one — est. 2019 → present</span>
-          <span className="pass-stamp" aria-hidden="true">alles selbst gebaut</span>
-          <span className="pass-hand hand">kein cloud-abo — nur zeit.</span>
-        </div>
-
-        <div className="obj c-sig" data-reveal>
-          <h1 className="signame">{user.name}</h1>
-          {user.slogan && <p className="slogan">{user.slogan}</p>}
-        </div>
-
+        {/* H2 — Vinyl-Sleeve: Services als Tracks */}
         <div
           className="obj vinylcard c-vinyl"
           data-reveal
           data-peel="vinyl"
           role="button"
           tabIndex={0}
-          aria-label="Vinyl-Karte abheben und vergrößern"
+          aria-label="Vinyl abheben: Playlist"
         >
           <span className="vinyl" aria-hidden="true" />
           <span className="vc-k">playlist / now shipping</span>
@@ -91,86 +139,65 @@ export default function Hero({
           </ul>
         </div>
 
+        {/* H2 — Archivmappe */}
         <div
-          className="obj board c-board"
+          className="obj folder c-archive"
           data-reveal
-          data-peel="board"
+          data-peel="archive"
           role="button"
           tabIndex={0}
-          aria-label="Hunde-Board abheben und vergrößern"
+          aria-label="Archivmappe öffnen"
         >
-          <span className="board-tape" aria-hidden="true" />
-          {IMG.dogs.map((p, i) => (
-            <span key={p} className={`polaroid-mini pm${i}`}>
-              <img src={img(p)} alt="" />
-            </span>
-          ))}
-          <span className="board-cap hand">jonny · kira · mimi &amp; shiro</span>
+          <span className="clip" aria-hidden="true" />
+          <span className="folder-label">archiv</span>
+          <span className="folder-sub">
+            {user.publicRepos} repos · seit 2019
+          </span>
         </div>
 
+        {/* H2 — Kontakt-Tag */}
         <div
-          className="obj sticky c-sticky"
+          className="obj tag c-tag"
           data-reveal
-          data-peel="sticky"
+          data-peel="tag"
           role="button"
           tabIndex={0}
-          aria-label="Notizzettel abheben und vergrößern"
+          aria-label="Kontakt-Tag öffnen"
         >
-          <span className="tape tp-sticky" aria-hidden="true" />
-          {aboutExcerpt}
+          <span className="tag-string" aria-hidden="true" />
+          <span className="tag-hand hand">schreib mir →</span>
+          <span className="tag-mail">{user.handle || user.username}</span>
         </div>
 
+        {/* H2 — Terminal-Druck: dezentes dunkles Desk-Objekt */}
         <div
-          className="obj fishstrip c-fish"
+          className="obj termprint c-term"
           data-reveal
-          data-peel="fish"
+          data-peel="term"
           role="button"
           tabIndex={0}
-          aria-label="Angeln-Strip abheben und vergrößern"
+          aria-label="Terminal-Druck abheben"
         >
-          <span className="tape t1 tp-kraft" aria-hidden="true" />
-          {IMG.fishing.map((p, i) => (
-            <span key={p} className={`fish-mini f${i}`}>
-              <img src={img(p)} alt="" />
-            </span>
-          ))}
-          <span className="fish-cap hand">hobby angeln</span>
+          <p className="monoline">
+            ~ {user.handle || user.username} — {user.tagline} · {user.publicRepos} repos ·{' '}
+            {services.length} services
+          </p>
+          <span className="term-dots" aria-hidden="true">
+            ···
+          </span>
         </div>
 
-        <img
-          className="obj cutout c-cut1"
-          src={img(IMG.cutout1)}
-          alt=""
-          data-reveal
-          data-peel="cut1"
-          role="button"
-          tabIndex={0}
-          aria-label="Cutout abheben und vergrößern"
-        />
-        <img
-          className="obj cutout c-cut2"
-          src={img(IMG.cutout2)}
-          alt=""
-          data-reveal
-          data-peel="cut2"
-          role="button"
-          tabIndex={0}
-          aria-label="Cutout abheben und vergrößern"
-        />
-        <img
-          className="obj cutout c-cut3"
-          src={img(IMG.cutout3)}
-          alt=""
-          data-reveal
-          data-peel="cut3"
-          role="button"
-          tabIndex={0}
-          aria-label="Cutout abheben und vergrößern"
-        />
-
-        <p className="obj monoline c-mono">
-          ~ {user.handle || user.username} — {user.tagline} · {user.publicRepos} repos · {services.length} services
-        </p>
+        {/* Deko — bewusst nicht interaktiv, benutzt-Spuren des Tisches */}
+        <span className="obj d-ring" aria-hidden="true" />
+        <span className="obj d-pencil" aria-hidden="true" />
+        <span className="obj d-taperoll" aria-hidden="true" />
+        <span className="obj d-clips" aria-hidden="true">
+          <i />
+          <i />
+        </span>
+        <span className="obj sticky d-motto" aria-hidden="true">
+          {quote || 'zeit ist mir mehr wert als geld'}
+        </span>
       </div>
     </section>
   )
