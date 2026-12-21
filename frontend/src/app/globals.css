@@ -2119,6 +2119,24 @@ a.arch-row:hover { background: rgba(23, 21, 18, 0.05); }
 [data-lift] { cursor: pointer; }
 [data-lift]:focus-visible { outline: 2px dashed var(--acc); outline-offset: 4px; }
 
+/* ---------------- Desk-Sheet: Dev-Inspektor (R2, §9.4) ---------------- */
+.ds-page { max-width: 1280px; margin: 0 auto; padding: 48px 24px 96px; }
+.ds-head h1 { font-family: var(--f-mono), monospace; font-size: 22px; letter-spacing: 0.12em; text-transform: uppercase; }
+.ds-head p { color: var(--mut); max-width: 78ch; margin-top: 8px; }
+.ds-head a { color: var(--acc); }
+.ds-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; margin-top: 28px; }
+.ds-card { margin: 0; background: var(--paper); border: 1px solid var(--line-ink); box-shadow: 0 6px 16px rgba(23, 21, 18, 0.14); }
+.ds-cell { position: relative; height: 250px; overflow: hidden; }
+.ds-ref { transform-origin: 0 0; }
+.ds-meta { border-top: 1px dashed var(--line-ink); padding: 8px 12px; font-family: var(--f-mono), monospace; font-size: 11px; color: var(--mut); letter-spacing: 0.08em; }
+.ds-meta-hint { color: var(--acc); }
+.ds-specs { margin-top: 48px; }
+.ds-specs h2 { font-family: var(--f-mono), monospace; font-size: 15px; letter-spacing: 0.12em; text-transform: uppercase; }
+.ds-spec-scroll { overflow-x: auto; margin-top: 12px; }
+.ds-spec-table { border-collapse: collapse; font-family: var(--f-mono), monospace; font-size: 11px; }
+.ds-spec-table th, .ds-spec-table td { border: 1px solid var(--line-ink); padding: 4px 8px; text-align: left; white-space: nowrap; }
+.ds-spec-table th { text-transform: uppercase; letter-spacing: 0.1em; color: var(--mut); }
+
 /* ---------------- Mobile: eigene Komposition, kein Desktop-Stapel ----------------
    Leichte Kippwinkel + seitliche Versätze halten die Collage-Identität,
    die Überlapp-Margins geben den Schichten-Traum ohne Kollisionen. */

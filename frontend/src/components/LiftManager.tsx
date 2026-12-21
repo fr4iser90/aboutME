@@ -29,7 +29,7 @@ export default function LiftManager() {
       id: string
       el: HTMLElement
       clone: HTMLElement
-      backdrop: HTMLElement
+      backdrop: HTMLElement | null
       shadow?: HTMLElement
       plate?: HTMLElement
       plateDim?: HTMLElement
@@ -43,7 +43,7 @@ export default function LiftManager() {
       openState = null
       const spec = SPECS[st.id]!
       const restore = () => {
-        st.backdrop.remove()
+        st.backdrop?.remove()
         st.clone.remove()
         st.shadow?.remove()
         st.plate?.remove()
@@ -60,7 +60,7 @@ export default function LiftManager() {
       // Rückwärts-Choreografie: Objekt setzt sich hin, dann kleben die Halter wieder
       const tl = gsap.timeline({ onComplete: restore })
       tl.to(st.clone, { x: 0, y: 0, scale: 1, rotation: 0, duration: 0.5, ease: 'power3.inOut' }, 0)
-        .to(st.backdrop, { opacity: 0, duration: 0.4, ease: 'power1.out' }, 0)
+      if (st.backdrop) tl.to(st.backdrop, { opacity: 0, duration: 0.4, ease: 'power1.out' }, 0)
       if (st.shadow) tl.to(st.shadow, { opacity: 0, duration: 0.35, ease: 'power1.out' }, 0)
       tl.add(
         () => {
@@ -85,9 +85,14 @@ export default function LiftManager() {
       const rect = el.getBoundingClientRect()
       lastFocus = el
 
-      const backdrop = document.createElement('div')
-      backdrop.className = 'lift-backdrop'
-      document.body.appendChild(backdrop)
+      // Preview-Modell (Desk-Sheet, §9.4): Lift ohne Backdrop/Plate — das Objekt
+      // hebt isoliert ab, die Seite dahinter bleibt lesbar
+      const preview = el.hasAttribute('data-lift-preview')
+      const backdrop = preview ? null : document.createElement('div')
+      if (backdrop) {
+        backdrop.className = 'lift-backdrop'
+        document.body.appendChild(backdrop)
+      }
 
       const clone = el.cloneNode(true) as HTMLElement
       clone.classList.add('lift-clone')
@@ -118,7 +123,7 @@ export default function LiftManager() {
       let plate: HTMLElement | undefined
       let plateDim: HTMLElement | undefined
       let exitY = 0
-      if (spec.under && !reduced) {
+      if (spec.under && !reduced && !preview) {
         const occl = document.querySelector<HTMLElement>(spec.under)
         if (occl) {
           const or = occl.getBoundingClientRect()
@@ -195,11 +200,14 @@ export default function LiftManager() {
         })
       }
 
-      backdrop.addEventListener('click', close)
+      backdrop?.addEventListener('click', close)
+      // Ohne Backdrop gibt es nichts anzuklicken zum Schließen — der Clone
+      // selbst wird zum Schließ-Target (Escape bleibt)
+      if (preview) clone.addEventListener('click', close)
       openState = { id, el, clone, backdrop, shadow, plate, plateDim, fly }
 
       if (reduced) {
-        backdrop.style.opacity = '1'
+        if (backdrop) backdrop.style.opacity = '1'
         gsap.set(clone, { x: dx, y: dy, scale: s, transformOrigin: 'center center' })
         return
       }
@@ -224,7 +232,7 @@ export default function LiftManager() {
       // 2) Wand tritt zurück (auch die Occluder-Fläche), Objekt hebt ab — Trägheit pro Gewicht
       const liftAt = pushAt + 0.3
       const liftDur = 0.55 + spec.weight * 0.35
-      tl.to(backdrop, { opacity: 1, duration: 0.35, ease: 'power1.in' }, liftAt - 0.12)
+      if (backdrop) tl.to(backdrop, { opacity: 1, duration: 0.35, ease: 'power1.in' }, liftAt - 0.12)
       if (plateDim) tl.to(plateDim, { opacity: 1, duration: 0.35, ease: 'power1.in' }, liftAt - 0.12)
       // Phase 1: aus dem Overlap-Objekt herausziehen (nach oben)
       const liftStart = liftAt + (exitY > 0 ? 0.22 : 0)

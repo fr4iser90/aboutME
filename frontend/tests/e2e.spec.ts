@@ -88,6 +88,11 @@ test('terminal-gimmick: versteckt, Login am emulierten NixOS-System', async ({ p
   await expect(page.locator('.terminal')).toBeHidden()
 })
 
+test('desk-sheet: Dev-Route hinter Env-Flag — 404 ohne ENABLE_DESK_SHEET', async ({ page }) => {
+  const res = await page.goto('/desk-sheet')
+  expect(res?.status()).toBe(404)
+})
+
 test('about + journal: MDX aus content/ gerendert', async ({ page }) => {
   await page.goto('/about')
   await expect(page.locator('.mdx')).toContainText(aboutProbe)

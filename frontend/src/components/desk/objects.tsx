@@ -1,0 +1,289 @@
+import type { CSSProperties } from 'react'
+import { IMG, img } from '@/lib/images'
+import { byId } from '@/lib/desk-scene'
+import type { DeskContent } from '@/lib/desk-content'
+
+/* Desk-Objekt-Bibliothek (R2, §9.4): die Material-Klassen und Inhalte der
+   Objekte, isoliert konsumierbar — vom Hero (Gesamtkomposition) und vom
+   Desk-Sheet (Einzel-Schau). Geometrie/Rolle/Tucks bleiben in desk-scene.ts. */
+
+/* Inline-Geometrie aus der Scene; Rotation läuft als --rot-Variable in CSS
+   (GSAP-clearProps räumt transform, die Variable überlebt das Settle-Intro) */
+const pos = (id: string): CSSProperties => {
+  const o = byId[id]
+  return {
+    left: `${o.geom.left}%`,
+    top: `${o.geom.top}%`,
+    width: `${o.geom.width}%`,
+    ...(o.geom.height !== undefined ? { height: `${o.geom.height}%` } : {}),
+    ...(o.geom.minHeight !== undefined ? { minHeight: `${o.geom.minHeight}%` } : {}),
+    zIndex: o.geom.z,
+    '--rot': `${o.geom.rot ?? 0}deg`,
+  } as CSSProperties
+}
+
+type Props = { id: string; content: DeskContent; preview?: boolean }
+
+/* preview: Desk-Sheet-Roster — Objekt bleibt klickbar (Lift-Preview), aber
+   der LiftManager lässt Backdrop und Okklusions-Plate weg */
+const lift = (id: string, preview?: boolean) =>
+  preview
+    ? { 'data-lift': id, 'data-lift-preview': '' }
+    : { 'data-lift': id, 'data-reveal': '' }
+
+export function DeskObjectView({ id, content, preview }: Props) {
+  const { user, services, aboutExcerpt, worksCount, quote } = content
+  switch (id) {
+    /* H1 — Brief/Airmail: About */
+    case 'letter':
+      return (
+        <div
+          className="obj letter c-letter"
+          style={pos(id)}
+          {...lift(id, preview)}
+          role="button"
+          tabIndex={0}
+          aria-label="Brief öffnen: About"
+        >
+          <span className="washi w-letter" aria-hidden="true" />
+          <h1 className="signame">{user.name}</h1>
+          {user.slogan && <p className="slogan">{user.slogan}</p>}
+          <p className="letter-ex">{aboutExcerpt}</p>
+        </div>
+      )
+
+    /* H1 — Works-Stack: verstreute Drucke, oberste Karte öffnet den Ordner */
+    case 'works':
+      return (
+        <div
+          className="obj works c-works"
+          style={pos(id)}
+          {...lift(id, preview)}
+          role="button"
+          tabIndex={0}
+          aria-label="Works-Ordner öffnen"
+        >
+          <span className="works-under wu1">
+            <img src={img(IMG.patch[0])} alt="" />
+          </span>
+          <span className="works-under wu2">
+            <img src={img(IMG.fishing[0])} alt="" />
+          </span>
+          <span className="works-top">
+            <span className="works-k">selected works</span>
+            <span className="works-sub">
+              {worksCount} projekte · seit 2019
+            </span>
+            <span className="pass-stamp">alles selbst gebaut</span>
+          </span>
+        </div>
+      )
+
+    /* H1 — Notebook/Sketchbook: Skills */
+    case 'notebook':
+      return (
+        <div
+          className="obj notebook c-notebook"
+          style={pos(id)}
+          {...lift(id, preview)}
+          role="button"
+          tabIndex={0}
+          aria-label="Notizbuch öffnen: Skills"
+        >
+          <span className="nb-band" aria-hidden="true" />
+          <span className="nb-label">skills · notizbuch</span>
+          <span className="nb-hand hand">abgeleitet aus real use</span>
+        </div>
+      )
+
+    /* H2 — Badge (Strap bleibt an der Wand) */
+    case 'badge':
+      return (
+        <div
+          className="obj badge-lanyard c-badge"
+          style={pos(id)}
+          {...lift(id, preview)}
+          role="button"
+          tabIndex={0}
+          aria-label="Badge abheben und vergrößern"
+        >
+          <span className="strap" aria-hidden="true" />
+          <span className="badge-photo">
+            <img src={img(IMG.badge)} alt="" />
+          </span>
+          <span className="badge-name">{user.handle || user.username}</span>
+          <span className="badge-sub">{user.tagline}</span>
+        </div>
+      )
+
+    /* H2 — Foto-Strip: die Hunde */
+    case 'strip':
+      return (
+        <div
+          className="obj photostrip c-strip"
+          style={pos(id)}
+          {...lift(id, preview)}
+          role="button"
+          tabIndex={0}
+          aria-label="Foto-Strip abheben: Hunde"
+        >
+          <span className="washi w-strip" aria-hidden="true" />
+          {IMG.dogs.slice(0, 3).map((p, i) => (
+            <span key={p} className={`polaroid-mini pm${i}`}>
+              <img src={img(p)} alt="" />
+            </span>
+          ))}
+          <span className="strip-cap hand">jonny · kira · mimi &amp; shiro</span>
+        </div>
+      )
+
+    /* H2 — Vinyl-Sleeve: Services als Tracks */
+    case 'vinyl':
+      return (
+        <div
+          className="obj vinylcard c-vinyl"
+          style={pos(id)}
+          {...lift(id, preview)}
+          role="button"
+          tabIndex={0}
+          aria-label="Vinyl abheben: Playlist"
+        >
+          <span className="vinyl" aria-hidden="true" />
+          <span className="vc-k">playlist / now shipping</span>
+          <ul>
+            {services.map((s) => (
+              <li key={s.id}>
+                {s.name}
+                {s.domain ? ` · ${s.domain}` : ''}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+
+    /* H2 — Archivmappe */
+    case 'archive':
+      return (
+        <div
+          className="obj folder c-archive"
+          style={pos(id)}
+          {...lift(id, preview)}
+          role="button"
+          tabIndex={0}
+          aria-label="Archivmappe öffnen"
+        >
+          <span className="clip" aria-hidden="true" />
+          <span className="folder-label">archiv</span>
+          <span className="folder-sub">
+            {user.publicRepos} repos · seit 2019
+          </span>
+        </div>
+      )
+
+    /* H2 — Kontakt-Tag */
+    case 'tag':
+      return (
+        <div
+          className="obj tag c-tag"
+          style={pos(id)}
+          {...lift(id, preview)}
+          role="button"
+          tabIndex={0}
+          aria-label="Kontakt-Tag öffnen"
+        >
+          <span className="tag-string" aria-hidden="true" />
+          <span className="tag-hand hand">schreib mir →</span>
+          <span className="tag-mail">{user.handle || user.username}</span>
+        </div>
+      )
+
+    /* H2 — Laptop: das Terminal lebt auf dem Schirm, nicht als loser Druck */
+    case 'laptop':
+      return (
+        <div
+          className="obj laptop c-laptop"
+          style={pos(id)}
+          {...lift(id, preview)}
+          role="button"
+          tabIndex={0}
+          aria-label="Laptop: Terminal-Schirm"
+        >
+          <span className="lp-lid">
+            <p className="monoline">
+              ~ {user.handle || user.username} — {user.tagline} · {user.publicRepos} repos ·{' '}
+              {services.length} services
+            </p>
+            <span className="term-dots" aria-hidden="true">
+              ···
+            </span>
+          </span>
+          <span className="lp-base" aria-hidden="true" />
+        </div>
+      )
+
+    /* H2 — Briefumschlag: Antwort-Umschlag liegt halb tucked zwischen Stapeln */
+    case 'envelope':
+      return (
+        <div
+          className="obj envelope c-envelope"
+          style={pos(id)}
+          {...lift(id, preview)}
+          role="button"
+          tabIndex={0}
+          aria-label="Briefumschlag öffnen: Notizen"
+        >
+          <span className="env-stamp" aria-hidden="true" />
+          <span className="env-mark" aria-hidden="true">
+            21.12.
+          </span>
+          <span className="env-hand hand">für dich —</span>
+          <span className="env-sub">journal · notizen</span>
+        </div>
+      )
+
+    /* Personalia — die Hunde als Cutouts, halb im Stapel tucked */
+    case 'cut1':
+    case 'cut2':
+    case 'cut3': {
+      const src = id === 'cut1' ? IMG.cutout1 : id === 'cut2' ? IMG.cutout2 : IMG.cutout3
+      return (
+        <img
+          className={`obj cutout c-${id}`}
+          style={pos(id)}
+          src={img(src)}
+          alt=""
+          {...lift(id, preview)}
+          role="button"
+          tabIndex={0}
+          aria-label="Cutout abheben und vergrößern"
+        />
+      )
+    }
+
+    /* Deko — bewusst nicht interaktiv, benutzt-Spuren des Tisches */
+    case 'ring':
+      return <span className="obj d-ring" style={pos(id)} aria-hidden="true" />
+    case 'pencil':
+      return <span className="obj d-pencil" style={pos(id)} aria-hidden="true" />
+    case 'taperoll':
+      return <span className="obj d-taperoll" style={pos(id)} aria-hidden="true" />
+    case 'clips':
+      return (
+        <span className="obj d-clips" style={pos(id)} aria-hidden="true">
+          <i />
+          <i />
+        </span>
+      )
+    case 'motto':
+      return (
+        <span className="obj sticky d-motto" style={pos(id)} aria-hidden="true">
+          {quote || 'zeit ist mir mehr wert als geld'}
+        </span>
+      )
+    case 'napkin':
+      return <span className="obj d-napkin" style={pos(id)} aria-hidden="true" />
+
+    default:
+      return null
+  }
+}

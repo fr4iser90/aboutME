@@ -462,6 +462,15 @@ Ein professioneller Ablauf braucht eine einzige Quelle + messbare Regeln.
   Tuck-Liste, Identity-Zone) + Lift-Preview pro Objekt isoliert (ohne Backdrop).
 - Vorteil gegen ein statisches Contact-Sheet: es zeigt die LIVE-Wahrheit (Positionen,
   Halter, Specs), nicht eine Kopie.
+- **Umsetzung (R2 erledigt):** Objekt-Materialien liegen in `components/desk/objects.tsx`
+  und werden von Hero (Komposition) und Sheet (Einzel-Schau) geteilt — das Roster
+  rendert dieselben Komponenten, misst jede Objekt-Box aus dem eigenen Layout
+  (`offsetWidth/Height`, rotationssicher) und skaliert uniform in die Karte.
+  Lift-Preview über `data-lift-preview` am Objekt: der LiftManager lässt Backdrop
+  und Okklusions-Plate weg. Gate ist Server-Laufzeit-Env (`force-dynamic`,
+  `ENABLE_DESK_SHEET`), compose-Yml reicht es durch — anders als der Terminal-Flag
+  (config.json, Build-Zeit) also ohne Rebuild umschaltbar:
+  `ENABLE_DESK_SHEET=1 docker compose up -d portfolio`.
 
 ### 9.5 Ablauf — wie Profis das machen
 - **Designer:** Objekt-Bibliothek (Asset-Karte je Objekt: Material, Größen-/Rotations-
@@ -478,7 +487,10 @@ Ein professioneller Ablauf braucht eine einzige Quelle + messbare Regeln.
   — erledigt 21.12: Szene trägt Geometrie/Motion/Tucks, Hero + PeelManager konsumieren,
   Probe als E2E-Gate grün (8/8). Bekannte Mobile-Reste (Stack-Lücken, Nota-Band über
   Label-Anfang) sind R5-Scope.
-- **R2:** Rename (Code, mechanisch) + Inspektor `/desk-sheet`.
+- **R2:** Rename (Code, mechanisch) + Inspektor `/desk-sheet` — erledigt 21.12:
+  R2a Rename `peel → lift` (Commit `f4e2331`, Desk pixel-identisch), R2b Inspektor
+  mit Objekt-Bibliothek, Roster, Spec-Tabelle und Lift-Preview (Env-Gate grün,
+  404-Test in der E2E).
 - **R3:** Objekte einzeln refinieren am Sheet (User wählt das Objekt der Runde).
 - **R4:** W2 Sheet-Overlay + Navigations-Mapping.
 - **R5:** W3 Non-Scroll-Range + Mobile-Paper-Workspace + Harness-Gate.

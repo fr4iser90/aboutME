@@ -19,5 +19,8 @@ services:
       start_period: 10s
     dns:
       - 1.1.1.1
+    environment:
+      # Dev-Inspektor /desk-sheet (R2) — leer = Route 404; Umschaltbar ohne Rebuild
+      - ENABLE_DESK_SHEET=${ENABLE_DESK_SHEET:-}
     ports:
       - "3000:3000"

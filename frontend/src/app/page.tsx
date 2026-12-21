@@ -9,6 +9,7 @@ import Journal from '@/components/Journal'
 import Contact from '@/components/Contact'
 import TerminalGate from '@/components/TerminalGate'
 import ScrollReveal from '@/components/ScrollReveal'
+import { aboutExcerptOf, activeWorks } from '@/lib/desk-content'
 
 import userJson from '../../public/data/user.json'
 import projectsJson from '../../public/data/projects.json'
@@ -38,17 +39,8 @@ export default function Page() {
   const cfg = ConfigSchema.parse(configJson).features
 
   const github = user.socialLinks?.github || `https://github.com/${user.username}`
-  const aboutExcerpt = user.aboutMe?.content
-    ? user.aboutMe.content
-        .split(/\n## /)[0]
-        .replace(/^#\s+.*\n/, '')
-        .split('\n')
-        .filter((l) => l.trim())
-        .slice(0, 3)
-        .join(' ')
-    : ''
-  const featured = projectsFile.projects.filter((p) => p.featured && p.status === 'Active')
-  const works = (featured.length ? featured : projectsFile.projects.filter((p) => p.status === 'Active')).slice(0, 6)
+  const aboutExcerpt = aboutExcerptOf(user)
+  const works = activeWorks(projectsFile)
   const summary =
     projectsFile.summary ??
     ({
