@@ -1,7 +1,7 @@
 'use client'
 
-import { useLayoutEffect, useRef, useState } from 'react'
-import { SCENE } from '@/lib/desk-scene'
+import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
+import { SCENE, DESK_META } from '@/lib/desk-scene'
 import type { DeskContent } from '@/lib/desk-content'
 import { DeskObjectView } from './objects'
 
@@ -48,20 +48,23 @@ function Card({ id, content }: { id: string; content: DeskContent }) {
       <div className="ds-cell" ref={cellRef}>
         <div
           className="desk-stage ds-ref"
-          style={{
-            left: 0,
-            top: 0,
-            width: `${REF.w}px`,
-            height: `${REF.h}px`,
-            transform: fit ? `translate(${fit.ox}px, ${fit.oy}px) scale(${fit.k})` : 'none',
-          }}
+          style={
+            {
+              left: 0,
+              top: 0,
+              width: `${REF.w}px`,
+              height: `${REF.h}px`,
+              '--cm': `calc(${REF.w}px / ${DESK_META.widthCm})`,
+              transform: fit ? `translate(${fit.ox}px, ${fit.oy}px) scale(${fit.k})` : 'none',
+            } as CSSProperties
+          }
         >
           <DeskObjectView id={id} content={content} preview />
         </div>
       </div>
       <figcaption className="ds-meta">
-        {id} · {scene.role} · z{scene.geom.z}
-        {scene.geom.rot ? ` · rot ${scene.geom.rot}°` : ''}
+        {id} · {scene.role} · z{scene.z} · {scene.real.w}×{scene.real.h} cm
+        {scene.rot ? ` · rot ${scene.rot}°` : ''}
         {fit ? ` · ×${fit.k.toFixed(2)}` : ''}
         {scene.motion && (
           <>

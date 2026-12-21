@@ -42,8 +42,9 @@ export default function DeskSheetPage() {
     'rot',
     'left',
     'top',
-    'width',
-    'height/minH',
+    'ow cm',
+    'oh cm',
+    'fit',
     'holders',
     'weight',
     'ease',
@@ -57,7 +58,7 @@ export default function DeskSheetPage() {
         <h1>Desk-Sheet</h1>
         <p>
           Dev-Inspektor (R2, DESIGN-CONCEPT §9.4): jedes Desk-Objekt isoliert in
-          Original-Material + Spec-Tabelle aus <code>desk-scene.ts</code>. Klick auf ein
+          Original-Material + Spec-Tabelle aus <code>desk-scene.json</code> (echte CM-Maße). Klick auf ein
           Objekt löst die Lift-Preview ohne Backdrop aus.{' '}
           <a href="/">← zurück zum Desk</a>
         </p>
@@ -81,12 +82,13 @@ export default function DeskSheetPage() {
                 <tr key={o.id}>
                   <td>{o.id}</td>
                   <td>{o.role}</td>
-                  <td>{o.geom.z}</td>
-                  <td>{o.geom.rot ?? 0}</td>
-                  <td>{o.geom.left}</td>
-                  <td>{o.geom.top}</td>
-                  <td>{o.geom.width}</td>
-                  <td>{o.geom.height ?? (o.geom.minHeight ? `min ${o.geom.minHeight}` : 'auto')}</td>
+                  <td>{o.z}</td>
+                  <td>{o.rot ?? 0}</td>
+                  <td>{o.left}</td>
+                  <td>{o.top}</td>
+                  <td>{o.ow}</td>
+                  <td>{o.oh ?? 'auto'}</td>
+                  <td>{o.fit}</td>
                   <td>{o.motion?.holders ?? '—'}</td>
                   <td>{o.motion?.weight ?? '—'}</td>
                   <td>{o.motion?.ease ?? '—'}</td>

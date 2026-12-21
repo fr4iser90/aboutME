@@ -57,7 +57,7 @@ for (const [vw, vh] of VIEWPORTS) {
         const el = document.querySelector('.c-' + o.id)
         if (!el) continue
         const rect = el.getBoundingClientRect()
-        rects.push({ id: o.id, x: rect.left, y: rect.top, w: rect.width, h: rect.height, z: o.geom.z })
+        rects.push({ id: o.id, x: rect.left, y: rect.top, w: rect.width, h: rect.height, z: o.z })
         if (o.role === 'deco') continue
         const area = sample(rect, el)
         let identity: number | null = null

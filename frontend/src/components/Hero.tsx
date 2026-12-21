@@ -1,4 +1,5 @@
-import { SCENE } from '@/lib/desk-scene'
+import type { CSSProperties } from 'react'
+import { SCENE, DESK_META } from '@/lib/desk-scene'
 import { DeskObjectView } from '@/components/desk/objects'
 import type { DeskContent, DeskUser, Service } from '@/lib/desk-content'
 
@@ -23,7 +24,10 @@ export default function Hero({
   const content: DeskContent = { user, services, aboutExcerpt, worksCount, quote }
   return (
     <section className="collage desk" id="top">
-      <div className="desk-stage">
+      <div
+        className="desk-stage"
+        style={{ '--cm': `calc(100vw / ${DESK_META.widthCm})` } as CSSProperties}
+      >
         {SCENE.map((o) => (
           <DeskObjectView key={o.id} id={o.id} content={content} />
         ))}

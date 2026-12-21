@@ -558,6 +558,44 @@ Ein professioneller Ablauf braucht eine einzige Quelle + messbare Regeln.
   Objekt-Shot dpr 2 + Desktop reviewt. Keine externen Assets nötig — falls je
   eine Foto-Version gewünscht ist, schlägt das Fotografieren einer echten
   Mappe einen Stock-Download.
+- **R9: Desk-Physik — echte CM-Maße als JSON (User-Wunsch: „real alles halten,
+  Laptop größer als Notizzettel, Liste die ich selbst pflegen kann") — erledigt:**
+  Die Szene liegt jetzt in `frontend/src/lib/desk-scene.json`; `desk-scene.ts`
+  validiert (Zod) und leitet ab. Objekte tragen `real` (CM-Brede × Höhe + Notiz),
+  `scale` und `fit` (physical/content); die Bühne setzt `--cm`
+  (1 cm = Stage-Breite / `desk.widthCm`, im Sheet 1440 px statt 100vw), damit
+  Proportionen viewport-echt bleiben. Der Laptop-Cutout wurde auf seine Alpha-
+  BBox getrimmt (1600×1200 → 1012×1005) — vorher hit-testete die transparente
+  Foto-Ränder-Fläche der ganzen 4:3-Box und verdeckte cut2/strip im Gate
+  (Phantom-Tucks). Komposition nachgerückt, bis alle Gates grün sind: linke
+  Spalte letter(24)/strip(36)/laptop(52), Badge als content-Fit neben den Brief
+  (seine Sub-Zeilen sprengen eine 10-cm-Karte), Brief gedrungener (A4-Breite,
+  Text darf die Höhe nicht blähen), Laptop-Box 36×35.7 cm. Neues Gate
+  `tests/desk-physics.spec.ts`: gemessene Boxen müssen den CM-Sollwert ±3 px
+  halten auf 3 Viewports + zwei Plausibilitäts-Paare (Laptop > Klebezettel,
+  LP > Kontakt-Tag). E2E 20/20.
+
+### 9.7 Desk-Physik — `desk-scene.json` pflegen
+Die JSON ist die einzige Quelle für den Desk; diese Datei wird nie von Hand
+gefasst (nur Validierung + Ableitung in `desk-scene.ts`).
+
+- `desk.widthCm`: wie viel cm der Tisch breit ist (aktuell 150). Alles skaliert
+  davon ab; higher = kleiner gezeichnete Welt.
+- Pro Objekt: `id`, `role` (h1/h2/deco), `real.w/h` (CM, ehrlich nachmessen/
+  schätzen: A4 21×29.7, A5 14.8×21, LP 31.5×31.5, DL 22×11 …), `scale` (1 =
+  echt; Abweichung nur bewusst für die Collage), `fit` (physical = Höhe aus
+  real.h; content = Höhe folgt dem Text, Breite bleibt physisch), `layout`
+  (left/top in % der Bühne, rot in Grad, z = Stapelreihenfolge), optional
+  `motion` (Lift-Gewicht/Ease/Halter), `identity` (Selektoren der Info-Zone,
+  ≥95 % sichtbar), `tucks` (wer darf dieses Objekt verdecken).
+- Objekte hinzufügen: Entry in `objects` + Material-Case in
+  `components/desk/objects.tsx`; entfernen: Entry löschen. Tippfehler in Feldern
+  oder doppelte ids brechen den Build mit Zod-Meldung — die Datei ist damit
+  selbst geprüft.
+- Gates halten die Physik ein: `desk-physics.spec.ts` (CM-Sollwert ±3 px),
+  `desk-visibility.spec.ts` (Identity/Fläche/Tucks), `desk-range.spec.ts`
+  (Viewport). Die Mobile-Paper-Workspace ignoriert die CM-Größen bewusst
+  (Spaltenbreite `min(460px, 92%) !important`).
 
 ## 10. Foto-Pipeline, 3D-Deferenz, CTF-Ausbau (ab 21.12, Goal-Lauf)
 

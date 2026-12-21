@@ -1,0 +1,195 @@
+{
+  "desk": {
+    "widthCm": 150,
+    "note": "Die Bühne stellt einen 150 cm breiten Schreibtisch dar; 1 cm = Stage-Breite / 150. Höhen physikalischer Objekte nutzen denselben Maßstab, damit Proportionen echt bleiben."
+  },
+  "objects": [
+    {
+      "id": "letter",
+      "role": "h1",
+      "real": { "w": 21, "h": 29.7, "note": "A4-Brief mit Airmail-Rand" },
+      "fit": "content",
+      "scale": 1,
+      "layout": { "left": 3.5, "top": 24, "rot": -2, "z": 34 },
+      "motion": { "holders": ".c-letter .washi", "weight": 0.75, "ease": "power3.out" },
+      "identity": ".signame, .letter-ex"
+    },
+    {
+      "id": "works",
+      "role": "h1",
+      "real": { "w": 29.7, "h": 42, "note": "Druckstapel, oberste Karte A3" },
+      "fit": "physical",
+      "scale": 1,
+      "layout": { "left": 30, "top": 16, "rot": -1.5, "z": 40 },
+      "motion": { "weight": 0.95, "ease": "power3.out" },
+      "identity": ".works-top"
+    },
+    {
+      "id": "notebook",
+      "role": "h1",
+      "real": { "w": 14.8, "h": 21, "note": "A5-Sketchbook mit Elastikband" },
+      "fit": "physical",
+      "scale": 1,
+      "layout": { "left": 70, "top": 10, "rot": 1.5, "z": 30 },
+      "motion": { "weight": 0.9, "ease": "power3.out" },
+      "identity": ".nb-label"
+    },
+    {
+      "id": "badge",
+      "role": "h2",
+      "real": { "w": 10, "h": 7, "note": "Badge-Karte, Gurt bleibt an der Wand" },
+      "fit": "content",
+      "scale": 1,
+      "layout": { "left": 18, "top": 2, "rot": -1, "z": 35 },
+      "motion": { "strapStays": true, "weight": 0.6, "ease": "power3.out" },
+      "identity": ".badge-photo, .badge-name"
+    },
+    {
+      "id": "strip",
+      "role": "h2",
+      "real": { "w": 12, "h": 16, "note": "Foto-Strip, drei Polaroid-Minis" },
+      "fit": "content",
+      "scale": 1,
+      "layout": { "left": 20, "top": 36, "rot": -4, "z": 32 },
+      "motion": { "holders": ".c-strip .washi", "weight": 0.55, "ease": "power2.out" },
+      "identity": ".polaroid-mini",
+      "tucks": ["laptop"]
+    },
+    {
+      "id": "vinyl",
+      "role": "h2",
+      "real": { "w": 31.5, "h": 31.5, "note": "12-Zoll-LP-Sleeve" },
+      "fit": "physical",
+      "scale": 1,
+      "layout": { "left": 36, "top": 62, "rot": 3, "z": 20 },
+      "motion": { "under": ".c-works", "weight": 0.65, "ease": "power3.out" },
+      "identity": "ul",
+      "tucks": ["works"]
+    },
+    {
+      "id": "archive",
+      "role": "h2",
+      "real": { "w": 32, "h": 24, "note": "Registermappe quer, Bügelclip" },
+      "fit": "physical",
+      "scale": 1,
+      "layout": { "left": 71, "top": 47, "rot": 2.5, "z": 29 },
+      "motion": { "holders": ".c-archive .clip", "weight": 0.7, "ease": "power3.out" },
+      "identity": ".folder-label, .folder-sub",
+      "tucks": ["motto"]
+    },
+    {
+      "id": "tag",
+      "role": "h2",
+      "real": { "w": 9, "h": 5, "note": "Kontakt-Tag mit Schnur" },
+      "fit": "content",
+      "scale": 1,
+      "layout": { "left": 78, "top": 76, "rot": -3, "z": 33 },
+      "motion": { "weight": 0.5, "ease": "power2.out" },
+      "identity": ".tag-mail, .tag-hand"
+    },
+    {
+      "id": "laptop",
+      "role": "h2",
+      "real": { "w": 36, "h": 35.7, "note": "15,6-Zoll-Laptop offen; Box = getrimmtes Foto-Cutout (~1:1)" },
+      "fit": "physical",
+      "scale": 1,
+      "layout": { "left": 3, "top": 52, "rot": -2, "z": 33 },
+      "motion": { "weight": 0.95, "ease": "power3.out" },
+      "identity": ".monoline",
+      "tucks": ["letter"]
+    },
+    {
+      "id": "envelope",
+      "role": "h2",
+      "real": { "w": 22, "h": 11, "note": "DL-Briefumschlag" },
+      "fit": "physical",
+      "scale": 1,
+      "layout": { "left": 60, "top": 68, "rot": 3, "z": 26 },
+      "motion": { "weight": 0.45, "ease": "power3.out" },
+      "identity": ".env-hand, .env-sub",
+      "tucks": ["clips", "archive"]
+    },
+    {
+      "id": "cut1",
+      "role": "h2",
+      "real": { "w": 22, "h": 20, "note": "Jonny-Cutout (liegend)" },
+      "fit": "content",
+      "scale": 1,
+      "layout": { "left": 25.5, "top": 2, "z": 38 },
+      "motion": { "weight": 0.5, "ease": "power2.out" },
+      "tucks": ["works"]
+    },
+    {
+      "id": "cut2",
+      "role": "h2",
+      "real": { "w": 14, "h": 16, "note": "Chihuahua-Cutout" },
+      "fit": "content",
+      "scale": 1,
+      "layout": { "left": 28, "top": 74, "rot": 4, "z": 18 },
+      "motion": { "weight": 0.5, "ease": "power2.out" },
+      "tucks": ["vinyl"]
+    },
+    {
+      "id": "cut3",
+      "role": "h2",
+      "real": { "w": 26, "h": 18, "note": "Chihuahua-Cutout (liegend)" },
+      "fit": "content",
+      "scale": 1,
+      "layout": { "left": 60, "top": 74, "rot": -3, "z": 24 },
+      "motion": { "weight": 0.5, "ease": "power2.out" },
+      "tucks": ["envelope", "archive"]
+    },
+    {
+      "id": "ring",
+      "role": "deco",
+      "real": { "w": 9, "h": 9, "note": "Kaffeering" },
+      "fit": "physical",
+      "scale": 1,
+      "layout": { "left": 66, "top": 28, "z": 12 },
+      "tucks": ["notebook"]
+    },
+    {
+      "id": "pencil",
+      "role": "deco",
+      "real": { "w": 19, "h": 0.9, "note": "Bleistift" },
+      "fit": "physical",
+      "scale": 1,
+      "layout": { "left": 44, "top": 92, "rot": -4, "z": 10 },
+      "tucks": ["vinyl"]
+    },
+    {
+      "id": "taperoll",
+      "role": "deco",
+      "real": { "w": 11, "h": 11, "note": "Klebeband-Rolle" },
+      "fit": "physical",
+      "scale": 1,
+      "layout": { "left": 78, "top": 4, "z": 12 },
+      "tucks": ["notebook"]
+    },
+    {
+      "id": "clips",
+      "role": "deco",
+      "real": { "w": 5, "h": 3, "note": "Binderclips" },
+      "fit": "physical",
+      "scale": 1,
+      "layout": { "left": 60, "top": 66, "z": 45 }
+    },
+    {
+      "id": "motto",
+      "role": "deco",
+      "real": { "w": 7.6, "h": 7.6, "note": "Klebezettel" },
+      "fit": "physical",
+      "scale": 1,
+      "layout": { "left": 84, "top": 66, "rot": 4, "z": 45 }
+    },
+    {
+      "id": "napkin",
+      "role": "deco",
+      "real": { "w": 20, "h": 20, "note": "Serviette mit Kaffeerand" },
+      "fit": "physical",
+      "scale": 1,
+      "layout": { "left": 51, "top": 72, "rot": 7, "z": 9 },
+      "tucks": ["pencil", "vinyl", "cut3"]
+    }
+  ]
+}

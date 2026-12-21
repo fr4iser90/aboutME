@@ -8,17 +8,18 @@ import type { DeskContent } from '@/lib/desk-content'
    Desk-Sheet (Einzel-Schau). Geometrie/Rolle/Tucks bleiben in desk-scene.ts. */
 
 /* Inline-Geometrie aus der Scene; Rotation läuft als --rot-Variable in CSS
-   (GSAP-clearProps räumt transform, die Variable überlebt das Settle-Intro) */
+   (GSAP-clearProps räumt transform, die Variable überlebt das Settle-Intro).
+   R9: Größe ist physikalisch — ow/oh in CM mal --cm der Bühne (1 cm =
+   Stage-Breite / desk.widthCm), Proportionen bleiben auf allen Viewports echt. */
 const pos = (id: string): CSSProperties => {
   const o = byId[id]
   return {
-    left: `${o.geom.left}%`,
-    top: `${o.geom.top}%`,
-    width: `${o.geom.width}%`,
-    ...(o.geom.height !== undefined ? { height: `${o.geom.height}%` } : {}),
-    ...(o.geom.minHeight !== undefined ? { minHeight: `${o.geom.minHeight}%` } : {}),
-    zIndex: o.geom.z,
-    '--rot': `${o.geom.rot ?? 0}deg`,
+    left: `${o.left}%`,
+    top: `${o.top}%`,
+    width: `calc(${o.ow} * var(--cm, 9.6px))`,
+    ...(o.oh !== undefined ? { height: `calc(${o.oh} * var(--cm, 9.6px))` } : {}),
+    zIndex: o.z,
+    '--rot': `${o.rot ?? 0}deg`,
   } as CSSProperties
 }
 
@@ -277,26 +278,26 @@ export function DeskObjectView({ id, content, preview }: Props) {
 
     /* Deko — bewusst nicht interaktiv, benutzt-Spuren des Tisches */
     case 'ring':
-      return <span className="obj d-ring" style={pos(id)} aria-hidden="true" />
+      return <span className="obj d-ring" style={pos(id)} data-obj={id} aria-hidden="true" />
     case 'pencil':
-      return <span className="obj d-pencil" style={pos(id)} aria-hidden="true" />
+      return <span className="obj d-pencil" style={pos(id)} data-obj={id} aria-hidden="true" />
     case 'taperoll':
-      return <span className="obj d-taperoll" style={pos(id)} aria-hidden="true" />
+      return <span className="obj d-taperoll" style={pos(id)} data-obj={id} aria-hidden="true" />
     case 'clips':
       return (
-        <span className="obj d-clips" style={pos(id)} aria-hidden="true">
+        <span className="obj d-clips" style={pos(id)} data-obj={id} aria-hidden="true">
           <i />
           <i />
         </span>
       )
     case 'motto':
       return (
-        <span className="obj sticky d-motto" style={pos(id)} aria-hidden="true">
+        <span className="obj sticky d-motto" style={pos(id)} data-obj={id} aria-hidden="true">
           {quote || 'zeit ist mir mehr wert als geld'}
         </span>
       )
     case 'napkin':
-      return <span className="obj d-napkin" style={pos(id)} aria-hidden="true" />
+      return <span className="obj d-napkin" style={pos(id)} data-obj={id} aria-hidden="true" />
 
     default:
       return null

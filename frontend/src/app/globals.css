@@ -1767,8 +1767,10 @@ body::before { opacity: 0.03; }
     var(--tex-paper), var(--paper);
   border: 1px solid var(--line-ink);
   box-shadow: 0 10px 26px rgba(23, 21, 18, 0.16);
-  padding: 22px 26px; position: relative;
-  display: flex; flex-direction: column; gap: 10px;
+  /* R9: gedrungener — die Box ist physisch 21 cm breit, der Text darf die
+     Höhe nicht auf 360 px aufblähen (verdeckte sonst bei 720 den Laptop) */
+  padding: 14px 18px; position: relative;
+  display: flex; flex-direction: column; gap: 6px;
 }
 .letter::after {
   content: ''; position: absolute; inset: 0; pointer-events: none; padding: 5px;
@@ -1776,11 +1778,11 @@ body::before { opacity: 0.03; }
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor; mask-composite: exclude;
 }
-.letter .signame { font-size: clamp(26px, 2.6vw, 46px); transform: rotate(-1.5deg); }
+.letter .signame { font-size: clamp(22px, 2.1vw, 36px); transform: rotate(-1.5deg); }
 .letter .slogan { font-size: 9px; letter-spacing: 0.28em; margin: 0; }
 .letter-ex {
-  font-family: var(--f-hand), cursive; font-size: clamp(12px, 1.05vw, 17px);
-  line-height: 1.45; color: var(--txt); margin: 2% 0 0;
+  font-family: var(--f-hand), cursive; font-size: clamp(10px, 0.9vw, 14px);
+  line-height: 1.35; color: var(--txt); margin: 2% 0 0;
 }
 
 /* Works-Stack: oberste Karte vorn, zwei Drucke darunter lugen hervor */
@@ -1841,14 +1843,16 @@ body::before { opacity: 0.03; }
   background: linear-gradient(90deg, #120e09 0%, #2e2820 32%, #4a4136 50%, #2e2820 68%, #120e09 100%);
   box-shadow: 1px 0 3px rgba(0, 0, 0, 0.35), -1px 0 2px rgba(255, 255, 255, 0.07);
 }
+/* R9: die Label-/Handschrift-Größen hängen an --cm (physikalischer Maßstab),
+   nicht an vw — schrumpft das Objekt, schrumpft die Schrift mit */
 .nb-label {
-  position: absolute; left: 24%; top: 34%; right: 12%; background: var(--tex-paper), var(--paper);
+  position: absolute; left: 10%; top: 34%; right: 6%; background: var(--tex-paper), var(--paper);
   border: 1px solid var(--line-ink); padding: 3% 4%; text-align: center;
-  font-family: var(--f-mono), monospace; font-size: clamp(10px, 0.9vw, 16px);
+  font-family: var(--f-mono), monospace; font-size: calc(var(--cm, 9.6px) * 1.05);
   letter-spacing: 0.12em; text-transform: uppercase;
   transform: rotate(-0.6deg); box-shadow: 0 1px 3px rgba(23, 18, 12, 0.25);
 }
-.nb-hand { position: absolute; left: 24%; top: 52%; font-size: clamp(13px, 1.1vw, 18px); color: var(--paper); transform: rotate(-2deg); }
+.nb-hand { position: absolute; left: 24%; top: 52%; font-size: calc(var(--cm, 9.6px) * 1.3); color: var(--paper); transform: rotate(-2deg); }
 
 /* Foto-Strip (Hunde): drei Polaroids + Handschrift-Caption.
    Padding in px: %-Padding referiert die STAGE-Breite und hat die Box
@@ -1860,7 +1864,7 @@ body::before { opacity: 0.03; }
 }
 .photostrip .polaroid-mini { flex: 1; }
 .photostrip .polaroid-mini img { height: clamp(38px, 3.6vw, 62px); width: 100%; object-fit: cover; }
-.strip-cap { position: absolute; right: 6%; bottom: -16px; font-size: clamp(14px, 1.2vw, 20px); color: var(--mut); transform: rotate(-3deg); }
+.strip-cap { position: absolute; right: 6%; bottom: -16px; font-size: calc(var(--cm, 9.6px) * 1.2); color: var(--mut); transform: rotate(-3deg); }
 
 /* Vinyl-Sleeve auf Desk-Größe: kompakt, damit die Tracklist auch bei 720px
    Höhe nicht aus dem Viewport läuft (Gate R1) */
@@ -1908,13 +1912,12 @@ body::before { opacity: 0.03; }
 /* Kontakt-Tag: handbeschriebener Label-Karton */
 .tag { background: var(--tex-paper), var(--paper); border: 1px solid var(--line-ink); box-shadow: 0 6px 16px rgba(23, 21, 18, 0.16); position: relative; }
 .tag-string { position: absolute; top: -14px; left: 50%; width: 2px; height: 16px; background: var(--mut); transform: rotate(20deg); }
-.tag-hand { display: block; padding: 8% 10% 0; font-size: clamp(13px, 1.1vw, 18px); color: #5b4a33; }
-.tag-mail { display: block; padding: 0 10% 8%; font-family: var(--f-mono), monospace; font-size: clamp(9px, 0.8vw, 12px); color: var(--mut); }
+.tag-hand { display: block; padding: 8% 10% 0; font-size: calc(var(--cm, 9.6px) * 1.3); color: #5b4a33; }
+.tag-mail { display: block; padding: 0 10% 8%; font-family: var(--f-mono), monospace; font-size: calc(var(--cm, 9.6px) * 1.05); color: var(--mut); }
 
-/* Laptop (R7): der echte Laptop als Foto-Cutout. Die Objekt-Box folgt dem
-   Foto-Verhältnis (aspect-ratio statt fester Höhe aus der Szene); die
-   Terminal-Zeile liegt als Phosphor-Overlay auf dem Foto-Schirm */
-.c-laptop { height: auto !important; aspect-ratio: 4 / 3; }
+/* Laptop (R7/R9): der echte Laptop als Foto-Cutout; die Box kommt aus der
+   Szene (36×27 cm = 4:3 wie das Foto), die Terminal-Zeile liegt als
+   Phosphor-Overlay auf dem Foto-Schirm */
 .lp-photo {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
   filter: drop-shadow(0 14px 28px rgba(23, 21, 18, 0.30));
@@ -1922,7 +1925,9 @@ body::before { opacity: 0.03; }
 /* Schirm-Overlay: sitzt auf dem schwarzen Foto-Deckel, leicht gegen den
    Uhrzeigersinn verzerrt wie der Deckel im Foto */
 .lp-screen {
-  position: absolute; left: 32%; top: 17%; width: 39%; height: 34%;
+  /* R9: das getrimmte Foto füllt die Box; der Deckel liegt oben links im
+     Asset, das Overlay sitzt auf dem schwarzen Bildschirm */
+  position: absolute; left: 5%; top: 4%; width: 58%; height: 38%;
   transform: skewY(-4deg); padding: 1% 2%;
 }
 .lp-screen .monoline { color: #9fd09f; font-size: clamp(8px, 0.72vw, 12px); line-height: 1.5; text-shadow: 0 0 6px rgba(121, 208, 121, 0.35); }
@@ -1935,7 +1940,10 @@ body::before { opacity: 0.03; }
     linear-gradient(100deg, rgba(255, 248, 235, 0.08) 0%, rgba(0, 0, 0, 0) 45%, rgba(23, 18, 12, 0.10) 100%),
     var(--tex-kraft), var(--kraft);
   box-shadow: 0 8px 22px rgba(23, 21, 18, 0.2);
-  position: relative; padding: 5% 6%;
+  /* R9: kein %-Padding — %-Padding rechnet gegen die Stage-Breite und
+     setzte mit border-box eine Höhen-Untergrenze, die das physische 11 cm
+     blowte. Alle Umschlag-Kinder sind absolute, das Padding brauchte niemand. */
+  position: relative;
 }
 .env-stamp {
   position: absolute; top: 8%; right: 7%; width: 18%; height: 34%;
@@ -2018,7 +2026,9 @@ body::before { opacity: 0.03; }
 .badge-photo { width: 84px; height: 84px; border-radius: 50%; overflow: hidden; border: 2px solid rgba(245, 240, 227, 0.7); }
 .badge-photo img { width: 100%; height: 100%; object-fit: cover; }
 .badge-name { font-family: var(--f-mono), monospace; font-size: 15px; letter-spacing: 0.06em; }
-.badge-sub { font-family: var(--f-mono), monospace; font-size: 10px; color: #b9b1a2; letter-spacing: 0.14em; text-transform: uppercase; }
+/* R9: der Badge ist physisch 10 cm breit — Inhalt muss in 68 px Textbreite
+   passen, sonst bricht SELF-HOSTED mittendrin */
+.badge-sub { font-family: var(--f-mono), monospace; font-size: calc(var(--cm, 9.6px) * 0.8); color: #b9b1a2; letter-spacing: 0.1em; text-transform: uppercase; overflow-wrap: normal; }
 
 /* Tape-Vielfalt der übrigen Sektionen bleibt unverändert (works/about);
    der Desk hat seine eigene Halter-Trinität (washi/clip, oben). */
@@ -2307,7 +2317,6 @@ a.arch-row:hover { background: rgba(23, 21, 18, 0.05); }
   .desk-stage .cutout { width: min(220px, 55%) !important; }
   /* R7: Laptop-Box folgt dem Foto-Verhältnis auch im Stapel (aspect-ratio),
      die feste 200px-Regel wäre Letterbox */
-  .desk-stage .c-laptop { height: auto !important; }
   .desk-stage .c-envelope { height: 150px !important; }
   .letter { padding: 20px; }
   .works-under { display: none; }
