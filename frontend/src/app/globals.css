@@ -2315,8 +2315,11 @@ a.arch-row:hover { background: rgba(23, 21, 18, 0.05); }
   .c-cut2 { align-self: flex-end; margin: -26px 8% 0 0; }
   .c-cut3 { align-self: flex-start; margin: -30px 0 0 22%; }
   .desk-stage .cutout { width: min(220px, 55%) !important; }
-  /* R7: Laptop-Box folgt dem Foto-Verhältnis auch im Stapel (aspect-ratio),
-     die feste 200px-Regel wäre Letterbox */
+  /* Laptop-Box folgt im Stapel dem Foto-Verhältnis (aspect-ratio). Ohne sie
+     kollabiert die Box auf ~0: lp-photo/lp-screen sind absolute, und die
+     .obj-Regel setzt height:auto — R9 hatte diese Schutzregel entfernt.
+     1012/1005 = echtes Verhältnis des getrimmten Foto-Cutouts. */
+  .desk-stage .c-laptop { aspect-ratio: 1012 / 1005; }
   .desk-stage .c-envelope { height: 150px !important; }
   .letter { padding: 20px; }
   .works-under { display: none; }
