@@ -533,17 +533,35 @@ Ein professioneller Ablauf braucht eine einzige Quelle + messbare Regeln.
   (Laminat-Sheen); Objekt-Shots bei dpr 2 reviewt, E2E 17/17. Der nächste
   Realismus-Schritt (Foto-Material aus den User-Fotos, 3D-Prototyp) folgt
   §10.1/§10.2.
+- **R7:** Desk-Laptop = Foto (User-Entscheidung „Desk-Laptop = Foto") — erledigt:
+  der CSS-Laptop aus R6b wird durch den echten Laptop des Users als Foto-Cutout
+  ersetzt (`img_20261221_203521665-cutout`, 1600×1200, birefnet-general +
+  `--clean`; der kleine Dongle an der Scharnier-Seite bleibt bewusst drin — ihn
+  zu schneiden würde das Scharnier einreißen). Die Box hält 4:3 über
+  `aspect-ratio`, die Höhe kommt aus CSS statt aus der Szene; die Terminal-Zeile
+  liegt als Phosphor-Overlay mit Scharnier-Skew auf dem schwarzen Foto-Deckel,
+  der Klick öffnet weiter das Sheet. Zwei gemessene Fixes: die rotierte BBox des
+  Strips traf die transparente Oberkante der Laptop-Box im Hit-Test (Identität
+  88 %) → top 63→60; und ein als rohes `/* */` in JSX geschriebener R7-Kommentar
+  leakte als Seitentext → `{/* */}`. Gate grün (strip/laptop i=100 auf allen vier
+  Viewports), Objekt-Shot dpr 2, Desktop und Mobile reviewt — auf Mobile letterboxt
+  das Foto nicht mehr (`height: auto` in der Paper-Workspace).
 
 ## 10. Foto-Pipeline, 3D-Deferenz, CTF-Ausbau (ab 21.12, Goal-Lauf)
 
 ### 10.1 Foto-Ingest
 - Drop-Zone: `content/data/raw-photos/` (privat, gitignored) — Handy-Fotos roh
   ablegen, kein Zuschnitt, keine Orientierungs-Korrektur.
-- `node scripts/photos/ingest.mjs [--cutout] [--model u2net|u2netp] [--max 1600]`:
+- `node scripts/photos/ingest.mjs [--cutout] [--model u2net|birefnet-general]
+  [--max 1600] [--only <dateiname-Teil>] [--clean]`:
   EXIF-Orientierung via sharp `.rotate()`, lange Seite `--max`, WebP q82;
-  `--cutout` fährt rembg (`~/.venvs/rembg`; auf NixOS setzt das Script
+  `--only` begrenzt den Lauf auf ein Bild (rembg dauert mit birefnet ~40 s pro
+  Bild); `--cutout` fährt rembg (`~/.venvs/rembg`; auf NixOS setzt das Script
   `LD_LIBRARY_PATH` selbst gegen das Store-gcc-libstdc++) als zweites Asset mit
-  Alpha-Kanal.
+  Alpha-Kanal; `--clean` öffnet das Alpha morphologisch (PIL Min/MaxFilter) und
+  nimmt dünne Kabel-Splitter mit. Der Cutout-Pfad reskaliert vor rembg auf
+  `--max`: das Alpha erbt die Web-Größe, die Öffnung rechnet in derselben Skala
+  wie die Splitterbreite.
 - Ausgabe nach `content/data/photos/` (privat), Spiegelung per sync-images.js nach
   `frontend/public/images/` — die WebP-Branch erhält Alpha (vorher wurde alles
   außer PNG per jpeg re-encodiert und das Cutout-Alpha flachte weg).
@@ -551,7 +569,9 @@ Ein professioneller Ablauf braucht eine einzige Quelle + messbare Regeln.
   die `lib/images.ts` in die IMG-Map mergt; images.ts bleibt handgefasst nur für
   die kuratierten Slots.
 - Demo 21.12: `jonny-demo-2018` (Foto + Cutout via u2netp, Alpha verifiziert).
-  Für die User-Fotos vom 21.12.: Drop in raw-photos, Lauf mit Default `--model u2net`.
+  Später am 21.12: alle 18 User-Fotos ingested; der Laptop-Cutout
+  (`img_20261221_203521665-cutout`, birefnet-general + `--clean`) dient als
+  Desk-Laptop (R7, §9.6).
 
 ### 10.2 3D-Modellierung — defer (Entscheidung)
 Die Collage lebt in 2.5D-Papier: lift, tuck und Occlusion sind 2D-Mechaniken.

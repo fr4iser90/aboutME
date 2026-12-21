@@ -1884,35 +1884,21 @@ body::before { opacity: 0.03; }
 .tag-hand { display: block; padding: 8% 10% 0; font-size: clamp(13px, 1.1vw, 18px); color: #5b4a33; }
 .tag-mail { display: block; padding: 0 10% 8%; font-family: var(--f-mono), monospace; font-size: clamp(9px, 0.8vw, 12px); color: var(--mut); }
 
-/* Laptop: dunkler Deckel mit Terminal-Schirm + Base mit Trackpad-Nut */
-.laptop { position: relative; }
-.lp-lid {
-  /* R6b: Scanlines + Glass-Sheen — der Schirm ist Glas, nicht matte Fläche */
-  position: absolute; inset: 0 0 24% 0;
-  background:
-    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0 1px, rgba(0, 0, 0, 0) 1px 3px),
-    linear-gradient(115deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0) 38%),
-    #141210;
-  border: 1px solid #3a352e; border-radius: 8px 8px 2px 2px;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45); padding: 7% 7%; overflow: hidden;
+/* Laptop (R7): der echte Laptop als Foto-Cutout. Die Objekt-Box folgt dem
+   Foto-Verhältnis (aspect-ratio statt fester Höhe aus der Szene); die
+   Terminal-Zeile liegt als Phosphor-Overlay auf dem Foto-Schirm */
+.c-laptop { height: auto !important; aspect-ratio: 4 / 3; }
+.lp-photo {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
+  filter: drop-shadow(0 14px 28px rgba(23, 21, 18, 0.30));
 }
-/* padding-right: der Foto-Strip liegt über der rechten Lid-Ecke — die Zeile
-   bricht vor dem Überlapp, damit der Schirm lesbar bleibt */
-.laptop .monoline { color: #9fd09f; font-size: clamp(8px, 0.72vw, 12px); line-height: 1.5; text-shadow: 0 0 6px rgba(121, 208, 121, 0.35); padding-right: 30%; }
-.lp-base {
-  position: absolute; left: -3%; right: -3%; bottom: 0; height: 24%;
-  background: linear-gradient(#403a31, #2a251f); border-radius: 2px 2px 10px 10px;
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35), inset 0 2px 3px rgba(0, 0, 0, 0.45);
+/* Schirm-Overlay: sitzt auf dem schwarzen Foto-Deckel, leicht gegen den
+   Uhrzeigersinn verzerrt wie der Deckel im Foto */
+.lp-screen {
+  position: absolute; left: 32%; top: 17%; width: 39%; height: 34%;
+  transform: skewY(-4deg); padding: 1% 2%;
 }
-/* R6b: Tastatur als zwei Key-Reihen — von oben ist der Deckel nie eine plane Leiste */
-.lp-base::before {
-  content: ''; position: absolute; left: 7%; right: 7%; top: 14%; height: 42%;
-  background:
-    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.5) 0 5px, rgba(255, 255, 255, 0.07) 5px 7px) 0 0 / 100% 46% no-repeat,
-    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.5) 0 5px, rgba(255, 255, 255, 0.07) 5px 7px) 0 100% / 100% 46% no-repeat;
-  border-radius: 2px;
-}
-.lp-base::after { content: ''; position: absolute; left: 50%; top: 0; width: 16%; height: 26%; background: #221e19; transform: translateX(-50%); border-radius: 0 0 4px 4px; }
+.lp-screen .monoline { color: #9fd09f; font-size: clamp(8px, 0.72vw, 12px); line-height: 1.5; text-shadow: 0 0 6px rgba(121, 208, 121, 0.35); }
 .term-dots { position: absolute; right: 8%; bottom: 6%; color: #79d079; font-family: var(--f-mono), monospace; letter-spacing: 0.3em; text-shadow: 0 0 6px rgba(121, 208, 121, 0.7); }
 
 /* Briefumschlag: Kraft mit Marke, Stempel und Handschrift */
@@ -2277,7 +2263,9 @@ a.arch-row:hover { background: rgba(23, 21, 18, 0.05); }
   .c-cut2 { align-self: flex-end; margin: -26px 8% 0 0; }
   .c-cut3 { align-self: flex-start; margin: -30px 0 0 22%; }
   .desk-stage .cutout { width: min(220px, 55%) !important; }
-  .desk-stage .c-laptop { height: 200px !important; }
+  /* R7: Laptop-Box folgt dem Foto-Verhältnis auch im Stapel (aspect-ratio),
+     die feste 200px-Regel wäre Letterbox */
+  .desk-stage .c-laptop { height: auto !important; }
   .desk-stage .c-envelope { height: 150px !important; }
   .letter { padding: 20px; }
   .works-under { display: none; }

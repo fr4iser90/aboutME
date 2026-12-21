@@ -68,7 +68,9 @@ export const SCENE: DeskObject[] = [
   {
     id: 'strip',
     role: 'h2',
-    geom: { left: 7.5, top: 63, width: 22, rot: -4, z: 32 },
+    /* R7: top 60 statt 63 — die rotierte BBox des Strips muss die Laptop-Box
+       (Foto-Cutout, transparente Oberkante im Hit-Test) freilassen */
+    geom: { left: 7.5, top: 60, width: 22, rot: -4, z: 32 },
     motion: { holders: '.c-strip .washi', weight: 0.55, ease: 'power2.out' },
     identity: '.polaroid-mini',
     tucks: ['laptop'],
@@ -99,7 +101,9 @@ export const SCENE: DeskObject[] = [
   {
     id: 'laptop',
     role: 'h2',
-    geom: { left: 3, top: 76, width: 20, height: 22, rot: -2, z: 33 },
+    /* R7: Foto-Cutout im 4:3 — die Höhe kommt aus aspect-ratio (CSS), nicht
+       aus der Szene; top 73 hält die Bottom in der Range (73+26.7 ≤ 100) */
+    geom: { left: 3, top: 73, width: 20, rot: -2, z: 33 },
     motion: { weight: 0.95, ease: 'power3.out' },
     identity: '.monoline',
   },

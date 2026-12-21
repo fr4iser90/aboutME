@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import { STATIC_IMG, img } from '@/lib/images'
+import { STATIC_IMG, IMG, img } from '@/lib/images'
 import { byId } from '@/lib/desk-scene'
 import type { DeskContent } from '@/lib/desk-content'
 
@@ -208,7 +208,16 @@ export function DeskObjectView({ id, content, preview }: Props) {
           tabIndex={0}
           aria-label="Laptop: Terminal-Schirm"
         >
-          <span className="lp-lid">
+          {/* R7: der echte Laptop als Foto-Cutout (Manifest-Asset); die
+              Terminal-Zeile liegt als Phosphor-Overlay auf dem Foto-Schirm,
+              leicht verzerrt wie der Deckel — der Klick öffnet das Sheet */}
+          <img
+            className="lp-photo"
+            src={img(IMG['img_20261221_203521665-cutout'] as string)}
+            alt=""
+            draggable={false}
+          />
+          <span className="lp-screen">
             <p className="monoline">
               ~ {user.handle || user.username} — {user.tagline} · {user.publicRepos} repos ·{' '}
               {services.length} services
@@ -218,7 +227,6 @@ export function DeskObjectView({ id, content, preview }: Props) {
               ···
             </span>
           </span>
-          <span className="lp-base" aria-hidden="true" />
         </div>
       )
 
