@@ -397,3 +397,86 @@ Laptop rauf, Tisch soll wie unaufgeräumt wirken. Umgesetzt als W1.5:
 - Verifikation: Build/E2E 4/4 (Selektoren `.c-laptop`, `.c-envelope`, `.cutout` ×3
   angepasst), Screenshots 1440×900 + 1280×720 + 390×844. Bei 1280 ragt die
   Strip-Ecke bewusst in die obere Schirmkante (Layering, Schirm ≥ 90 % lesbar).
+
+## 9. Design-System & Roadmap (Stand 21.12.2026 — entschieden, überschreibbar)
+
+Warum: W1.5 wirkt, aber Positionen liegen in CSS, Specs in TS, Tucks nur im Kopf.
+Ein professioneller Ablauf braucht eine einzige Quelle + messbare Regeln.
+
+### 9.1 Vokabular (eine Wahrheit)
+- **Desk/Stage/Objekt/Rolle** (H1 · H2 · Deko) · **Halter** (washi · clip · band) ·
+  **Tuck** = deklarierte Verdeckung · **Sicht-Anteil** = gemessener Anteil der
+  Objekt-Fläche · **Identity-Zone** = Informationsträger eines Objekts (Brief =
+  Textblock, Vinyl = Tracklist, Archiv = Label, Laptop = Schirmzeilen …) ·
+  **Lift** = die Interaktion (Code-Name bleibt `peel`, bis R2).
+- **Rename (entschieden):** Doku + aria-labels ab jetzt „lift"; kompletter Code-Rename
+  (`PeelManager → LiftManager`, `.peel-* → .lift-*`) als EIN mechanischer Commit in R2 —
+  nicht jetzt, damit der W2-Diff sauber bleibt.
+
+### 9.2 Sichtbarkeits-Budget (berechenbar, nicht geschätzt)
+- **Regel I (Identity):** die Identity-Zone eines interaktiven Objekts ist in allen
+  Ziel-Viewports ≥ 95 % sichtbar — Verdeckungen dürfen nur Randzonen treffen.
+- **Regel II (Fläche):** Gesamt-Fläche interaktiver Objekte ≥ 55 % sichtbar; Deko frei.
+- **Regel III (Tuck-Liste):** jede Verdeckung ist deklariert (Occluder + erwarteter
+  Sicht-Anteil ± 5 %); undeclared overlap = Bug.
+- **Messung:** Playwright-Probe (`tests/desk-visibility.spec.ts`) sampled ein 25×25-
+  Punktraster der Objekt-Rect via `elementFromPoint`; sichtbar = Treffer auf
+  Objekt/Kinder ÷ alle Punkte. Die Identity-Zone (Selektor-Liste in `desk-scene.ts`)
+  wird als Vereinigungs-Rect der Parts separat gesampled — leere Text-Flächen treffen
+  das Objekt selbst und zählen sichtbar.
+- **Stand 21.12 (R1): Gate grün auf allen 4 Viewports (8/8 E2E).** Gemessene
+  Scharten je Objekt (Fläche a / Identity i): letter 94/99.7 · works 98/98.2 ·
+  notebook 98/100 · badge 100/100 · strip 96/100 · vinyl 65/99.8 · archive 78/100 ·
+  tag 96/96 · laptop 99/100 · envelope 79/100 · cutouts 82–100. Der frühere 1280-
+  Verstoß (Strip-Ecke über Laptop-Schirm) ist per Positionskorrektur weg: Laptop
+  top 76 % / z 33 vor dem Strip, Strip-Padding px, Zeilenbruch via padding-right.
+- **Deklararierte Tucks (Szene):** cut3→envelope (Umschlag-Kante liegt als Lippe auf
+  dem Cutout, je Viewport 2–12 % der Cutout-Fläche) · vinyl→works ·
+  envelope→tag/clips/works · strip→laptop · cut1→works · archive→notebook ·
+  ring→archive/notebook · taperoll→notebook · napkin→pencil.
+- **Lehre 1 — %-Padding:** %-Padding auf `.obj`-Elementen rechnet gegen die
+  STAGE-Breite, nicht gegen die eigene Breite; bei border-box bläst die Box auf
+  Padding-Größe auf (Motto: 9 % Breite + 8 %-Padding → 230 px, verdeckte den
+  Kontakt-Tag auf 32–47 %). Desk-Padding ist deshalb durchgehend px.
+- **Lehre 2 — Kaskaden-Reihenfolge:** `.sticky` stand später in der Datei und
+  überschrieb `.d-motto` stillschweigend (Mono 20/22-Padding → Text über die
+  Notiz-Kante). Spezifisch (`.sticky.d-motto`) macht die Deko-Regel deterministisch;
+  Motto-Text (Handschrift, 2–3 Zeilen) sitzt jetzt vollständig in der Notiz
+  (Szene-Höhe 10 %).
+- **Gate:** Probe läuft ab R1 in jedem Deploy-Zyklus mit — rot = Commit-Stopp.
+
+### 9.3 Motion-Grammatik (Klassen statt Einzelfall-Raten)
+- **P — Papier mit Halter:** Halter lösen sich (Stick-Slip + Fly-Layer) → Lift.
+- **H — schwer** (works, notebook, laptop): ohne Halter, weight ≥ 0.9, kleines Landekippen.
+- **L — leicht** (tag, strip, cutouts, envelope): schnell, power2.out.
+- **S — Strap bleibt:** badge.
+- **O — Sheet-Overlay:** W2 (FLIP vom Objekt-Rect zur Papiere-Blech-Fläche).
+- SPECS bleibt objektbezogen (weight/ease/holders/under); die Klasse liefert Defaults,
+  Overrides nur wo das Objekt abweicht — „für die meisten korrekt, objektbezogen" = genau das.
+
+### 9.4 Inspektor („alle anschauen")
+- Dev-Route `/desk-sheet` hinter Env-Flag (`ENABLE_DESK_SHEET`, wie ENABLE_TERMINAL):
+  Roster aller Objekte in Originalgröße + Spec-Tabelle (Rolle, Halter, weight, z,
+  Tuck-Liste, Identity-Zone) + Lift-Preview pro Objekt isoliert (ohne Backdrop).
+- Vorteil gegen ein statisches Contact-Sheet: es zeigt die LIVE-Wahrheit (Positionen,
+  Halter, Specs), nicht eine Kopie.
+
+### 9.5 Ablauf — wie Profis das machen
+- **Designer:** Objekt-Bibliothek (Asset-Karte je Objekt: Material, Größen-/Rotations-
+  spanne, Halter, Rolle) → Artboard-Komposition mit Tuck-Liste → Material-Tokens →
+  Motion-Studie → Review auf mehreren Viewports.
+- **Devs:** Scene-Config als einzige Quelle (`desk-scene.ts`: id, role, pos, z, tucks,
+  holder, weight, identity-zone) → CSS/JS/Peelspezs konsumieren → Probes +
+  Visual-Regression → Inspektor für den Review-Loop.
+- Unsere Lücke bis jetzt: drei Quellen (CSS/TS/Kopf) → R1 konsolidiert das.
+
+### 9.6 Roadmap
+- **R0** (diese Sektion): Vokabular + Budgets + Grammatik — entschieden 21.12.
+- **R1:** `desk-scene.ts` konsolidieren + Sichtbarkeits-Probe (4 Viewports) als Gate
+  — erledigt 21.12: Szene trägt Geometrie/Motion/Tucks, Hero + PeelManager konsumieren,
+  Probe als E2E-Gate grün (8/8). Bekannte Mobile-Reste (Stack-Lücken, Nota-Band über
+  Label-Anfang) sind R5-Scope.
+- **R2:** Rename (Code, mechanisch) + Inspektor `/desk-sheet`.
+- **R3:** Objekte einzeln refinieren am Sheet (User wählt das Objekt der Runde).
+- **R4:** W2 Sheet-Overlay + Navigations-Mapping.
+- **R5:** W3 Non-Scroll-Range + Mobile-Paper-Workspace + Harness-Gate.

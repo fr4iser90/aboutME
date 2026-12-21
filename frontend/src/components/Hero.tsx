@@ -1,11 +1,27 @@
+import type { CSSProperties } from 'react'
 import { IMG, img } from '@/lib/images'
+import { byId, type DeskObject } from '@/lib/desk-scene'
 
 type Service = { id: string; name: string; domain: string | null }
 
-/* V5 "One Desk" — die Hero-Zone ist eine kuratierte Desk-Komposition (Zielbild:
-   DESIGN-CONCEPT.md §8.2). Hierarchie: 3 Hauptobjekte (Brief, Works-Stack,
-   Notebook), 6 Sekundär, 5 Deko-Artefakte ohne Interaktion. Halter-Trinität:
+/* V5 "One Desk" — die Hero-Zone ist eine kuratierte Desk-Komposition.
+   Geometrie/Rolle/Tucks kommen aus desk-scene.ts (einzige Quelle, §9);
+   dieses File trägt nur Material-Klassen und Inhalt. Halter-Trinität:
    washi / paperclip / gummiband — nie identisch gestapelt. */
+
+/* Inline-Geometrie aus der Scene; Rotation läuft als --rot-Variable in CSS
+   (GSAP-clearProps räumt transform, die Variable überlebt das Settle-Intro) */
+const pos = (o: DeskObject): CSSProperties =>
+  ({
+    left: `${o.geom.left}%`,
+    top: `${o.geom.top}%`,
+    width: `${o.geom.width}%`,
+    ...(o.geom.height !== undefined ? { height: `${o.geom.height}%` } : {}),
+    ...(o.geom.minHeight !== undefined ? { minHeight: `${o.geom.minHeight}%` } : {}),
+    zIndex: o.geom.z,
+    '--rot': `${o.geom.rot ?? 0}deg`,
+  }) as CSSProperties
+
 export default function Hero({
   user,
   services,
@@ -33,6 +49,7 @@ export default function Hero({
         {/* H1 — Brief/Airmail: About */}
         <div
           className="obj letter c-letter"
+          style={pos(byId.letter)}
           data-reveal
           data-peel="letter"
           role="button"
@@ -48,6 +65,7 @@ export default function Hero({
         {/* H1 — Works-Stack: verstreute Drucke, oberste Karte öffnet den Ordner */}
         <div
           className="obj works c-works"
+          style={pos(byId.works)}
           data-reveal
           data-peel="works"
           role="button"
@@ -72,6 +90,7 @@ export default function Hero({
         {/* H1 — Notebook/Sketchbook: Skills */}
         <div
           className="obj notebook c-notebook"
+          style={pos(byId.notebook)}
           data-reveal
           data-peel="notebook"
           role="button"
@@ -86,6 +105,7 @@ export default function Hero({
         {/* H2 — Badge (Strap bleibt an der Wand) */}
         <div
           className="obj badge-lanyard c-badge"
+          style={pos(byId.badge)}
           data-reveal
           data-peel="badge"
           role="button"
@@ -103,6 +123,7 @@ export default function Hero({
         {/* H2 — Foto-Strip: die Hunde */}
         <div
           className="obj photostrip c-strip"
+          style={pos(byId.strip)}
           data-reveal
           data-peel="strip"
           role="button"
@@ -121,6 +142,7 @@ export default function Hero({
         {/* H2 — Vinyl-Sleeve: Services als Tracks */}
         <div
           className="obj vinylcard c-vinyl"
+          style={pos(byId.vinyl)}
           data-reveal
           data-peel="vinyl"
           role="button"
@@ -142,6 +164,7 @@ export default function Hero({
         {/* H2 — Archivmappe */}
         <div
           className="obj folder c-archive"
+          style={pos(byId.archive)}
           data-reveal
           data-peel="archive"
           role="button"
@@ -158,6 +181,7 @@ export default function Hero({
         {/* H2 — Kontakt-Tag */}
         <div
           className="obj tag c-tag"
+          style={pos(byId.tag)}
           data-reveal
           data-peel="tag"
           role="button"
@@ -172,6 +196,7 @@ export default function Hero({
         {/* H2 — Laptop: das Terminal lebt auf dem Schirm, nicht als loser Druck */}
         <div
           className="obj laptop c-laptop"
+          style={pos(byId.laptop)}
           data-reveal
           data-peel="laptop"
           role="button"
@@ -193,6 +218,7 @@ export default function Hero({
         {/* H2 — Briefumschlag: Antwort-Umschlag liegt halb tucked zwischen Stapeln */}
         <div
           className="obj envelope c-envelope"
+          style={pos(byId.envelope)}
           data-reveal
           data-peel="envelope"
           role="button"
@@ -210,6 +236,7 @@ export default function Hero({
         {/* Personalia — die Hunde als Cutouts, halb im Stapel tucked */}
         <img
           className="obj cutout c-cut1"
+          style={pos(byId.cut1)}
           src={img(IMG.cutout1)}
           alt=""
           data-reveal
@@ -220,6 +247,7 @@ export default function Hero({
         />
         <img
           className="obj cutout c-cut2"
+          style={pos(byId.cut2)}
           src={img(IMG.cutout2)}
           alt=""
           data-reveal
@@ -230,6 +258,7 @@ export default function Hero({
         />
         <img
           className="obj cutout c-cut3"
+          style={pos(byId.cut3)}
           src={img(IMG.cutout3)}
           alt=""
           data-reveal
@@ -240,17 +269,17 @@ export default function Hero({
         />
 
         {/* Deko — bewusst nicht interaktiv, benutzt-Spuren des Tisches */}
-        <span className="obj d-ring" aria-hidden="true" />
-        <span className="obj d-pencil" aria-hidden="true" />
-        <span className="obj d-taperoll" aria-hidden="true" />
-        <span className="obj d-clips" aria-hidden="true">
+        <span className="obj d-ring" style={pos(byId.ring)} aria-hidden="true" />
+        <span className="obj d-pencil" style={pos(byId.pencil)} aria-hidden="true" />
+        <span className="obj d-taperoll" style={pos(byId.taperoll)} aria-hidden="true" />
+        <span className="obj d-clips" style={pos(byId.clips)} aria-hidden="true">
           <i />
           <i />
         </span>
-        <span className="obj sticky d-motto" aria-hidden="true">
+        <span className="obj sticky d-motto" style={pos(byId.motto)} aria-hidden="true">
           {quote || 'zeit ist mir mehr wert als geld'}
         </span>
-        <span className="obj d-napkin" aria-hidden="true" />
+        <span className="obj d-napkin" style={pos(byId.napkin)} aria-hidden="true" />
       </div>
     </section>
   )
