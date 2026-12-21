@@ -169,23 +169,75 @@ export default function Hero({
           <span className="tag-mail">{user.handle || user.username}</span>
         </div>
 
-        {/* H2 — Terminal-Druck: dezentes dunkles Desk-Objekt */}
+        {/* H2 — Laptop: das Terminal lebt auf dem Schirm, nicht als loser Druck */}
         <div
-          className="obj termprint c-term"
+          className="obj laptop c-laptop"
           data-reveal
-          data-peel="term"
+          data-peel="laptop"
           role="button"
           tabIndex={0}
-          aria-label="Terminal-Druck abheben"
+          aria-label="Laptop: Terminal-Schirm"
         >
-          <p className="monoline">
-            ~ {user.handle || user.username} — {user.tagline} · {user.publicRepos} repos ·{' '}
-            {services.length} services
-          </p>
-          <span className="term-dots" aria-hidden="true">
-            ···
+          <span className="lp-lid">
+            <p className="monoline">
+              ~ {user.handle || user.username} — {user.tagline} · {user.publicRepos} repos ·{' '}
+              {services.length} services
+            </p>
+            <span className="term-dots" aria-hidden="true">
+              ···
+            </span>
           </span>
+          <span className="lp-base" aria-hidden="true" />
         </div>
+
+        {/* H2 — Briefumschlag: Antwort-Umschlag liegt halb tucked zwischen Stapeln */}
+        <div
+          className="obj envelope c-envelope"
+          data-reveal
+          data-peel="envelope"
+          role="button"
+          tabIndex={0}
+          aria-label="Briefumschlag öffnen: Notizen"
+        >
+          <span className="env-stamp" aria-hidden="true" />
+          <span className="env-mark" aria-hidden="true">
+            21.12.
+          </span>
+          <span className="env-hand hand">für dich —</span>
+          <span className="env-sub">journal · notizen</span>
+        </div>
+
+        {/* Personalia — die Hunde als Cutouts, halb im Stapel tucked */}
+        <img
+          className="obj cutout c-cut1"
+          src={img(IMG.cutout1)}
+          alt=""
+          data-reveal
+          data-peel="cut1"
+          role="button"
+          tabIndex={0}
+          aria-label="Cutout abheben und vergrößern"
+        />
+        <img
+          className="obj cutout c-cut2"
+          src={img(IMG.cutout2)}
+          alt=""
+          data-reveal
+          data-peel="cut2"
+          role="button"
+          tabIndex={0}
+          aria-label="Cutout abheben und vergrößern"
+        />
+        <img
+          className="obj cutout c-cut3"
+          src={img(IMG.cutout3)}
+          alt=""
+          data-reveal
+          data-peel="cut3"
+          role="button"
+          tabIndex={0}
+          aria-label="Cutout abheben und vergrößern"
+        />
 
         {/* Deko — bewusst nicht interaktiv, benutzt-Spuren des Tisches */}
         <span className="obj d-ring" aria-hidden="true" />
@@ -198,6 +250,7 @@ export default function Hero({
         <span className="obj sticky d-motto" aria-hidden="true">
           {quote || 'zeit ist mir mehr wert als geld'}
         </span>
+        <span className="obj d-napkin" aria-hidden="true" />
       </div>
     </section>
   )

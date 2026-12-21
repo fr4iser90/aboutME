@@ -31,7 +31,8 @@ test('home: Collage-Wand rendert mit Live-Daten, env blendet blog/contact aus', 
   await expect(page.locator('.c-letter')).toHaveCount(1)
   await expect(page.locator('.c-works')).toHaveCount(1)
   await expect(page.locator('.c-notebook')).toHaveCount(1)
-  await expect(page.locator('.c-term')).toHaveCount(1)
+  await expect(page.locator('.c-laptop')).toHaveCount(1)
+  await expect(page.locator('.c-envelope')).toHaveCount(1)
   await expect(page.locator('.vinylcard')).toHaveCount(1)
   await expect(page.locator('.d-motto')).toHaveCount(1)
   await expect(page.locator('.terminal')).toHaveCount(0)
@@ -52,6 +53,8 @@ test('Element-Budget: jedes Objekt ≤ 2x, keine Marquees, Polaroids nur als ein
   // Halter-Trinität: zwei washis + ein paperclip auf dem Desk, jedes ein Unikat
   await expect(page.locator('.washi')).toHaveCount(2)
   await expect(page.locator('.clip')).toHaveCount(1)
+  // V5.1: drei Hunde-Cutouts (je ein Unikat-Bild, keine Wiederholung)
+  await expect(page.locator('.cutout')).toHaveCount(3)
 })
 
 test('terminal-gimmick: versteckt, Login am emulierten NixOS-System', async ({ page }) => {

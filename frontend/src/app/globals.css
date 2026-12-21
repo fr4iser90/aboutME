@@ -1751,17 +1751,23 @@ body::before { opacity: 0.03; }
 .c-notebook { left: 70%; top: 10%; width: 25%; height: 34%; --rot: 1.5deg; transform: rotate(var(--rot)); z-index: 30; }
 /* H2 — sechs Sekundärobjekte */
 .c-badge { left: 4%; top: 5%; width: 8.5%; height: 20%; --rot: -1deg; transform: rotate(var(--rot)); z-index: 35; }
-.c-strip { left: 7.5%; top: 56%; width: 22%; height: 11%; --rot: -2.5deg; transform: rotate(var(--rot)); z-index: 32; }
-.c-vinyl { left: 36%; top: 60%; width: 13%; height: auto; min-height: 24%; --rot: 2deg; transform: rotate(var(--rot)); z-index: 20; }
-.c-archive { left: 71%; top: 40%; width: 22%; height: 22%; --rot: -1deg; transform: rotate(var(--rot)); z-index: 29; }
-.c-tag { left: 76%; top: 76%; width: 12%; height: 8%; --rot: 3deg; transform: rotate(var(--rot)); z-index: 33; }
-.c-term { left: 26%; top: 70%; width: 9%; height: 6.5%; --rot: -3deg; transform: rotate(var(--rot)); z-index: 25; }
+.c-strip { left: 7.5%; top: 56%; width: 22%; height: 11%; --rot: -4deg; transform: rotate(var(--rot)); z-index: 32; }
+.c-vinyl { left: 36%; top: 60%; width: 13%; height: auto; min-height: 24%; --rot: 3deg; transform: rotate(var(--rot)); z-index: 20; }
+.c-archive { left: 71%; top: 40%; width: 22%; height: 22%; --rot: 2.5deg; transform: rotate(var(--rot)); z-index: 29; }
+.c-tag { left: 76%; top: 76%; width: 12%; height: 8%; --rot: -3deg; transform: rotate(var(--rot)); z-index: 33; }
+/* V5.1 — Unordnung: Laptop, Umschlag, Hunde-Cutouts, Serviette */
+.c-laptop { left: 3%; top: 74%; width: 20%; height: 24%; --rot: -2deg; transform: rotate(var(--rot)); z-index: 22; }
+.c-envelope { left: 60%; top: 64%; width: 17%; height: 12%; --rot: 3deg; transform: rotate(var(--rot)); z-index: 26; }
+.c-cut1 { left: 25.5%; top: 7%; width: 8.5%; height: auto; z-index: 38; }
+.c-cut2 { left: 31%; top: 78%; width: 9%; height: auto; --rot: 4deg; transform: rotate(var(--rot)); z-index: 18; }
+.c-cut3 { left: 60%; top: 81%; width: 13%; height: auto; --rot: -3deg; transform: rotate(var(--rot)); z-index: 24; }
 /* Deko — Artefakte ohne Interaktion */
 .d-ring { left: 66%; top: 34%; width: 9%; height: 11%; z-index: 12; }
 .d-pencil { left: 44%; top: 92%; width: 14%; height: 2.5%; --rot: -4deg; transform: rotate(var(--rot)); z-index: 10; }
 .d-taperoll { left: 92%; top: 4%; width: 5%; height: 7%; z-index: 12; }
 .d-clips { left: 60%; top: 58%; width: 7%; height: 7%; z-index: 45; }
 .d-motto { left: 26.5%; top: 58%; width: 9%; height: 9%; --rot: 4deg; transform: rotate(var(--rot)); z-index: 45; }
+.d-napkin { left: 51%; top: 87%; width: 8%; height: 9%; --rot: 7deg; transform: rotate(var(--rot)); z-index: 9; }
 
 /* Brief/Airmail (About): Handzeichen + Airmail-Rand */
 .letter {
@@ -1852,10 +1858,56 @@ body::before { opacity: 0.03; }
 .tag-hand { display: block; padding: 8% 10% 0; font-size: clamp(13px, 1.1vw, 18px); color: #5b4a33; }
 .tag-mail { display: block; padding: 0 10% 8%; font-family: var(--f-mono), monospace; font-size: clamp(9px, 0.8vw, 12px); color: var(--mut); }
 
-/* Terminal-Druck: dezentes dunkles Desk-Objekt mit Mono-Zeile + Glow */
-.termprint { background: #141210; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4); position: relative; padding: 8% 6%; overflow: hidden; }
-.termprint .monoline { color: #9fd09f; font-size: clamp(8px, 0.72vw, 12px); line-height: 1.5; }
+/* Laptop: dunkler Deckel mit Terminal-Schirm + Base mit Trackpad-Nut */
+.laptop { position: relative; }
+.lp-lid {
+  position: absolute; inset: 0 0 24% 0; background: #141210;
+  border: 1px solid #3a352e; border-radius: 8px 8px 2px 2px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45); padding: 7% 7%; overflow: hidden;
+}
+/* padding-right: der Foto-Strip liegt über der rechten Lid-Ecke — die Zeile
+   bricht vor dem Überlapp, damit der Schirm lesbar bleibt */
+.laptop .monoline { color: #9fd09f; font-size: clamp(8px, 0.72vw, 12px); line-height: 1.5; text-shadow: 0 0 6px rgba(121, 208, 121, 0.35); padding-right: 30%; }
+.lp-base {
+  position: absolute; left: -3%; right: -3%; bottom: 0; height: 24%;
+  background: linear-gradient(#403a31, #2a251f); border-radius: 2px 2px 10px 10px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+}
+.lp-base::after { content: ''; position: absolute; left: 50%; top: 0; width: 16%; height: 26%; background: #221e19; transform: translateX(-50%); border-radius: 0 0 4px 4px; }
 .term-dots { position: absolute; right: 8%; bottom: 6%; color: #79d079; font-family: var(--f-mono), monospace; letter-spacing: 0.3em; text-shadow: 0 0 6px rgba(121, 208, 121, 0.7); }
+
+/* Briefumschlag: Kraft mit Marke, Stempel und Handschrift */
+.envelope {
+  background: var(--kraft); box-shadow: 0 8px 22px rgba(23, 21, 18, 0.2);
+  position: relative; padding: 5% 6%;
+}
+.env-stamp {
+  position: absolute; top: 8%; right: 7%; width: 18%; height: 34%;
+  border: 2px dashed rgba(226, 73, 46, 0.65); border-radius: 2px;
+  background: rgba(245, 240, 227, 0.5); transform: rotate(2deg);
+}
+.env-mark {
+  position: absolute; top: 4%; right: 20%; width: 26%; height: 44%;
+  border: 2px solid rgba(42, 37, 31, 0.4); border-radius: 50%;
+  font-family: var(--f-mono), monospace; font-size: clamp(8px, 0.7vw, 11px);
+  color: rgba(42, 37, 31, 0.55); display: flex; align-items: center; justify-content: center;
+  transform: rotate(-12deg);
+}
+.env-hand { position: absolute; left: 8%; bottom: 26%; font-size: clamp(14px, 1.2vw, 20px); color: #4a3f2d; transform: rotate(-2deg); }
+.env-sub {
+  position: absolute; left: 8%; bottom: 8%; font-family: var(--f-mono), monospace;
+  font-size: clamp(8px, 0.75vw, 11px); letter-spacing: 0.14em; text-transform: uppercase;
+  color: rgba(245, 240, 227, 0.85);
+}
+
+/* Cutouts: die Hunde ohne Rahmen, direkt auf den Tisch gelegt */
+.cutout { filter: drop-shadow(0 10px 14px rgba(23, 21, 18, 0.28)); }
+
+/* Serviette mit Kaffeerand */
+.d-napkin {
+  background: var(--paper); box-shadow: 0 4px 10px rgba(23, 21, 18, 0.14);
+  background-image: radial-gradient(circle at 62% 40%, transparent 0 26%, rgba(146, 112, 66, 0.35) 27% 30%, transparent 31%);
+}
 
 /* Deko-Artefakte */
 .d-ring { border-radius: 50%; border: 5px solid rgba(146, 112, 66, 0.4); box-shadow: inset 0 0 0 2px rgba(146, 112, 66, 0.15); }
@@ -2088,7 +2140,10 @@ a.arch-row:hover { background: rgba(23, 21, 18, 0.05); }
   .desk-stage { position: static; display: flex; flex-direction: column; align-items: center; gap: 34px; }
   .desk-stage .obj { position: relative; left: auto; top: auto; width: min(460px, 92%); height: auto; }
   .desk-stage .obj:hover { translate: none; }
-  .d-ring, .d-pencil, .d-taperoll, .d-clips { display: none; }
+  .d-ring, .d-pencil, .d-taperoll, .d-clips, .d-napkin { display: none; }
+  .desk-stage .c-laptop { height: 200px; }
+  .desk-stage .c-envelope { height: 140px; }
+  .desk-stage .cutout { width: min(220px, 55%); }
   .letter { padding: 20px; }
   .works-under { display: none; }
   .works-top { position: relative; inset: auto; padding: 20px; }
@@ -2100,7 +2155,7 @@ a.arch-row:hover { background: rgba(23, 21, 18, 0.05); }
   .folder-sub { position: static; display: block; margin-top: 8px; }
   .strip-cap { position: static; display: block; margin-top: 6px; }
   .photostrip { padding: 10px 10px 14px; }
-  .termprint .monoline, .tag-hand, .tag-mail { font-size: 12px; }
+  .laptop .monoline, .tag-hand, .tag-mail { font-size: 12px; }
   .c-badge { width: 200px; }
   .arch-cat { padding: 8px 0; }
 }

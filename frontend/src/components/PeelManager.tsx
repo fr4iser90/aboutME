@@ -24,7 +24,11 @@ const SPECS: Record<string, Spec> = {
   vinyl: { under: '.c-works', weight: 0.65, ease: 'power3.out' },
   archive: { holders: '.c-archive .clip', under: '.c-notebook', weight: 0.7, ease: 'power3.out' },
   tag: { weight: 0.5, ease: 'power2.out' },
-  term: { weight: 0.5, ease: 'power2.out' },
+  laptop: { weight: 0.95, ease: 'power3.out' },
+  envelope: { weight: 0.45, ease: 'power2.out' },
+  cut1: { weight: 0.5, ease: 'power2.out' },
+  cut2: { weight: 0.5, ease: 'power2.out' },
+  cut3: { weight: 0.5, ease: 'power2.out' },
   // About-Sektion bleibt unverändert
   note: { weight: 0.5, ease: 'power2.out' },
   polaroid: { holders: '.polaroid .tp-polaroid', weight: 0.5, ease: 'power2.out' },

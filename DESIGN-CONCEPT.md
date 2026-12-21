@@ -377,3 +377,23 @@ Fließtext sitzt nicht auf dem Desk, sondern in den Overlays (viewport-unabhäng
   Strip/Vinyl/Terminal.
 - **W3:** Non-Scroll-Range + Fallback + Mobile-Paper-Workspace; Harness-Gate; danach der
   gewohnte Zyklus (build → docker → E2E → Screenshots → Commit/Push).
+### 8.6 V5.1 — „Ungeordneter Tisch" (User-Feedback nach W1, 21.12.)
+W1-Wirkung war „zu generisch" — User-Soll: mehr Briefe/Papier, Cutouts zurück,
+Laptop rauf, Tisch soll wie unaufgeräumt wirken. Umgesetzt als W1.5:
+- **Laptop** (`.c-laptop`, 3%/74%): das Terminal lebt auf dem Schirm statt als
+  loser Druck (`.c-term` entfernt); Deckel dunkel mit Mono-Zeile + Glow, Base mit
+  Trackpad-Nut; `padding-right: 30%` auf der Mono-Zeile, damit sie vor dem
+  Überlapp bricht.
+- **Briefumschlag** (`.c-envelope`, 60%/64%): Kraft mit Marke (gestrichelt),
+  Stempel „21.12.", Handschrift „für dich —", Sub „journal · notizen" (W2-Ziel);
+  das Kontakt-Tag tucked über die rechte Ecke.
+- **Hunde-Cutouts** (`.c-cut1/2/3`): Jonny lugt hinter der Works-Oberkante hervor
+  (z 38 < 40), das liegende Chihuahua unter der Vinyl-Ecke (z 18 < 20), das
+  gähnende rechts unten neben der Serviette — Cutouts liegen ohne Rahmen direkt
+  auf dem Tisch (Drop-Shadow wie im alten Collage-Set).
+- **Serviette** mit Kaffeerand (Deko, z 9), Bleistift liegt über ihrer Ecke.
+- **Unordnung:** Rotationen verstärkt (Strip −4°, Archive +2.5°, Tag −3°, Vinyl +3°);
+  Tucks bleiben messbar (letter>strip, notebook>archive, tag>envelope).
+- Verifikation: Build/E2E 4/4 (Selektoren `.c-laptop`, `.c-envelope`, `.cutout` ×3
+  angepasst), Screenshots 1440×900 + 1280×720 + 390×844. Bei 1280 ragt die
+  Strip-Ecke bewusst in die obere Schirmkante (Layering, Schirm ≥ 90 % lesbar).
