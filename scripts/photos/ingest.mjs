@@ -8,7 +8,10 @@
 // als Einträge nach frontend/src/lib/photo-manifest.json, die lib/images.ts in
 // die IMG-Map mergt — images.ts selbst wird nie von Hand gefasst.
 //
-//   node scripts/photos/ingest.mjs [--cutout] [--model u2net|u2netp] [--max 1600]
+//   node scripts/photos/ingest.mjs [--cutout] [--model u2net|birefnet-general]
+//                                   [--max 1600] [--only <dateiname-Teil>]
+// --only begrenzt den Lauf auf Bilderwhose Dateiname den Teil enthält —
+// wichtig für --cutout: rembg am Stück dauert Minuten pro Bild.
 //
 // rembg läuft in ~/.venvs/rembg; auf NixOS braucht dessen Import libstdc++ aus
 // einem gcc-lib im Nix-Store — das Script setzt LD_LIBRARY_PATH selbst.
@@ -62,7 +65,7 @@ function nixLibstdcxx() {
 }
 
 const PY_CUTOUT = `
-import json, sys
+import io, json, sys
 from rembg import remove, new_session
 payload = json.loads(sys.stdin.read())
 session = new_session(payload['model'])
@@ -70,6 +73,18 @@ for job in payload['jobs']:
     with open(job['src'], 'rb') as f:
         data = f.read()
     out = remove(data, session=session)
+    if payload.get('clean'):
+        # Morphologische Öffnung auf dem Alpha: dünne Kabel-Splitter
+        # verschwinden, Object-Body und Stecker überleben die Runde.
+        # Radius 8 (Filter 17): Splitter sind nach Rescale <=16 px breit
+        from PIL import Image, ImageFilter
+        im = Image.open(io.BytesIO(out)).convert('RGBA')
+        a = im.getchannel('A')
+        a = a.filter(ImageFilter.MinFilter(17)).filter(ImageFilter.MaxFilter(17))
+        im.putalpha(a)
+        buf = io.BytesIO()
+        im.save(buf, 'PNG')
+        out = buf.getvalue()
     with open(job['dst'], 'wb') as f:
         f.write(out)
 print('cutouts:', len(payload['jobs']))
@@ -80,7 +95,7 @@ function runRembg(jobs) {
   const lib = nixLibstdcxx()
   if (lib) env.LD_LIBRARY_PATH = env.LD_LIBRARY_PATH ? `${lib}:${env.LD_LIBRARY_PATH}` : lib
   execFileSync(PY, ['-c', PY_CUTOUT], {
-    input: JSON.stringify({ model: MODEL, jobs }),
+    input: JSON.stringify({ model: MODEL, jobs, clean: flag('clean') }),
     env,
     stdio: ['pipe', 'inherit', 'inherit'],
   })
@@ -91,9 +106,11 @@ async function main() {
     console.error(`FEHLER: ${SRC} fehlt — Handy-Fotos dort ablegen und erneut laufen.`)
     process.exit(1)
   }
+  const ONLY = opt('only', '')
   const files = fs
     .readdirSync(SRC)
     .filter((f) => IMG_RE.test(f))
+    .filter((f) => !ONLY || path.parse(f).name.toLowerCase().includes(ONLY.toLowerCase()))
     .sort((a, b) => a.localeCompare(b, 'de'))
   if (!files.length) {
     console.error(`FEHLER: keine Bilder in ${SRC}`)
@@ -116,11 +133,21 @@ async function main() {
     console.log('ok', photoName)
     manifest[slug] = photoName
     if (CUTOUT) {
+      /* rembg sieht die Quelle in --max: das Alpha erbt die Zielauflösung
+         (kein 4096-Asset im Web) und die Alpha-Öffnung rechnet in derselben
+         Skala wie die Splitter-Breite */
+      const tmp = path.join(DEST, `${slug}-cut-src.png`)
+      await sharp(srcPath)
+        .rotate()
+        .resize({ width: MAX, height: MAX, fit: 'inside', withoutEnlargement: true })
+        .png()
+        .toFile(tmp)
       cutJobs.push({
-        src: srcPath,
+        src: tmp,
         dst: path.join(DEST, `${slug}-cut.png`),
         webp: path.join(DEST, `${slug}-cutout.webp`),
         key: `${slug}-cutout`,
+        tmp,
       })
     }
   }
@@ -131,6 +158,7 @@ async function main() {
       await sharp(job.dst).webp({ quality: 82 }).toFile(job.webp)
       console.log('ok', path.basename(job.webp))
       fs.rmSync(job.dst, { force: true })
+      fs.rmSync(job.tmp, { force: true })
       manifest[job.key] = path.basename(job.webp)
     }
   }
