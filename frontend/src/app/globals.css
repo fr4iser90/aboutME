@@ -1873,41 +1873,27 @@ body::before { opacity: 0.03; }
 .c-vinyl ul { font-size: 9px; gap: 1px; line-height: 1.2; }
 .c-vinyl .vc-k { font-size: 8px; }
 
-/* Archivmappe (R8): echte Register-Mappe als Schichten — Rückwand mit Reiter,
-   Papierekke, Front-Deckel mit Abnutzung; Label + Sub liegen darüber */
-.folder { position: relative; padding: 6% 8%; }
-.fl-back {
-  position: absolute; left: -0.6%; right: -0.6%; top: -2.6%; bottom: -0.8%; z-index: 0;
-  background: var(--tex-kraft), color-mix(in srgb, var(--kraft) 80%, #241c12);
-  border-radius: 3px; box-shadow: 0 6px 14px rgba(23, 21, 18, 0.18);
+/* Archivmappe (R11): die echte Hebelarchiv-Mappe als Foto-Cutout — die Box kommt
+   aus der Szene (33×22 cm = 3:2 wie das Foto). Das Foto liegt tiefwinkelig, die
+   Mappe füllt den unteren ~58 % des Frames; Clip + Label/Sub sitzen als Overlay
+   auf der Mappe (wie beim Laptop: lp-photo füllt die Box, lp-screen liegt drauf) */
+.folder { position: relative; }
+.fl-photo {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
+  filter: drop-shadow(0 14px 28px rgba(23, 21, 18, 0.30));
 }
-.fl-tab {
-  position: absolute; left: 60%; top: -6.5%; width: 17%; height: 7.5%; z-index: 0;
-  background: var(--tex-kraft), color-mix(in srgb, var(--kraft) 88%, #241c12);
-  border-radius: 3px 3px 0 0; box-shadow: 0 -1px 3px rgba(23, 21, 18, 0.12);
-}
-.fl-papers {
-  position: absolute; left: 2.5%; right: 2.5%; top: -2.1%; height: 3.4%; z-index: 1;
-  background: linear-gradient(180deg, #fbf8f1 0%, #e8e2d4 55%, #cfc8b8 100%);
-  border-radius: 1.5px 1.5px 0 0; box-shadow: 0 1px 2px rgba(23, 18, 12, 0.25);
-}
-.fl-front {
-  position: absolute; inset: 0; z-index: 2;
-  background:
-    linear-gradient(180deg, rgba(255, 250, 238, 0.10) 0%, rgba(0, 0, 0, 0) 12%, rgba(23, 18, 12, 0.10) 90%, rgba(23, 18, 12, 0.16) 100%),
-    var(--tex-kraft), var(--kraft);
-  border-radius: 2px 3px 3px 2px;
-  box-shadow:
-    0 10px 26px rgba(23, 21, 18, 0.2),
-    inset 0 1px 0 rgba(255, 250, 238, 0.25),
-    inset 0 -1px 0 rgba(23, 18, 12, 0.18);
-}
+/* Label-Paar als Papier-Karte links auf der Mappe — das Foto hat die Mappe im
+   unteren Bildbereich, oben ist transparent. Beide Teile bekommen Papier-Grund,
+   damit sie auch auf dem bunten Register-Papier lesbar bleiben */
 .folder-label {
-  position: absolute; left: 10%; top: 38%; z-index: 3; background: var(--paper); padding: 2% 6%;
-  font-family: var(--f-mono), monospace; font-size: clamp(10px, 0.9vw, 15px);
-  letter-spacing: 0.16em; text-transform: uppercase;
+  position: absolute; left: 10%; top: 61%; z-index: 3; background: var(--paper); padding: 1.5% 5%;
+  font-family: var(--f-mono), monospace; font-size: clamp(10px, 0.85vw, 14px);
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink);
 }
-.folder-sub { position: absolute; left: 10%; top: 60%; z-index: 3; font-family: var(--f-mono), monospace; font-size: clamp(9px, 0.8vw, 13px); color: var(--paper); letter-spacing: 0.08em; }
+.folder-sub {
+  position: absolute; left: 10%; top: 77%; z-index: 3; background: var(--paper); padding: 1% 5%;
+  font-family: var(--f-mono), monospace; font-size: clamp(9px, 0.72vw, 12px); color: #5b4a33; letter-spacing: 0.05em;
+}
 
 /* Kontakt-Tag: handbeschriebener Label-Karton */
 .tag { background: var(--tex-paper), var(--paper); border: 1px solid var(--line-ink); box-shadow: 0 6px 16px rgba(23, 21, 18, 0.16); position: relative; }
@@ -1995,9 +1981,10 @@ body::before { opacity: 0.03; }
 .w-letter { left: 37%; transform: rotate(-3deg); background: repeating-linear-gradient(45deg, rgba(226, 73, 46, 0.55) 0 6px, rgba(226, 73, 46, 0.25) 6px 12px); }
 .w-strip { left: 10%; transform: rotate(5deg); background: repeating-linear-gradient(-45deg, rgba(74, 124, 89, 0.5) 0 5px, rgba(74, 124, 89, 0.22) 5px 10px); }
 /* R8: Bügelclip statt gezeichnetem Oval — Metallkörper greift über die
-   Kante, die beiden Drahtschleifen stehen darüber */
+   Kante, die beiden Drahtschleifen stehen darüber.
+   R11: auf dem Foto greift der Clip die obere Papierkante der Mappe */
 .clip {
-  position: absolute; top: -7%; right: 10%; width: 12%; height: clamp(20px, 1.8vw, 30px); z-index: 3;
+  position: absolute; top: 63%; left: 48%; width: 12%; height: clamp(20px, 1.8vw, 30px); z-index: 3;
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0) 35%, rgba(23, 18, 12, 0.25) 100%),
     linear-gradient(90deg, #6d675c 0%, #b7b1a4 28%, #e6e1d6 46%, #a49e91 72%, #6d675c 100%);
@@ -2320,6 +2307,10 @@ a.arch-row:hover { background: rgba(23, 21, 18, 0.05); }
      .obj-Regel setzt height:auto — R9 hatte diese Schutzregel entfernt.
      1012/1005 = echtes Verhältnis des getrimmten Foto-Cutouts. */
   .desk-stage .c-laptop { aspect-ratio: 1012 / 1005; }
+  /* Archiv-Mappe (R11): wie der Laptop — Foto-Cutout mit absolute Kindern. Ohne
+     aspect-ratio kollabiert die Box im Stapel auf ~0 (height:auto + absolute).
+     1024/683 = echtes Verhältnis des Mappen-Foto-Cutouts. */
+  .desk-stage .c-archive { aspect-ratio: 1024 / 683; }
   .desk-stage .c-envelope { height: 150px !important; }
   .letter { padding: 20px; }
   .works-under { display: none; }
@@ -2329,9 +2320,10 @@ a.arch-row:hover { background: rgba(23, 21, 18, 0.05); }
   .notebook { padding: 26px 20px 40px 64px; }
   .nb-label { position: static; display: inline-block; font-size: 12px; }
   .nb-hand { position: static; display: block; margin-top: 10px; }
-  .folder { padding: 26px 20px; }
-  .folder-label { position: static; display: inline-block; font-size: 12px; }
-  .folder-sub { position: static; display: block; margin-top: 8px; }
+  /* R11: Mappe ist jetzt ein Foto-Cutout — Label/Sub bleiben Overlay (absolute,
+     wie desktop), nur die Schriftgröße auf das Mobile-A11y-Floor setzen */
+  .folder-label { font-size: 12px; }
+  .folder-sub { font-size: 11px; }
   .strip-cap { position: static; display: block; margin-top: 6px; }
   .photostrip { padding: 10px 10px 14px; }
   .laptop .monoline, .tag-hand, .tag-mail { font-size: 12px; }
