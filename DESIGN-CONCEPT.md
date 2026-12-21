@@ -516,6 +516,17 @@ Ein professioneller Ablauf braucht eine einzige Quelle + messbare Regeln.
   ≤24 px für rotierte BBoxen), ehrlicher Fallback 1280×600/1024×768 (statische
   Stage, Seite scrollt), Mobile-Probe 390×844 (Rhythmus ≤40 px-Lücken, Padding-Leak
   weg, Label hinter dem Band, Label-Floor ≥11 px); E2E 17/17.
+- **R6:** Material-Pass (User-Feedback nach R5: „Notizbuch entspricht bei
+  Vergrößerung nicht, nichts sieht real aus") — erledigt: Faser-Textur als
+  SVG-Noise-Layer auf allen Papier-/Kraft-Materialien (`--tex-paper`/
+  `--tex-kraft`); das Notizbuch wird zum Craft-Sketchbook: Deckel-Krümmung,
+  Blattstapel-Kanten rechts/unten (Feinlinien parallel zur Kante — erste
+  Version lief quer und las als Perforation), Elastikband mit Zylinderlicht,
+  dunklerer Buchrücken, aufgeklebtes Label mit Rotation + Schatten;
+  Platzhalter „abgeleitet aus real use" ersetzt durch „aus echten projekten
+  abgeleitet". Geometrie unverändert → Gates 17/17, Inspektor-Screenshots
+  (groß) + Mobile + Desktop reviewt. Der nächste Realismus-Schritt (Foto-
+  Material aus den User-Fotos, 3D-Prototyp) folgt §10.1/§10.2.
 
 ## 10. Foto-Pipeline, 3D-Deferenz, CTF-Ausbau (ab 21.12, Goal-Lauf)
 

@@ -92,7 +92,7 @@ export function DeskObjectView({ id, content, preview }: Props) {
         >
           <span className="nb-band" aria-hidden="true" />
           <span className="nb-label">skills · notizbuch</span>
-          <span className="nb-hand hand">abgeleitet aus real use</span>
+          <span className="nb-hand hand">aus echten projekten abgeleitet</span>
         </div>
       )
 
