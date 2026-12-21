@@ -212,6 +212,7 @@ export function DeskObjectView({ id, content, preview }: Props) {
             <p className="monoline">
               ~ {user.handle || user.username} — {user.tagline} · {user.publicRepos} repos ·{' '}
               {services.length} services
+              <span className="term-caret" aria-hidden="true" />
             </p>
             <span className="term-dots" aria-hidden="true">
               ···

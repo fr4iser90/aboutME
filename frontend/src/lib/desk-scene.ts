@@ -76,7 +76,7 @@ export const SCENE: DeskObject[] = [
   {
     id: 'vinyl',
     role: 'h2',
-    geom: { left: 36, top: 60, width: 13, minHeight: 24, rot: 3, z: 20 },
+    geom: { left: 36, top: 62, width: 14, minHeight: 24, rot: 3, z: 20 },
     motion: { under: '.c-works', weight: 0.65, ease: 'power3.out' },
     identity: 'ul',
     tucks: ['works'],
@@ -84,10 +84,10 @@ export const SCENE: DeskObject[] = [
   {
     id: 'archive',
     role: 'h2',
-    geom: { left: 71, top: 40, width: 22, height: 22, rot: 2.5, z: 29 },
+    geom: { left: 71, top: 43, width: 22, height: 22, rot: 2.5, z: 29 },
     motion: { holders: '.c-archive .clip', under: '.c-notebook', weight: 0.7, ease: 'power3.out' },
     identity: '.folder-label, .folder-sub',
-    tucks: ['notebook'],
+    tucks: ['notebook', 'motto'],
   },
   {
     id: 'tag',
@@ -106,16 +106,16 @@ export const SCENE: DeskObject[] = [
   {
     id: 'envelope',
     role: 'h2',
-    geom: { left: 60, top: 64, width: 17, height: 12, rot: 3, z: 26 },
+    geom: { left: 60, top: 65, width: 17, height: 12, rot: 3, z: 26 },
     motion: { weight: 0.45, ease: 'power2.out' },
     identity: '.env-hand, .env-sub',
-    tucks: ['tag', 'clips', 'works'],
+    tucks: ['tag', 'clips', 'works', 'archive'],
   },
   /* Personalia — Cutouts ohne Rahmen */
   {
     id: 'cut1',
     role: 'h2',
-    geom: { left: 25.5, top: 7, width: 8.5, z: 38 },
+    geom: { left: 25.5, top: 5, width: 8.5, z: 38 },
     motion: { weight: 0.5, ease: 'power2.out' },
     tucks: ['works'],
   },

@@ -2119,6 +2119,17 @@ a.arch-row:hover { background: rgba(23, 21, 18, 0.05); }
 [data-lift] { cursor: pointer; }
 [data-lift]:focus-visible { outline: 2px dashed var(--acc); outline-offset: 4px; }
 
+/* Laptop-Screen: phosphor-glow + blinkender Caret — der Schirm soll als
+   lebendiger Terminal-Screen lesen, nicht als matter Druck (R3) */
+.monoline { text-shadow: 0 0 6px rgba(122, 240, 160, 0.35); }
+.term-caret {
+  display: inline-block; width: 8px; height: 13px; margin-left: 6px;
+  background: #7af0a0; vertical-align: -2px;
+  animation: caret-blink 1.1s steps(2, start) infinite;
+}
+@keyframes caret-blink { to { visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) { .term-caret { animation: none; } }
+
 /* ---------------- Desk-Sheet: Dev-Inspektor (R2, §9.4) ---------------- */
 .ds-page { max-width: 1280px; margin: 0 auto; padding: 48px 24px 96px; }
 .ds-head h1 { font-family: var(--f-mono), monospace; font-size: 22px; letter-spacing: 0.12em; text-transform: uppercase; }
