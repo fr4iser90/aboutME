@@ -491,6 +491,38 @@ Ein professioneller Ablauf braucht eine einzige Quelle + messbare Regeln.
   R2a Rename `peel → lift` (Commit `f4e2331`, Desk pixel-identisch), R2b Inspektor
   mit Objekt-Bibliothek, Roster, Spec-Tabelle und Lift-Preview (Env-Gate grün,
   404-Test in der E2E).
-- **R3:** Objekte einzeln refinieren am Sheet (User wählt das Objekt der Runde).
+- **R3:** Objekte einzeln refinieren am Sheet (User wählt das Objekt der Runde) —
+  erledigt 21.12. (autonom, Goal-Lauf): Scharten aus der Matrix nachgezogen
+  (vinyl 65→73–78, archive 78→86–87, cut1 82→89–95, envelope 79→81–82), Tuck
+  archive→envelope deklariert (Regel III misst gegen die untere Fläche),
+  Laptop-Screen mit Phosphor-Glow + Caret; Gate 9/9.
 - **R4:** W2 Sheet-Overlay + Navigations-Mapping.
 - **R5:** W3 Non-Scroll-Range + Mobile-Paper-Workspace + Harness-Gate.
+
+## 10. Foto-Pipeline, 3D-Deferenz, CTF-Ausbau (ab 21.12, Goal-Lauf)
+
+### 10.1 Foto-Ingest
+- Drop-Zone: `content/data/raw-photos/` (privat, gitignored) — Handy-Fotos roh
+  ablegen, kein Zuschnitt, keine Orientierungs-Korrektur.
+- `node scripts/photos/ingest.mjs [--cutout] [--model u2net|u2netp] [--max 1600]`:
+  EXIF-Orientierung via sharp `.rotate()`, lange Seite `--max`, WebP q82;
+  `--cutout` fährt rembg (`~/.venvs/rembg`; auf NixOS setzt das Script
+  `LD_LIBRARY_PATH` selbst gegen das Store-gcc-libstdc++) als zweites Asset mit
+  Alpha-Kanal.
+- Ausgabe nach `content/data/photos/` (privat), Spiegelung per sync-images.js nach
+  `frontend/public/images/` — die WebP-Branch erhält Alpha (vorher wurde alles
+  außer PNG per jpeg re-encodiert und das Cutout-Alpha flachte weg).
+- IMG-Map-Einträge kommen automatisch über `frontend/src/lib/photo-manifest.json`,
+  die `lib/images.ts` in die IMG-Map mergt; images.ts bleibt handgefasst nur für
+  die kuratierten Slots.
+- Demo 21.12: `jonny-demo-2018` (Foto + Cutout via u2netp, Alpha verifiziert).
+  Für die User-Fotos vom 21.12.: Drop in raw-photos, Lauf mit Default `--model u2net`.
+
+### 10.2 3D-Modellierung — defer (Entscheidung)
+Die Collage lebt in 2.5D-Papier: lift, tuck und Occlusion sind 2D-Mechaniken.
+19 Objekte in GLB/three.js zu modellieren kämpft gegen genau diese Sprache und
+brächte eine eigene Pipeline (Blender, GLB-Loading, Performance) ins Portfolio.
+Falls je: ein Hero-Objekt (Laptop) als isoliertes Experiment — nicht Roadmap.
+
+### 10.3 CTF-Ausbau über Objekte
+Wird mit R4 gefüllt: Sheet-Overlay + Laptop-Terminal + Hint-Token pro Objekt.

@@ -3,7 +3,9 @@
 // (rekursiv, flach) → public/images/.
 // Wer tauschen will: hier den Dateinamen ändern, `pnpm generate`, Build, fertig.
 // Die Demo-Persona liefert Platzhalter unter denselben Namen (example/data/images).
-export const IMG = {
+import photoManifest from './photo-manifest.json'
+
+export const STATIC_IMG = {
   // Lanyard-Badge: Porträt
   badge: 'me.png',
   // zerrissenes Papier-Patch (zwei Fotos, wie Referenz)
@@ -17,5 +19,13 @@ export const IMG = {
   // Angeln: getappter Foto-Streifen
   fishing: ['IMG-20211007-WA0006.jpg', 'IMG-20220529-WA0001.jpg', 'IMG-20230721-WA0007.jpg'],
 } as const
+
+/* Ingest-Assets (scripts/photos/ingest.mjs, §10) mergen sich hier ein: das
+   Manifest trägt die Dateinamen der Handy-Fotos, images.ts bleibt handgefasst
+   nur für die kuratierten Slots. */
+export const IMG: Record<string, string | readonly string[]> = {
+  ...STATIC_IMG,
+  ...(photoManifest as Record<string, string | readonly string[]>),
+}
 
 export const img = (name: string) => `/images/${name}`

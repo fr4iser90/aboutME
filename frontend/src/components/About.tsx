@@ -1,4 +1,4 @@
-import { IMG, img } from '@/lib/images'
+import { STATIC_IMG, img } from '@/lib/images'
 
 const DEFAULT_QUOTE = '„Ich baue nicht für demos. Ich baue, weil ich es selbst nutze.“'
 const DEFAULT_INTRO =
@@ -47,7 +47,7 @@ export default function About({
             </div>
             <div className="polaroid" data-lift="polaroid" role="button" tabIndex={0} aria-label="Polaroid abheben und vergrößern">
               <span className="tp-polaroid" aria-hidden="true" />
-              <img src={img(IMG.dogs[0])} alt="" />
+              <img src={img(STATIC_IMG.dogs[0])} alt="" />
               <div className="cap">jonny ♥</div>
             </div>
           </div>

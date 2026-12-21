@@ -57,6 +57,10 @@ async function main() {
     if (/\.png$/i.test(e.name)) {
       // Transparenz bleibt erhalten (Cutouts für die Collage)
       await base.resize({ width: 1400, height: 1400, fit: 'inside', withoutEnlargement: true }).png({ compressionLevel: 9, effort: 7 }).toFile(dest)
+    } else if (/\.webp$/i.test(e.name)) {
+      // WebP aus ingest.mjs: Alpha bleibt erhalten (Cutouts), opaque bleibt
+      // WebP — kein jpeg-Re-encode, sonst fließt Qualität verloren
+      await base.resize({ width: 1600, height: 1600, fit: 'inside', withoutEnlargement: true }).webp({ quality: 90 }).toFile(dest)
     } else {
       await base.resize({ width: 1600, height: 1600, fit: 'inside', withoutEnlargement: true }).jpeg({ quality: 80, mozjpeg: true }).toFile(dest)
     }

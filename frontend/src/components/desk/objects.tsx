@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import { IMG, img } from '@/lib/images'
+import { STATIC_IMG, img } from '@/lib/images'
 import { byId } from '@/lib/desk-scene'
 import type { DeskContent } from '@/lib/desk-content'
 
@@ -64,10 +64,10 @@ export function DeskObjectView({ id, content, preview }: Props) {
           aria-label="Works-Ordner öffnen"
         >
           <span className="works-under wu1">
-            <img src={img(IMG.patch[0])} alt="" />
+            <img src={img(STATIC_IMG.patch[0])} alt="" />
           </span>
           <span className="works-under wu2">
-            <img src={img(IMG.fishing[0])} alt="" />
+            <img src={img(STATIC_IMG.fishing[0])} alt="" />
           </span>
           <span className="works-top">
             <span className="works-k">selected works</span>
@@ -109,7 +109,7 @@ export function DeskObjectView({ id, content, preview }: Props) {
         >
           <span className="strap" aria-hidden="true" />
           <span className="badge-photo">
-            <img src={img(IMG.badge)} alt="" />
+            <img src={img(STATIC_IMG.badge)} alt="" />
           </span>
           <span className="badge-name">{user.handle || user.username}</span>
           <span className="badge-sub">{user.tagline}</span>
@@ -128,7 +128,7 @@ export function DeskObjectView({ id, content, preview }: Props) {
           aria-label="Foto-Strip abheben: Hunde"
         >
           <span className="washi w-strip" aria-hidden="true" />
-          {IMG.dogs.slice(0, 3).map((p, i) => (
+          {STATIC_IMG.dogs.slice(0, 3).map((p, i) => (
             <span key={p} className={`polaroid-mini pm${i}`}>
               <img src={img(p)} alt="" />
             </span>
@@ -246,7 +246,7 @@ export function DeskObjectView({ id, content, preview }: Props) {
     case 'cut1':
     case 'cut2':
     case 'cut3': {
-      const src = id === 'cut1' ? IMG.cutout1 : id === 'cut2' ? IMG.cutout2 : IMG.cutout3
+      const src = id === 'cut1' ? STATIC_IMG.cutout1 : id === 'cut2' ? STATIC_IMG.cutout2 : STATIC_IMG.cutout3
       return (
         <img
           className={`obj cutout c-${id}`}
