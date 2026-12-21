@@ -496,7 +496,12 @@ Ein professioneller Ablauf braucht eine einzige Quelle + messbare Regeln.
   (vinyl 65→73–78, archive 78→86–87, cut1 82→89–95, envelope 79→81–82), Tuck
   archive→envelope deklariert (Regel III misst gegen die untere Fläche),
   Laptop-Screen mit Phosphor-Glow + Caret; Gate 9/9.
-- **R4:** W2 Sheet-Overlay + Navigations-Mapping.
+- **R4:** W2 Sheet-Overlay + Navigations-Mapping — erledigt 21.12.: Klick auf die
+  sieben gemappten Objekte öffnet ein Papier-Dokument per FLIP aus der Objekt-Rect
+  (letter→About, notebook→Skills, archive→Archiv, tag→Kontakt, envelope→Journal,
+  works→Works, laptop→interaktives Terminal); ungemappte Objekte behalten den Lift.
+  CTF-Hints pro Objekt mit Fund-Stand im Terminal-Command `desk`; E2E-Test für
+  Öffnen/Esc, 10/10.
 - **R5:** W3 Non-Scroll-Range + Mobile-Paper-Workspace + Harness-Gate.
 
 ## 10. Foto-Pipeline, 3D-Deferenz, CTF-Ausbau (ab 21.12, Goal-Lauf)
@@ -525,4 +530,10 @@ brächte eine eigene Pipeline (Blender, GLB-Loading, Performance) ins Portfolio.
 Falls je: ein Hero-Objekt (Laptop) als isoliertes Experiment — nicht Roadmap.
 
 ### 10.3 CTF-Ausbau über Objekte
-Wird mit R4 gefüllt: Sheet-Overlay + Laptop-Terminal + Hint-Token pro Objekt.
+- `frontend/public/data/desk-hints.json`: pro Desk-Objekt ein Hint in User-Stimme —
+  keine Credentials, kein internen Jargon (Login bleibt .env-seitig).
+- Jede Sheet-Öffnung markiert den Hint als gefunden (`localStorage
+  desk-hints-found`); das Overlay zeigt den Hint im Fuß + Fund-Stand.
+- Terminal-Command `desk` (und Alias `desk-hints`) listet die Sammlung: gefundene
+  Hints im Volltext, andere als „··· noch nicht gefunden ···. Damit hängt das
+  CTF am Desk: Objekte sammeln, Terminal zählt.

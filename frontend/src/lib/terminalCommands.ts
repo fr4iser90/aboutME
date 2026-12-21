@@ -1,4 +1,5 @@
 import { executeCommand, hasCommand } from './commandRegistry'
+import deskHints from '../../public/data/desk-hints.json'
 
 export interface TerminalCommands {
   commands: { [key: string]: string }
@@ -51,6 +52,25 @@ export const processCommand = (
 ): string | Promise<string> | null => {
   const cmd = command.trim().toLowerCase()
   const originalCommand = command.trim()
+
+  // CTF-Ausbau (R4, §10.3): Hint-Sammlung vom Desk — jedes geöffnete
+  // Sheet-Overlay markiert seinen Objekt-Hint als gefunden
+  if (cmd === 'desk' || cmd === 'desk-hints') {
+    const hints = deskHints as Record<string, string>
+    let found: string[] = []
+    try {
+      const raw = JSON.parse(localStorage.getItem('desk-hints-found') ?? '[]')
+      if (Array.isArray(raw)) found = raw
+    } catch {
+      found = []
+    }
+    const lines = ['— desk hints —']
+    for (const [obj, text] of Object.entries(hints)) {
+      lines.push(found.includes(obj) ? `[${obj}] ${text}` : `[${obj}] ··· noch nicht gefunden ···`)
+    }
+    lines.push(`${found.length}/${Object.keys(hints).length} gefunden — Desk-Objekte öffnen, um Hinweise einzusammeln.`)
+    return lines.join('\n')
+  }
   
   console.log('processCommand called with:', { 
     cmd, 

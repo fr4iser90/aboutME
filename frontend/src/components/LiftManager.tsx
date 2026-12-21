@@ -3,6 +3,7 @@
 import { useEffect } from 'react'
 import gsap from 'gsap'
 import { MOTION_SPECS } from '@/lib/desk-scene'
+import { SHEET_TARGETS } from '@/lib/sheet-map'
 
 type Spec = {
   holders?: string
@@ -262,7 +263,15 @@ export default function LiftManager() {
       const target = e.target as HTMLElement
       if (target.closest('a, button')) return
       const t = target.closest?.('[data-lift]') as HTMLElement | null
-      if (t) open(t, t.dataset.lift!)
+      if (t) {
+        const id = t.dataset.lift!
+        if (SHEET_TARGETS[id]) {
+          // gemapptes Objekt: Sheet-Overlay statt Lift (R4, §10.3)
+          window.dispatchEvent(new CustomEvent('desk:sheet-open', { detail: { id, el: t } }))
+          return
+        }
+        open(t, id)
+      }
     }
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -273,7 +282,12 @@ export default function LiftManager() {
         const t = document.activeElement.closest?.('[data-lift]') as HTMLElement | null
         if (t) {
           e.preventDefault()
-          open(t, t.dataset.lift!)
+          const id = t.dataset.lift!
+          if (SHEET_TARGETS[id]) {
+            window.dispatchEvent(new CustomEvent('desk:sheet-open', { detail: { id, el: t } }))
+            return
+          }
+          open(t, id)
         }
       }
     }

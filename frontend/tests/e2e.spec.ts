@@ -93,6 +93,16 @@ test('desk-sheet: Dev-Route hinter Env-Flag — 404 ohne ENABLE_DESK_SHEET', asy
   expect(res?.status()).toBe(404)
 })
 
+test('sheet-overlay: mappedes Objekt öffnet Dialog, Esc schließt', async ({ page }) => {
+  await page.goto('/')
+  await page.locator('[data-lift="letter"]').click()
+  const dialog = page.getByRole('dialog')
+  await expect(dialog).toBeVisible()
+  await expect(dialog).toContainText('Über mich')
+  await page.keyboard.press('Escape')
+  await expect(dialog).toBeHidden()
+})
+
 test('about + journal: MDX aus content/ gerendert', async ({ page }) => {
   await page.goto('/about')
   await expect(page.locator('.mdx')).toContainText(aboutProbe)

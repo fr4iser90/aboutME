@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { Inter, Fraunces, JetBrains_Mono, Caveat } from 'next/font/google'
 import userJson from '../../public/data/user.json'
 import LiftManager from '../components/LiftManager'
+import SheetLayer from '../components/desk/SheetLayer'
 import './globals.css'
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
@@ -21,6 +22,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className={`${inter.variable} ${fraunces.variable} ${jetbrains.variable} ${caveat.variable}`}>
         {children}
         <LiftManager />
+        <SheetLayer />
       </body>
     </html>
   )

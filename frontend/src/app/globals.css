@@ -2148,6 +2148,40 @@ a.arch-row:hover { background: rgba(23, 21, 18, 0.05); }
 .ds-spec-table th, .ds-spec-table td { border: 1px solid var(--line-ink); padding: 4px 8px; text-align: left; white-space: nowrap; }
 .ds-spec-table th { text-transform: uppercase; letter-spacing: 0.1em; color: var(--mut); }
 
+/* ---------------- Sheet-Overlay (R4, §9.4/§10.3): Papier-Dokument per FLIP ---------------- */
+.sheet-wrap { position: fixed; inset: 0; z-index: 96; display: grid; place-items: center; }
+.sheet-backdrop { position: absolute; inset: 0; background: rgba(23, 21, 18, 0.45); }
+.sheet-paper {
+  position: relative; width: min(920px, 90vw); max-height: 82vh; overflow: auto;
+  background: var(--paper); border: 1px solid var(--line-ink); border-radius: 4px;
+  box-shadow: 0 24px 60px rgba(23, 21, 18, 0.4); padding: 28px 32px 20px;
+}
+.sheet-close {
+  position: absolute; top: 8px; right: 10px; border: 0; background: none; cursor: pointer;
+  font-family: var(--f-mono), monospace; font-size: 20px; line-height: 1; color: var(--mut);
+}
+.sheet-close:hover { color: var(--ink, #23201b); }
+.sheet-body { font-size: 14px; line-height: 1.65; }
+.sheet-body h2 { font-family: var(--f-mono), monospace; font-size: 15px; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 12px; }
+.sheet-body h3 { font-family: var(--f-mono), monospace; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mut); margin: 14px 0 4px; }
+.sheet-body p { margin: 6px 0; }
+.sheet-row {
+  display: flex; justify-content: space-between; gap: 16px;
+  border-bottom: 1px dashed var(--line-ink); padding: 6px 0;
+  font-family: var(--f-mono), monospace; font-size: 12px;
+}
+.sheet-row a { color: inherit; text-decoration: underline; text-decoration-color: var(--acc); }
+.sheet-li { margin: 2px 0; padding-left: 18px; text-indent: -18px; }
+.sheet-hint {
+  margin-top: 18px; padding-top: 10px; border-top: 1px dashed var(--line-ink);
+  font-family: var(--f-hand), cursive; font-size: 13px; color: var(--mut);
+}
+.sheet-hint span { display: block; }
+.sheet-found { margin-top: 4px; font-family: var(--f-mono), monospace; font-size: 11px; letter-spacing: 0.08em; }
+/* Terminal im Laptop-Overlay: aus dem Fixed-Window in das Papier-Dokument
+   eingebettet — Höhe gibt die Output-Area, nicht der Viewport */
+.sheet-paper .terminal { position: static; height: min(56vh, 480px); border-radius: 6px; box-shadow: 0 10px 30px rgba(23, 21, 18, 0.35); }
+
 /* ---------------- Mobile: eigene Komposition, kein Desktop-Stapel ----------------
    Leichte Kippwinkel + seitliche Versätze halten die Collage-Identität,
    die Überlapp-Margins geben den Schichten-Traum ohne Kollisionen. */
