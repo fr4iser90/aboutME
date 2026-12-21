@@ -502,7 +502,20 @@ Ein professioneller Ablauf braucht eine einzige Quelle + messbare Regeln.
   works→Works, laptop→interaktives Terminal); ungemappte Objekte behalten den Lift.
   CTF-Hints pro Objekt mit Fund-Stand im Terminal-Command `desk`; E2E-Test für
   Öffnen/Esc, 10/10.
-- **R5:** W3 Non-Scroll-Range + Mobile-Paper-Workspace + Harness-Gate.
+- **R5:** W3 Non-Scroll-Range + Mobile-Paper-Workspace + Harness-Gate — erledigt
+  21.12.: Viewport-Range als zwei echte Layouts ehrlich gehalten (§7.1.2) —
+  Non-Scroll-Desk nur ab ≥1280×720 (die Media-Query sichert jetzt auch die Höhe,
+  vorher lief ein 1280×600-Fenster in einen beschnittenen 100dvh-Desk); darunter
+  entfaltet sich die Paper-Workspace als eigenständige vertikale Komposition
+  (Tape-Label, Staffeln, Cutouts als Sticker mit Kanten-Tuck). Die R1-Reste Mobile
+  sind behoben, Ursache gemessen: die Sektions-Padding von `.works` (110/120 px)
+  leakte in das Desk-Objekt und blähte die gestapelte Box auf („Stack-Lücken"),
+  das Gummiband verdeckte den Label-Anfang („Nota-Band"), der Badge-Gurt hing als
+  freischwebender Tab über dem Badge. Neues Gate `tests/desk-range.spec.ts`:
+  Non-Scroll-Range auf 4 Viewports (Desk füllt exakt einen Viewport, Edge-Überstand
+  ≤24 px für rotierte BBoxen), ehrlicher Fallback 1280×600/1024×768 (statische
+  Stage, Seite scrollt), Mobile-Probe 390×844 (Rhythmus ≤40 px-Lücken, Padding-Leak
+  weg, Label hinter dem Band, Label-Floor ≥11 px); E2E 17/17.
 
 ## 10. Foto-Pipeline, 3D-Deferenz, CTF-Ausbau (ab 21.12, Goal-Lauf)
 

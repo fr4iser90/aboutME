@@ -162,7 +162,10 @@ section { position: relative; z-index: 1; }
 }
 
 /* ---------------- Works (Dunkel, Plates mit Farbfeldern) ---------------- */
-.works { padding: 110px 0 120px; }
+/* section.works: die Sektion unter dem Desk — die Desk-Objekte tragen die
+   Klasse .works auch (Material), die Sektions-Padding-Leak war die Mobile-
+   „Stack-Lücke" (R5 gemessen: 110/120 px inside der Objekt-Box) */
+section.works { padding: 110px 0 120px; }
 .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; margin-bottom: 54px; }
 .sec-head .t { font-size: clamp(38px, 5.5vw, 72px); }
 .sec-head .n { font-family: var(--f-mono), monospace; font-size: 12px; color: var(--acc); letter-spacing: 0.2em; }
@@ -1738,8 +1741,9 @@ body::before { opacity: 0.03; }
 
 /* ---------------- Desk-Hero (V5 "One Desk") ----------------
    Zielbild + Positionen: DESIGN-CONCEPT.md §8.2. Die Stage ist auf Desktop
-   (≥1280×720) eine flächige Komposition in % der Viewport-Fläche; W3 macht
-   daraus den Non-Scroll-Viewport, W1 bleibt Teil der Scroll-Seite. */
+   (≥1280×720) eine flächige Komposition in % der Viewport-Fläche und füllt
+   exakt einen Viewport (Non-Scroll-Range, R5); darunter läuft die
+   Paper-Workspace-Komposition (Media-Query unten am File-Ende). */
 .collage.desk { position: relative; height: 100dvh; min-height: 640px; padding: 0; overflow: hidden; }
 .desk-stage { position: absolute; inset: 0; }
 .desk-stage .obj { position: absolute; transition: translate 0.25s ease; transform: rotate(var(--rot, 0deg)); }
@@ -2182,33 +2186,56 @@ a.arch-row:hover { background: rgba(23, 21, 18, 0.05); }
    eingebettet — Höhe gibt die Output-Area, nicht der Viewport */
 .sheet-paper .terminal { position: static; height: min(56vh, 480px); border-radius: 6px; box-shadow: 0 10px 30px rgba(23, 21, 18, 0.35); }
 
-/* ---------------- Mobile: eigene Komposition, kein Desktop-Stapel ----------------
-   Leichte Kippwinkel + seitliche Versätze halten die Collage-Identität,
-   die Überlapp-Margins geben den Schichten-Traum ohne Kollisionen. */
-@media (max-width: 1279px) {
-  /* V5/W1: provisorischer Fallback — die eigenständige vertikale
-     Paper-Workspace-Komposition folgt in W3 */
-  .collage.desk { height: auto; min-height: 0; overflow: visible; padding: 90px 0 40px; }
-  .desk-stage { position: static; display: flex; flex-direction: column; align-items: center; gap: 34px; }
+/* ---------------- Paper-Workspace (R5, §8.4/§8.5-W3) ----------------
+   Unterhalb der Non-Scroll-Range (Breite <1280 ODER Höhe <720, §7.1.2/§8.3)
+   entfaltet der Desk eine eigenständige vertikale Komposition — kein
+   Desktop-Stapel, keine skalierende Canvas: Paper-Rhythmus mit seitlichen
+   Versätzen, Cutouts als Sticker, die in die Kante darüber greifen. */
+@media (max-width: 1279px), (max-height: 719px) {
+  .collage.desk { height: auto; min-height: 0; overflow: visible; padding: 86px 0 56px; }
+  .desk-stage { position: static; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+  /* Tape-Label: benennt die Komposition, wie ein Zettel am Tischrand */
+  .desk-stage::before {
+    content: 'paper workspace · der tisch, ausgebreitet';
+    font-family: var(--f-mono), monospace; font-size: 10px; letter-spacing: 0.22em;
+    text-transform: uppercase; color: var(--mut); background: rgba(222, 196, 140, 0.55);
+    padding: 5px 12px; transform: rotate(-1.2deg); margin-bottom: 8px;
+  }
   /* !important gegen die Inline-Geometrie aus desk-scene.ts */
   .desk-stage .obj { position: relative !important; left: auto !important; top: auto !important; width: min(460px, 92%) !important; height: auto !important; min-height: 0 !important; }
   .desk-stage .obj:hover { translate: none; }
   .d-ring, .d-pencil, .d-taperoll, .d-clips, .d-napkin { display: none; }
-  .desk-stage .c-laptop { height: 200px !important; }
-  .desk-stage .c-envelope { height: 140px !important; }
+  /* Staffeln — kuratierter Rhythmus statt neutraler Stapel */
+  .c-letter { align-self: flex-start; margin-left: 4%; }
+  .c-works { align-self: flex-end; margin-right: 3%; }
+  .c-badge { width: min(220px, 60%) !important; align-self: center; }
+  /* Lanyard-Gurt nur als Kante über dem Badge — im Stapel war die volle
+     46 px ein freischwebender Tab */
+  .badge-lanyard .strap { top: -12px; height: 20px; }
+  .c-strip { align-self: flex-start; margin-left: 6%; }
+  .c-vinyl { align-self: flex-end; margin-right: 5%; }
+  .c-tag { align-self: flex-end; margin-right: 8%; width: min(300px, 70%) !important; }
+  .d-motto { align-self: center; width: min(300px, 70%) !important; }
+  /* Cutouts greifen als Sticker in die Kante des Objekts darüber */
+  .c-cut1 { align-self: flex-start; margin: -34px 0 0 10%; }
+  .c-cut2 { align-self: flex-end; margin: -26px 8% 0 0; }
+  .c-cut3 { align-self: flex-start; margin: -30px 0 0 22%; }
   .desk-stage .cutout { width: min(220px, 55%) !important; }
+  .desk-stage .c-laptop { height: 200px !important; }
+  .desk-stage .c-envelope { height: 150px !important; }
   .letter { padding: 20px; }
   .works-under { display: none; }
   .works-top { position: relative; inset: auto; padding: 20px; }
-  .notebook { padding: 26px 20px 40px; min-height: 220px; }
-  .nb-label { position: static; display: inline-block; }
+  /* Gummiband bleibt links sichtbar, der Text startet hinter ihm
+     (war „Nota-Band über Label-Anfang") */
+  .notebook { padding: 26px 20px 40px 64px; }
+  .nb-label { position: static; display: inline-block; font-size: 12px; }
   .nb-hand { position: static; display: block; margin-top: 10px; }
-  .folder { padding: 26px 20px; min-height: 160px; }
-  .folder-label { position: static; display: inline-block; }
+  .folder { padding: 26px 20px; }
+  .folder-label { position: static; display: inline-block; font-size: 12px; }
   .folder-sub { position: static; display: block; margin-top: 8px; }
   .strip-cap { position: static; display: block; margin-top: 6px; }
   .photostrip { padding: 10px 10px 14px; }
   .laptop .monoline, .tag-hand, .tag-mail { font-size: 12px; }
-  .c-badge { width: 200px; }
   .arch-cat { padding: 8px 0; }
 }
