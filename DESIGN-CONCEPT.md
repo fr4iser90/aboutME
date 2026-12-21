@@ -546,6 +546,18 @@ Ein professioneller Ablauf braucht eine einzige Quelle + messbare Regeln.
   leakte als Seitentext → `{/* */}`. Gate grün (strip/laptop i=100 auf allen vier
   Viewports), Objekt-Shot dpr 2, Desktop und Mobile reviewt — auf Mobile letterboxt
   das Foto nicht mehr (`height: auto` in der Paper-Workspace).
+- **R8:** Mappen als echte Register-Mappe (User-Wunsch „die Mappen etc. real
+  machen, wie echte Mappe") — erledigt: die flache Kraft-Karte wird zum
+  Schichten-Bau: Rückwand mit Reiter, Papierekke zwischen Rückwand und Front,
+  Front-Deckel mit Licht oben / Schatten unten + Abnützungs-Hairlines, und ein
+  Bügelclip mit Drahtschleifen statt des gezeichneten Ovals. Erster Lauf deckte
+  ein Platzierungs-Problem auf: bei top 43 lag die Mappen-Kante (Reiter,
+  Papierekke, Clip) unter der Notebook-Unterkante (44), die gesamte Struktur war
+  verdeckt → Mappe auf top 47 gezogen, `notebook` aus der Tuck-Deklaration
+  entfernt (das Motto verdeckt weiter unten rechts). Gate grün (archive i=99.7),
+  Objekt-Shot dpr 2 + Desktop reviewt. Keine externen Assets nötig — falls je
+  eine Foto-Version gewünscht ist, schlägt das Fotografieren einer echten
+  Mappe einen Stock-Download.
 
 ## 10. Foto-Pipeline, 3D-Deferenz, CTF-Ausbau (ab 21.12, Goal-Lauf)
 

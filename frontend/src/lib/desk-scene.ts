@@ -86,10 +86,13 @@ export const SCENE: DeskObject[] = [
   {
     id: 'archive',
     role: 'h2',
-    geom: { left: 71, top: 43, width: 22, height: 22, rot: 2.5, z: 29 },
-    motion: { holders: '.c-archive .clip', under: '.c-notebook', weight: 0.7, ease: 'power3.out' },
+    /* R8: top 47 statt 43 — bei 43 lag die Mappen-Kante (Reiter, Papierekke,
+       Clip) unter der Notebook-Unterkante (44) und die ganze Struktur war
+       verdeckt; 47 hält die Kante frei. Motto bleibt der Verdecker unten rechts. */
+    geom: { left: 71, top: 47, width: 22, height: 22, rot: 2.5, z: 29 },
+    motion: { holders: '.c-archive .clip', weight: 0.7, ease: 'power3.out' },
     identity: '.folder-label, .folder-sub',
-    tucks: ['notebook', 'motto'],
+    tucks: ['motto'],
   },
   {
     id: 'tag',

@@ -172,6 +172,12 @@ export function DeskObjectView({ id, content, preview }: Props) {
           tabIndex={0}
           aria-label="Archivmappe öffnen"
         >
+          {/* R8: echte Mappen-Struktur — Rückwand mit Reiter, Papierekke und
+              Front-Deckel als Schichten; der Clip greift über die Kante */}
+          <span className="fl-back" aria-hidden="true" />
+          <span className="fl-tab" aria-hidden="true" />
+          <span className="fl-papers" aria-hidden="true" />
+          <span className="fl-front" aria-hidden="true" />
           <span className="clip" aria-hidden="true" />
           <span className="folder-label">archiv</span>
           <span className="folder-sub">
