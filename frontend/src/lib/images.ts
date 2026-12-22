@@ -18,6 +18,10 @@ export const STATIC_IMG = {
   dogs: ['20170718_105121.jpg', '20260405_075216.jpg', '20260508_131128.jpg', '20260510_195727.jpg'],
   // Angeln: getappter Foto-Streifen
   fishing: ['IMG-20211007-WA0006.jpg', 'IMG-20220529-WA0001.jpg', 'IMG-20230721-WA0007.jpg'],
+  // Desk-Props (R12): KI-generierte Foto-Cutouts, Quelle content/data/desk/
+  deskMappe: 'gen-mappe-cutout.png',
+  deskNotebook: 'gen-notizbuch-cutout.png',
+  deskRing: 'gen-kaffeerand-cutout.png',
 } as const
 
 /* Ingest-Assets (scripts/photos/ingest.mjs, §10) mergen sich hier ein: das

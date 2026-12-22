@@ -91,7 +91,12 @@ export function DeskObjectView({ id, content, preview }: Props) {
           tabIndex={0}
           aria-label="Notizbuch öffnen: Skills"
         >
-          <span className="nb-band" aria-hidden="true" />
+          <img
+            className="notebook-photo"
+            src={img(STATIC_IMG.deskNotebook)}
+            alt=""
+            draggable={false}
+          />
           <span className="nb-label">skills · notizbuch</span>
           <span className="nb-hand hand">aus echten projekten abgeleitet</span>
         </div>
@@ -173,13 +178,14 @@ export function DeskObjectView({ id, content, preview }: Props) {
           tabIndex={0}
           aria-label="Archivmappe öffnen"
         >
-          {/* R8: echte Mappen-Struktur — Rückwand mit Reiter, Papierekke und
-              Front-Deckel als Schichten; der Clip greift über die Kante */}
-          <span className="fl-back" aria-hidden="true" />
-          <span className="fl-tab" aria-hidden="true" />
-          <span className="fl-papers" aria-hidden="true" />
-          <span className="fl-front" aria-hidden="true" />
-          <span className="clip" aria-hidden="true" />
+          {/* R12: Mappen-Struktur als Foto-Cutout — Bügelclip und Reiter liegen
+              im Bild; Label/Sub bleiben HTML-Overlay für Klick + Accessibility */}
+          <img
+            className="folder-photo"
+            src={img(STATIC_IMG.deskMappe)}
+            alt=""
+            draggable={false}
+          />
           <span className="folder-label">archiv</span>
           <span className="folder-sub">
             {user.publicRepos} repos · seit 2019
@@ -278,7 +284,17 @@ export function DeskObjectView({ id, content, preview }: Props) {
 
     /* Deko — bewusst nicht interaktiv, benutzt-Spuren des Tisches */
     case 'ring':
-      return <span className="obj d-ring" style={pos(id)} data-obj={id} aria-hidden="true" />
+      return (
+        <img
+          className="obj ring-photo"
+          style={pos(id)}
+          src={img(STATIC_IMG.deskRing)}
+          alt=""
+          draggable={false}
+          data-obj={id}
+          aria-hidden="true"
+        />
+      )
     case 'pencil':
       return <span className="obj d-pencil" style={pos(id)} data-obj={id} aria-hidden="true" />
     case 'taperoll':

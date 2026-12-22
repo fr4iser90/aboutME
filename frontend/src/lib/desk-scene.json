@@ -27,7 +27,7 @@
     {
       "id": "notebook",
       "role": "h1",
-      "real": { "w": 14.8, "h": 21, "note": "A5-Sketchbook mit Elastikband" },
+      "real": { "w": 24, "h": 19.2, "note": "Sketchbook schräg; Buchblock + Elastikband liegen im Foto-Cutout" },
       "fit": "physical",
       "scale": 1,
       "layout": { "left": 70, "top": 10, "rot": 1.5, "z": 30 },
@@ -69,13 +69,13 @@
     {
       "id": "archive",
       "role": "h2",
-      "real": { "w": 32, "h": 24, "note": "Registermappe quer, Bügelclip" },
+      "real": { "w": 32, "h": 31, "note": "Registermappe schräg von oben; Bügelclip + Reiter liegen im Foto-Cutout" },
       "fit": "physical",
       "scale": 1,
       "layout": { "left": 71, "top": 47, "rot": 2.5, "z": 29 },
-      "motion": { "holders": ".c-archive .clip", "weight": 0.7, "ease": "power3.out" },
+      "motion": { "weight": 0.7, "ease": "power3.out" },
       "identity": ".folder-label, .folder-sub",
-      "tucks": ["motto"]
+      "tucks": ["motto", "tag"]
     },
     {
       "id": "tag",
@@ -142,7 +142,7 @@
     {
       "id": "ring",
       "role": "deco",
-      "real": { "w": 9, "h": 9, "note": "Kaffeering" },
+      "real": { "w": 9, "h": 8.67, "note": "Kaffeefleck; teildurchlässiges Alpha im Foto-Cutout" },
       "fit": "physical",
       "scale": 1,
       "layout": { "left": 66, "top": 28, "z": 12 },

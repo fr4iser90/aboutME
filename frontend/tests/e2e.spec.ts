@@ -50,9 +50,11 @@ test('Element-Budget: jedes Objekt ≤ 2x, keine Marquees, Polaroids nur als ein
   await expect(page.locator('.rack')).toHaveCount(1)
   await expect(page.locator('.badge-lanyard')).toHaveCount(1)
   await expect(page.locator('.d-motto')).toHaveCount(1)
-  // Halter-Trinität: zwei washis + ein paperclip auf dem Desk, jedes ein Unikat
+  // Halter-Trinität: zwei washis als HTML-Halter; der Bügelclip lebt seit R12
+  // im Foto-Cutout der Mappe, das Gummiband im Foto des Sketchbooks
   await expect(page.locator('.washi')).toHaveCount(2)
-  await expect(page.locator('.clip')).toHaveCount(1)
+  await expect(page.locator('.folder-photo')).toHaveCount(1)
+  await expect(page.locator('.notebook-photo')).toHaveCount(1)
   // V5.1: drei Hunde-Cutouts (je ein Unikat-Bild, keine Wiederholung)
   await expect(page.locator('.cutout')).toHaveCount(3)
 })
