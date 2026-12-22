@@ -113,15 +113,11 @@ test('paper-workspace @390×844: Rhythmus, Padding-Leak, Label-Floor', async ({ 
     const works = document.querySelector('.c-works') as HTMLElement
     const worksKids = [...works.children].filter((el) => getComputedStyle(el).display !== 'none')
     const firstKid = worksKids[0]?.getBoundingClientRect()
-    const label = document.querySelector('.nb-label') as HTMLElement
-    const folderLabel = document.querySelector('.folder-label') as HTMLElement
     const caption = getComputedStyle(document.querySelector('.desk-stage') as HTMLElement, '::before').content
     return {
       gaps,
       worksPadTop: getComputedStyle(works).paddingTop,
       firstKidOffset: firstKid ? Math.round(firstKid.top - works.getBoundingClientRect().top) : -1,
-      labelSize: parseFloat(getComputedStyle(label).fontSize),
-      folderLabelSize: parseFloat(getComputedStyle(folderLabel).fontSize),
       caption: caption !== 'none' && caption !== '',
     }
   })
@@ -130,9 +126,8 @@ test('paper-workspace @390×844: Rhythmus, Padding-Leak, Label-Floor', async ({ 
   expect(m.gaps.filter((g) => g > 40), `Stack-Lücken: ${m.gaps.filter((g) => g > 40).join(',')}`).toEqual([])
   // Sektions-Padding-Leak ist weg: Karte sitzt an der Box-Oberkante
   expect(m.firstKidOffset, 'Works-Karte nicht an der Box-Oberkante').toBeLessThanOrEqual(2)
-  // R12: das Gummiband liegt im Foto-Cutout — „Band verdeckt Label" kann
-  // strukturell nicht mehr passieren; Label-Floor (a11y) bleibt relevant
-  expect(m.labelSize, 'Label-Schrift zu klein').toBeGreaterThanOrEqual(11)
-  expect(m.folderLabelSize).toBeGreaterThanOrEqual(11)
+  // R13: die Text-Labels auf den Foto-Cutouts sind entfernt (Owner setzt sie
+  // professionell neu); a11y läuft über das aria-label der Container, einen
+  // Label-Floor gibt es strukturell nicht mehr
   expect(m.caption, 'Paper-Workspace-Label fehlt').toBe(true)
 })

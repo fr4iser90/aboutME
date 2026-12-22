@@ -97,8 +97,6 @@ export function DeskObjectView({ id, content, preview }: Props) {
             alt=""
             draggable={false}
           />
-          <span className="nb-label">skills · notizbuch</span>
-          <span className="nb-hand hand">aus echten projekten abgeleitet</span>
         </div>
       )
 
@@ -179,17 +177,15 @@ export function DeskObjectView({ id, content, preview }: Props) {
           aria-label="Archivmappe öffnen"
         >
           {/* R12: Mappen-Struktur als Foto-Cutout — Bügelclip und Reiter liegen
-              im Bild; Label/Sub bleiben HTML-Overlay für Klick + Accessibility */}
+              im Bild. R13: Text-Overlay entfernt (auf fotorealistischem Bild
+              wirkt HTML-Schrift zu perfekt); Owner setzt sie professionell neu.
+              Klick + a11y laufen über Container-aria-label. */}
           <img
             className="folder-photo"
             src={img(STATIC_IMG.deskMappe)}
             alt=""
             draggable={false}
           />
-          <span className="folder-label">archiv</span>
-          <span className="folder-sub">
-            {user.publicRepos} repos · seit 2019
-          </span>
         </div>
       )
 

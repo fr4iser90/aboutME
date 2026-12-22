@@ -27,12 +27,11 @@
     {
       "id": "notebook",
       "role": "h1",
-      "real": { "w": 24, "h": 19.2, "note": "Sketchbook schräg; Buchblock + Elastikband liegen im Foto-Cutout" },
+      "real": { "w": 24, "h": 19.2, "note": "Sketchbook schräg; Buchblock + Elastikband liegen im Foto-Cutout; Text-Label entfernt (R13, Owner professionalisiert nach)" },
       "fit": "physical",
       "scale": 1,
       "layout": { "left": 70, "top": 10, "rot": 1.5, "z": 30 },
-      "motion": { "weight": 0.9, "ease": "power3.out" },
-      "identity": ".nb-label"
+      "motion": { "weight": 0.9, "ease": "power3.out" }
     },
     {
       "id": "badge",
@@ -69,12 +68,11 @@
     {
       "id": "archive",
       "role": "h2",
-      "real": { "w": 32, "h": 31, "note": "Registermappe schräg von oben; Bügelclip + Reiter liegen im Foto-Cutout" },
+      "real": { "w": 32, "h": 31, "note": "Registermappe schräg von oben; Bügelclip + Reiter liegen im Foto-Cutout; Text-Label entfernt (R13, Owner professionalisiert nach)" },
       "fit": "physical",
       "scale": 1,
       "layout": { "left": 71, "top": 47, "rot": 2.5, "z": 29 },
       "motion": { "weight": 0.7, "ease": "power3.out" },
-      "identity": ".folder-label, .folder-sub",
       "tucks": ["motto", "tag"]
     },
     {
