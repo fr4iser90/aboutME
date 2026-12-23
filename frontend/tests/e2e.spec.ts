@@ -96,6 +96,28 @@ test('desk-sheet: Dev-Route hinter Env-Flag — 404 ohne ENABLE_DESK_SHEET', asy
   expect(res?.status()).toBe(404)
 })
 
+test('notebook-open: Blockkante sitzt am Scharnier (keine Spalt-naht)', async ({ page }) => {
+  await page.goto('/')
+  await page.waitForSelector('.c-notebook')
+  // Referenz im Ruhezustand: der untransformierte Deckel-Box-Linkskante ist die
+  // Scharnier-Linie. Die projizierte Box des gedrehten Deckels ist als Referenz
+  // zu verrauscht (Perspektive), die Ruhe-Box nicht.
+  const rest = await page.locator('.c-notebook .nb-front').boundingBox()
+  if (!rest) throw new Error('Deckel fehlt')
+  await page.locator('.c-notebook').click()
+  // Offener Zustand: die Blockkante (links) muss auf der Scharnier-Linie
+  // aufliegen und dieselbe Breite wie der Deckel haben, sonst zeigt der Tisch
+  // durch den Spalt zwischen Deckel und Block ("aufgebrochener Rücken").
+  await page.waitForTimeout(1200)
+  const block = await page.locator('.c-notebook .nb-interior img').boundingBox()
+  if (!block) throw new Error('Block fehlt')
+  // Bug-Geometrie (Block breiter als Deckel, zentriert): Naht ~4–6 px und
+  // Breiten-Diff ~8–11 px → die engen Toleranzen unten machen genau das rot.
+  expect(Math.abs(block.x - rest.x)).toBeLessThanOrEqual(3)
+  expect(Math.abs(block.width - rest.width)).toBeLessThanOrEqual(4)
+  await page.keyboard.press('Escape')
+})
+
 test('sheet-overlay: mappedes Objekt öffnet Dialog, Esc schließt', async ({ page }) => {
   await page.goto('/')
   await page.locator('[data-lift="letter"]').click()

@@ -43,8 +43,10 @@ nachgezogen wird.
 
 ## 4. Wie die Notizbuch-Öffnung physikalisch arbeitet
 
-- **Ruhe:** nur der Deckel sichtbar (z2). Der Block (z1, 84 % Höhe) sitzt komplett
-  hinter der Deckel-Silhouette und verborgen dahinter.
+- **Ruhe:** nur der Deckel sichtbar (z2). Der Block (z1, 79 % Höhe = exakt die
+  Deckel-Breite bei Cutout-Aspekt 0.908) sitzt komplett hinter der Deckel-
+  Silhouette — zentriert sitzen Links- und Rechtskante bündig, im Offenzustand
+  liegt die Blockkante auf der Scharnier-Linie.
 - **Klick:** der Flip-Wrapper (`.nb-flip`) schwingt um die Buchrücken-Kante
   (`transform-origin: left center`, `rotateY` bis −178°). Vorderseite = Deckel-
   Foto, Rückseite = Deckel-Innenseite; `backface-visibility: hidden` sorgt dafür,

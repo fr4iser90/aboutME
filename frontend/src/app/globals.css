@@ -1927,9 +1927,12 @@ body::before { opacity: 0.03; }
    den Block); keine Crossfade-Ebenen, nur das Scharnier bewegt sich. */
 .c-notebook .nb-interior { opacity: 1; transition: none; }
 .c-notebook .nb-interior img {
-  /* Block sitzt komplett hinter der Deckel-Silhouette (Deckel steht über),
-     im geöffneten Zustand etwas kleiner als die Deckel-Fläche */
-  height: 84%;
+  /* Breite = Breite der Deckel-Fläche (0.802/0.90 ≈ 79 % Höhe des Blocks bei
+     Cutout-Aspekt 0.908): zentriert sitzen dann Links- und Rechtskante von
+     Deckel und Block bündig — im Ruhezustand verborgen hinter dem Deckel, im
+     Offenzustand bündig am Scharnier (keine Spalt-naht zwischen Deckelkante
+     und Blockkante). Gate: e2e „Blockkante sitzt am Scharnier". */
+  height: 79%;
   filter: drop-shadow(0 10px 20px rgba(23, 21, 18, 0.30));
 }
 .c-notebook .nb-cover { opacity: 1; transition: none; }
