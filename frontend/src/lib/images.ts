@@ -20,12 +20,15 @@ export const STATIC_IMG = {
   fishing: ['IMG-20211007-WA0006.jpg', 'IMG-20220529-WA0001.jpg', 'IMG-20230721-WA0007.jpg'],
   // Desk-Props (R12): KI-generierte Foto-Cutouts, Quelle content/data/desk/
   deskMappe: 'gen-mappe-cutout.png',
-  deskNotebook: 'gen-notizbuch-cutout.png',
   deskRing: 'gen-kaffeerand-cutout.png',
-  // R15 — Öff-Assets (Draufsicht): flacher Deckel +innere Seite für die
-  // Scharnier-Animation (Kurz-Öffner → Panel). Getrimmt auf die Buchrücken-Kante.
+  // R16 — Notizbuch (Draufsicht): EIN konsistentes Design für Ruhe- und
+  // Öff-Zustand — der Deckel ist gleichzeitig Ruhe-Ebene und Scharnier-Ebene,
+  // der Block liegt verdeckt dahinter. Getrimmt auf die Buchrücken-Kante.
   deskNotebookCover: 'gen-notizbuch-cover-cutout.png',
   deskNotebookInner: 'gen-notizbuch-inner-cutout.png',
+  // Innenseite des Deckels (Flip-Rückseite beim Aufschwingen)
+  deskNotebookInnerCover: 'gen-notizbuch-innenseite-cutout.png',
+  // R15 — Mappe-Öff-Assets (Draufsicht), folgen mit demselben Muster wie R16
   deskMappeCover: 'gen-mappe-cover-cutout.png',
   deskMappeInner: 'gen-mappe-inner-cutout.png',
 } as const

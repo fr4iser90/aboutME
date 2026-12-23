@@ -54,7 +54,8 @@ test('Element-Budget: jedes Objekt ≤ 2x, keine Marquees, Polaroids nur als ein
   // im Foto-Cutout der Mappe, das Gummiband im Foto des Sketchbooks
   await expect(page.locator('.washi')).toHaveCount(2)
   await expect(page.locator('.folder-photo')).toHaveCount(1)
-  await expect(page.locator('.notebook-photo')).toHaveCount(1)
+  // R16: Notizbuch-Ruhezustand = Draufsicht-Deckel (Flip-Vorderseite)
+  await expect(page.locator('.c-notebook .nb-front')).toHaveCount(1)
   // V5.1: drei Hunde-Cutouts (je ein Unikat-Bild, keine Wiederholung)
   await expect(page.locator('.cutout')).toHaveCount(3)
 })

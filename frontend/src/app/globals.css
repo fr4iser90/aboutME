@@ -1869,20 +1869,24 @@ body::before { opacity: 0.03; }
    Klick + a11y laufen über das aria-label des Containers. */
 .c-archive, .c-notebook { background: none; box-shadow: none; border: 0; border-radius: 0; padding: 0; }
 .c-notebook::before { display: none; }
-.folder-photo, .notebook-photo {
+.folder-photo {
   position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: contain;
   filter: drop-shadow(0 12px 24px rgba(23, 21, 18, 0.28));
   transition: opacity 0.3s ease;
 }
 .ring-photo { object-fit: contain; filter: drop-shadow(0 2px 4px rgba(23, 21, 18, 0.18)); }
 
-/* R15 — Scharnier-Öffnung Notizbuch & Mappe (Kurz-Öffner → Panel).
-   Ruhezustand: schräges Foto-Cutout (.notebook-photo/.folder-photo, z-index:-1).
-   Beim Öffnen (is-open): Foto blendet aus, der flache Draufsicht-Deckel blendet
-   ein (Kippen in Draufsicht) und schwingt dann links am Buchrücken auf (rotateY,
-   transform-origin links) — die innere Seite (z1) liegt darunter und wird
-   freigelegt. perspective sitzt auf .nb-cover, damit dem Deckel-rotateY Tiefe
-   underliegt. Closing nutzt die Basis-Übergänge (ohne Delay) → fährt flott ein. */
+/* Scharnier-Öffnung (Kurz-Öffner → Panel).
+   R16 Notizbuch: Draufsicht-Ruhezustand auf EINEM konsistenten Design — der
+   flache Deckel (z2) ist gleichzeitig Ruhe-Ebene und schwingt beim Öffnen
+   links am Buchrücken auf (rotateY, transform-origin links); dieselbe Bild-
+   datei in jeder Phase, daher ändert sich kein Detail während der Animation.
+   Der Block (z1) liegt verdeckt dahinter (leicht schmaler als der Deckel,
+   bündig am Buchrücken) und wird freigelegt. perspective sitzt auf .nb-cover,
+   damit dem Deckel-rotateY Tiefe underliegt.
+   R15 Mappe: Ruhezustand bleibt das schräge Foto-Cutout (.folder-photo,
+   z-index:-1); beim Öffnen blendet es aus und der flache Deckel schwingt auf.
+   Closing nutzt die Basis-Übergänge (ohne Delay) → fährt flott ein. */
 .nb-layer {
   position: absolute; inset: 0;
   display: flex; align-items: center; justify-content: center;
@@ -1894,23 +1898,53 @@ body::before { opacity: 0.03; }
   z-index: 2; opacity: 0; perspective: 1300px;
   transition: opacity 0.3s ease;
 }
-.nb-cover img {
+.c-archive .nb-cover img {
   transform-origin: left center;
   transform: rotateY(0deg);
   transition: transform 0.42s cubic-bezier(0.4, 0, 0.2, 1);
   filter: drop-shadow(0 10px 20px rgba(23, 21, 18, 0.30));
 }
-/* Öffnen: schräges Foto raus, Deckel rein + schwingt auf, innere Seite erscheint */
-.c-notebook.is-open .notebook-photo,
+/* R16 Notizbuch: Flip-Wrapper — Vorderseite (Deckel) und Rückseite (Deckel-
+   Innenseite) mit backface-visibility; der Seitenwechsel passiert bei 90°,
+   exakt in dem Moment, in dem der Deckel kanten-visible ist und unsichtbar */
+.c-notebook .nb-flip {
+  position: relative;
+  height: 90%;
+  aspect-ratio: 612 / 763;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transform: rotateY(0deg);
+  transition: transform 0.42s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.c-notebook .nb-flip img {
+  position: absolute; inset: 0;
+  height: 100%; width: 100%; max-width: none; object-fit: cover;
+  backface-visibility: hidden;
+  filter: drop-shadow(0 10px 20px rgba(23, 21, 18, 0.30));
+}
+.c-notebook .nb-flip .nb-back { transform: rotateY(180deg); }
+/* R16 — Notizbuch: Deckel + Block im Ruhezustand sichtbar (Deckel verdeckt
+   den Block); keine Crossfade-Ebenen, nur das Scharnier bewegt sich. */
+.c-notebook .nb-interior { opacity: 1; transition: none; }
+.c-notebook .nb-interior img {
+  /* Block sitzt komplett hinter der Deckel-Silhouette (Deckel steht über),
+     im geöffneten Zustand etwas kleiner als die Deckel-Fläche */
+  height: 84%;
+  filter: drop-shadow(0 10px 20px rgba(23, 21, 18, 0.30));
+}
+.c-notebook .nb-cover { opacity: 1; transition: none; }
+/* Öffnen: Mappe-Foto raus; Deckel schwingt auf, innere Seite erscheint */
 .c-archive.is-open .folder-photo { opacity: 0; transition: opacity 0.26s ease; }
-.c-notebook.is-open .nb-cover,
 .c-archive.is-open .nb-cover { opacity: 1; transition: opacity 0.24s ease; }
-.c-notebook.is-open .nb-cover img,
 .c-archive.is-open .nb-cover img {
   transform: rotateY(-112deg);
   transition: transform 0.56s cubic-bezier(0.32, 0.66, 0.3, 1) 0.24s;
 }
-.c-notebook.is-open .nb-interior,
+/* Deckel liegt im offenen Zustand flach auf dem Tisch links vom Buchrücken */
+.c-notebook.is-open .nb-flip {
+  transform: rotateY(-178deg);
+  transition: transform 0.56s cubic-bezier(0.32, 0.66, 0.3, 1) 0.24s;
+}
 .c-archive.is-open .nb-interior { opacity: 1; transition: opacity 0.3s ease 0.3s; }
 
 /* Kontakt-Tag: handbeschriebener Label-Karton */

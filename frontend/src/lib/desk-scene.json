@@ -27,7 +27,7 @@
     {
       "id": "notebook",
       "role": "h1",
-      "real": { "w": 24, "h": 19.2, "note": "Sketchbook schräg; Buchblock + Elastikband liegen im Foto-Cutout; Text-Label entfernt (R13, Owner professionalisiert nach)" },
+      "real": { "w": 17, "h": 22, "note": "Sketchbook Draufsicht (R16): Deckel schwingt am Buchrücken auf, Block liegt verdeckt darunter; leicht used, KI-Cutout" },
       "fit": "physical",
       "scale": 1,
       "layout": { "left": 70, "top": 10, "rot": 1.5, "z": 30 },
