@@ -27,10 +27,10 @@
     {
       "id": "notebook",
       "role": "h1",
-      "real": { "w": 41.34, "h": 28.42, "note": "R19 Blender-Frame-Sequenz (nb-seq/frame_0001..0025), Anatomie nach example/objects/book-anatomy.md: Sandwich, Rücken, Stehkanten, Kapital-/Leseband, durchgehendes Band; Buch selbst 17×22 cm, Alpha-BBox-Messung" },
+      "real": { "w": 41.03, "h": 28.21, "note": "R21 Blender-Frame-Sequenz (nb-seq/frame_0001..0048), Anatomie nach example/objects/book-anatomy.md, Modellquelle example/objects/notebook-model.py: Gelenk-Linie als Drehachse + Scharnier-Falz, Kapitalbänder als Umwraps, Leseband am Rücken-Kopf/mit Gutter, Band-Abnahme unter dem Hinterdeckel; Buch selbst 17×22 cm, Alpha-BBox-Messung R21-Frame-1" },
       "fit": "physical",
       "scale": 1,
-      "layout": { "left": 56.17, "top": 0.52, "rot": 1.5, "z": 30 },
+      "layout": { "left": 56.45, "top": 0.64, "rot": 1.5, "z": 30 },
       "motion": { "weight": 0.9, "ease": "power3.out" }
     },
     {

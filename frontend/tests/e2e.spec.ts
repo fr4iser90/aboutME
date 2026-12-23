@@ -97,33 +97,32 @@ test('desk-sheet: Dev-Route hinter Env-Flag — 404 ohne ENABLE_DESK_SHEET', asy
   expect(res?.status()).toBe(404)
 })
 
-test('notebook-open: Buch wird selbst groß, Skills auf den Seiten, kein Sheet-Panel', async ({ page }) => {
+test('notebook-open: Buch wird selbst groß, kein Sheet-Panel (Text deferred R20)', async ({ page }) => {
   await page.goto('/')
   await page.waitForSelector('.c-notebook .nb-seq-img')
   // src ist Property (der Player schreibt direkt auf el.src), nicht Attribut
   const frame = () =>
     page.$eval('.c-notebook .nb-seq-img', (el) => (el as HTMLImageElement).src.split('/').pop())
   expect(await frame()).toBe('frame_0001.png')
+  // R20: die Handschrift-Skills stehen nicht mehr auf den Seiten (kommen nach
+  // der Schriftarten-Recherche zurück) — das .nb-skills-Element existiert nicht
+  await expect(page.locator('.c-notebook .nb-skills')).toHaveCount(0)
   const rest = await page.locator('.c-notebook').boundingBox()
   await page.locator('.c-notebook').click()
-  // 800 ms Sequenz + Puffer: Endzustand = Frame 25 (aufgeschlagen, Band liegt
-  // hinter dem Buch) — dasselbe Modell in jeder Phase, keine Detail-Änderung
-  await page.waitForTimeout(1300)
-  expect(await frame()).toBe('frame_0025.png')
+  // 1000 ms Sequenz + Puffer: Endzustand = Frame 48 (aufgeschlagen, Band
+  // abgenommen und unter dem Hinterdeckel) — dasselbe Modell in jeder Phase,
+  // keine Detail-Änderung
+  await page.waitForTimeout(1600)
+  expect(await frame()).toBe('frame_0048.png')
   // Owner-Regel R18: das Buch selbst wird groß, KEIN Sheet-Overlay
   const big = await page.locator('.c-notebook').boundingBox()
   expect(big!.width).toBeGreaterThan(rest!.width * 1.8)
   expect(big!.width).toBeLessThan(rest!.width * 3.2)
   await expect(page.getByRole('dialog')).toHaveCount(0)
-  // Skills stehen als Handschrift-Zeilen auf dem Block des vergrößerten Buchs
-  await expect(page.locator('.c-notebook .nb-skills')).toBeVisible()
-  await expect(page.locator('.c-notebook .nb-skills li')).toHaveCount(9)
-  await expect(page.locator('.c-notebook .nb-skills')).toContainText('TypeScript')
   await page.keyboard.press('Escape')
   // zweiter Weg zurück: Buch fährt ein, Sequenz läuft rückwärts auf Frame 1
-  await page.waitForTimeout(1000)
+  await page.waitForTimeout(1200)
   expect(await frame()).toBe('frame_0001.png')
-  await expect(page.locator('.c-notebook .nb-skills')).toBeHidden()
   const back = await page.locator('.c-notebook').boundingBox()
   // zurück auf Ruhe-Größe (Toleranz: Settle-Intro/Rotation machen den AABB
   // nicht pixel-exakt reproduzierbar — entscheidend ist „nicht mehr groß")

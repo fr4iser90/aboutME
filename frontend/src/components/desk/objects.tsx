@@ -2,29 +2,13 @@ import type { CSSProperties } from 'react'
 import { STATIC_IMG, IMG, img } from '@/lib/images'
 import { NotebookSeq } from '@/components/desk/NotebookSeq'
 import { byId } from '@/lib/desk-scene'
-import { SkillsDataSchema } from '@/lib/schemas'
-import skillsJson from '../../../public/data/skills.json'
 import type { DeskContent } from '@/lib/desk-content'
 
-/* R18: die Skills stehen als Handschrift-Zeilen auf dem linierten Block des
-   aufgeschlagenen Buchs — das Buch selbst ist der Inhalt (Owner-Entscheid),
-   kein separates Sheet-Panel. Reihenfolge = Lesefluss auf der Seite. */
-const NB_SKILLS = SkillsDataSchema.parse(skillsJson)
-const NB_LINE_NAMES = [
-  'TypeScript',
-  'Python',
-  'JavaScript',
-  'Shell',
-  'NixOS',
-  'Docker',
-  'Git',
-  'Next.js',
-  'Vue',
-]
-const NB_SKILL_LINES = NB_LINE_NAMES.map((name) => {
-  const all = [...NB_SKILLS.languages, ...NB_SKILLS.tools, ...NB_SKILLS.frameworks]
-  return all.find((s) => s.name === name)!
-})
+/* R20/R21: Das Buch zeigt sich selbst anatomisch korrekt (Rücken, Gelenk,
+   Kapitalbänder, Leseband, Band-Abnahme) — die Handschrift-Skills stehen
+   erstmal NICHT mehr auf den Seiten (Owner-Entscheid R20: Text kommt nach
+   der Schriftarten-Recherche zurück, dann exakt auf den Linien). Das
+   .nb-skills-CSS bleibt für diesen Wiederaufbau bestehen. */
 
 /* Desk-Objekt-Bibliothek (R2, §9.4): die Material-Klassen und Inhalte der
    Objekte, isoliert konsumierbar — vom Hero (Gesamtkomposition) und vom
@@ -103,7 +87,7 @@ export function DeskObjectView({ id, content, preview }: Props) {
         </div>
       )
 
-    /* H1 — Notebook/Sketchbook: Skills stehen auf den Buch-Seiten (R18) */
+    /* H1 — Notebook: 48-Frame-Sequenz aus einem 3D-Modell (R21) */
     case 'notebook':
       return (
         <div
@@ -113,17 +97,9 @@ export function DeskObjectView({ id, content, preview }: Props) {
           role="button"
           tabIndex={0}
           aria-expanded="false"
-          aria-label="Notizbuch öffnen: Skills stehen auf den Seiten"
+          aria-label="Notizbuch öffnen"
         >
           <NotebookSeq />
-          <ul className="nb-skills" aria-label="Skills">
-            {NB_SKILL_LINES.map((s) => (
-              <li key={s.name}>
-                <span className="nb-sk-name">{s.name}</span>
-                <span className="nb-sk-lvl">{s.level}</span>
-              </li>
-            ))}
-          </ul>
         </div>
       )
 

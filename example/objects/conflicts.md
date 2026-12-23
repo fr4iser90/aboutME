@@ -146,11 +146,17 @@ sehr genauem Hinsehen oder in Bewegung.
   nach Quelle: am Kopf des Buchrücken-Ansatzes befestigt, mit dem Rücken
   verklebt, liegt offen sehr nah am Rücken (→ neu W18, §3.3 korrigiert).
 - **O9:** es sollen auch Blätter animiert werden bzw. das Buch später
-  blätterbar sein; die Objekte sollen kleine Kunstwerke werden — alles wird
-  in Anatomie + Animation dokumentiert, um es auf andere Objekte zu
-  reproduzieren.
+  blätterbar sein;
 
 ## 5. Repriorisierung nach Owner-Befund R20 (Reihenfolge für den Umbau)
+
+**R21-Status (2026-12-23):** Punkte 1–6 umgesetzt und verifiziert
+(48-Frame-Sequenz, Diagnose- + Vollauflösungs-Audit, E2E 21/21, Beweis-Video,
+Gates paper/reduced-motion). Punkte 7–8 bleiben offen. Bekannte Kleinigkeiten
+aus dem R21-Audit (für den nächsten Schliff notiert): Kapitalband-Umwraps
+stehen an Kopf/Fuß als Wrap über die Kante (anatomisch korrekt, am Foot etwas
+prominent); Scharnier-Falz ragt am Kopfanschluss als kleine Lasche ~2 mm über
+die Kerbe (nächster Schliff: Falz-Ende unter das Kapitalband verkürzen).
 
 1. **W17 Rücken/Gelenk-Rig:** Gelenk-Linie als Drehachse, Gelenk-Spalt
    ~3–4,5 mm, Hinge-Fold — Deckel muss in JEDEM Frame mit dem Rücken

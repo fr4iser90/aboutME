@@ -103,13 +103,17 @@ History: the R18 acceptance (A1–D4, all checked) is replaced by
 `book-anatomy.md` and superseded by the R19 model rebuild; the R19 assessment
 with evidence lives in the same file.
 
-## 6. R20 rework plan (owner review 2026-12-23 — pending green light)
+## 6. R20 rework — implemented as R21 (owner review 2026-12-23)
 
 Owner findings are recorded neutrally in `conflicts.md` §4; the fixes planned
-here are the response to them. Principle (owner): the objects shall become
-**small works of art** — every build decision is documented in `book-anatomy.md`
-(anatomy) and this file (motion) so that it can be improved and **reproduced
-on other objects**.
+here were approved by the owner (green light) and implemented as revision R21
+in `notebook-model.py` (same directory): 48 frames, band release f1–f8, cover
+swing f9–f48 about the joint line, hinge fold as a child shell of the cover,
+ribbon morph f1→f44, player timings 1000 ms open / 700 ms close. Diagnostic
+frames (32 samples) were verified before the full render. Principle (owner):
+the objects shall become **small works of art** — every build decision is
+documented in `book-anatomy.md` (anatomy) and this file (motion) so that it
+can be improved and **reproduced on other objects**.
 
 1. **Spine/joint rig (research done, see sources):** the cover rotates about
    the hinge line at a 3–4.5 mm joint gap; the spine stays with the block; a

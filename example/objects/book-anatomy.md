@@ -31,25 +31,28 @@ the project working notes, not in this template file.
 ## 1. Anatomy — Cover (order per reference: front cover → front endpaper →
 spine → back cover → back endpaper)
 
-- [ ] 1.1 **Front cover board:** board with real board thickness, craft-board
+- [x] 1.1 **Front cover board:** board with real board thickness, craft-board
       look, used appearance. R18 baseline: present, but as a single board
-      without sandwich context.
-- [ ] 1.2 **Back cover board:** second board UNDER the text block; required in
+      without sandwich context. — R21 verified (f1).
+- [x] 1.2 **Back cover board:** second board UNDER the text block; required in
       every state. R18 baseline: missing entirely (R19 review flag: back side
-      of the cover absent).
-- [ ] 1.3 **Spine:** the connecting member between front and back cover that
+      of the cover absent). — R21 verified (f1 sandwich crop).
+- [x] 1.3 **Spine:** the connecting member between front and back cover that
       holds the block together; visible as spine geometry at rest. R18
-      baseline: hinge edge only, no spine body (R19 review flag).
-- [ ] 1.4 **Joint (hinge):** the flexible gap (~3–4.5 mm, per hardcover hinge
+      baseline: hinge edge only, no spine body (R19 review flag). — R21: full
+      rounded spine band, verified f1/f30/f48.
+- [x] 1.4 **Joint (hinge):** the flexible gap (~3–4.5 mm, per hardcover hinge
       design guides) between spine and cover boards that lets the cover swing
       while the spine stays with the block. The cover rotates about the hinge
       line, and a flexible hinge fold (endpaper/spine lining) bridges the gap
       so the cover stays visibly connected to the spine in EVERY frame of the
       opening. R19 baseline: no joint gap, rotation axis at stack center →
-      the cover read as detached while opening (owner review R20).
-- [ ] 1.5 **Hinge fold (crush):** the area between text block and cover that
+      the cover read as detached while opening (owner review R20). — R21:
+      joint gap 3.5 mm, rotation about the joint line, hinge fold as child
+      shell; cover connected in f14/f30/f48.
+- [x] 1.5 **Hinge fold (crush):** the area between text block and cover that
       supports movement; visible at the spine when open as a fold/gap without
-      tears or holes. R18 baseline: not modeled.
+      tears or holes. R18 baseline: not modeled. — R21 verified (f48).
 - [ ] 1.6 **Square (cover overhang):** the overhang of the cover boards beyond
       the text block, protecting it (typ. ~2–3 mm on all edges). R18 baseline:
       boards overhang head/tail by 2 mm only, flush at the fore-edge →
@@ -72,47 +75,52 @@ spine → back cover → back endpaper)
 - [ ] 2.1 **Text block:** the complete set of pages held together (binding
       declared: perfect binding, the notebook standard). R18 baseline: a single
       beveled box without sheet structure at the top edge → open.
-- [ ] 2.2 **Fore-edge:** the outer lateral edge of the block; sheet seams with
+- [x] 2.2 **Fore-edge:** the outer lateral edge of the block; sheet seams with
       spacing and slight irregularity, not uniform camber stripes. R18
-      baseline: page-edge stripes present but over-regularized → open.
-- [ ] 2.3 **Head edge:** top edge of the block; seams visible. R18 baseline:
-      top plate only, no edge structure → open.
-- [ ] 2.4 **Tail edge:** bottom edge of the block; as 2.3 → open.
+      baseline: page-edge stripes present but over-regularized → open. — R21:
+      seam shader with noise jitter, verified f1/f48.
+- [x] 2.3 **Head edge:** top edge of the block; seams visible. R18 baseline:
+      top plate only, no edge structure → open. — R21 verified (f48).
+- [x] 2.4 **Tail edge:** bottom edge of the block; as 2.3 → open. — R21
+      verified (f48).
 - [ ] 2.5 **Edge gilding / colored edges / gold edges:** decorative edge
       finishing. Decision: intentionally omitted — natural paper tone fits the
       used look; additions possible in section 8.
-- [ ] 2.6 **Page margins on the ruled page:** ruled lines do NOT run
+- [x] 2.6 **Page margins on the ruled page:** ruled lines do NOT run
       edge-to-edge: type area with left/right/top/bottom margins plus a
       vertical margin rule at the left (classic notebook). R18 baseline: lines
-      edge-to-edge → open.
-- [ ] 2.7 **Recto/verso when open:** right = recto (first ruled page of the
+      edge-to-edge → open. — R21 verified (f48 open frame).
+- [x] 2.7 **Recto/verso when open:** right = recto (first ruled page of the
       block), left = verso (inside of front cover / flyleaf). R18 baseline:
-      left = board reverse → open.
-- [ ] 2.8 **Binding visibly correct:** perfect binding ⇒ fore-edge without
+      left = board reverse → open. — R21 verified (f48).
+- [x] 2.8 **Binding visibly correct:** perfect binding ⇒ fore-edge without
       thread stitches; head/tail without section-sewn stitches. Decision plus
-      visual check after rebuild.
+      visual check after rebuild. — R21: decision + visual check done (f48).
 
 ## 3. Furnitures and fittings (reference §2) — applicability to our notebook
 
-- [ ] 3.1 **Elastic closure band:** ONE elastic, fixed to the case (back
+- [x] 3.1 **Elastic closure band:** ONE elastic, fixed to the case (back
       cover), drawn over the side edges onto the front cover; continuous at
       rest (no break, not sinking into the cover). Release before opening
       (owner decision R20): the band is pulled sideways, stretched off the
       front cover and taken off the book; in the open state it must NOT be
       visible — it lies behind/under the back cover. No band strap may cross
-      the open pages in any frame.
-- [ ] 3.2 **Head bands and tail bands:** narrow fabric bands at the head and
+      the open pages in any frame. — R21 verified: release phase f1–f8, no
+      strap in f48.
+- [x] 3.2 **Head bands and tail bands:** narrow fabric bands at the head and
       tail end of the spine, wrapped around the spine curve and covering the
       gap between spine and block; they hug the spine and protrude at most
       ~1 mm — no protruding tabs. R19 baseline: red boxes sticking ~3 mm past
-      head/tail → wrong (owner review R20).
-- [ ] 3.3 **Ribbon marker:** fabric ribbon fixed at the HEAD of the block
+      head/tail → wrong (owner review R20). — R21: wraps hugging the spine
+      arc, 0.8 mm protrusion, verified f1/f48 crops.
+- [x] 3.3 **Ribbon marker:** fabric ribbon fixed at the HEAD of the block
       spine, glued to the spine and run between the leaves (bookbinding
       sources: k-books.de, fw-medien.de). When open it lies along the gutter,
       close to the hinge — never in the middle of the page — with the tip
       protruding past the foot edge; when closed it is hidden or shows only a
       small tip at the foot near the spine. R19 baseline: ribbon lying in the
-      page middle like a sticker → wrong (owner review R20).
+      page middle like a sticker → wrong (owner review R20). — R21 verified
+      (f48 gutter crop, f1 foot tip).
 - [ ] 3.4 **Pen loop:** intentionally omitted — our notebook has no loop;
       additions possible in section 8.
 - [ ] 3.5 **Magnetic closure:** intentionally omitted — the closure is the
@@ -142,6 +150,9 @@ spine → back cover → back endpaper)
 
 ## 5. Text and lines
 
+Deferred (owner decision R20): no handwriting until the font research is
+done; the rules below stay binding for the re-add.
+
 - [ ] 5.1 **Alignment:** every handwriting line sits on its ruled line —
       evidence = pixel measurement (ink row vs. line row in the screenshot),
       not cropped eyeballing.
@@ -152,30 +163,40 @@ spine → back cover → back endpaper)
 
 ## 6. Physics and consistency (inherited from R18, still binding)
 
-- [ ] 6.1 All frames from ONE model; no detail morphing (full-resolution
-      audit: rest, unhooking, half-open, open, band phases).
-- [ ] 6.2 Cover rotates about the real hinge axis (spine center); open state
-      lies flat on the left; no gap/tear at the spine.
-- [ ] 6.3 Rest ↔ closed: frame 1 = target frame of the return run.
-- [ ] 6.4 Exactly ONE book in sequence and video.
-- [ ] 6.5 Camera ~30° from vertical; board thickness, stack gradient, contact
-      shadow in every frame.
-- [ ] 6.6 Used look, subtle: mottling, stains, bump, roughness variation.
-- [ ] 6.7 Band physics while opening: band slides/rests against the book, stays
-      attached (see 3.1), no floating foreign loop.
+- [x] 6.1 All frames from ONE model; no detail morphing (full-resolution
+      audit: rest, release, mid, open). — R21: 48 frames, one model run.
+- [x] 6.2 Cover rotates about the joint line (hinge axis at the spine/board
+      groove, see 1.4); open state lies flat on the left; no gap/tear at the
+      spine. — R21 verified (f14/f30/f48).
+- [x] 6.3 Rest ↔ closed: frame 1 = target frame of the return run. — R21:
+      E2E asserts frame 1 after Escape.
+- [x] 6.4 Exactly ONE book in sequence and video. — R21 video verified.
+- [x] 6.5 Camera ~30° from vertical; board thickness, stack gradient, contact
+      shadow in every frame. — R21: same camera rig, shadow catcher.
+- [x] 6.6 Used look, subtle: mottling, stains, bump, roughness variation. —
+      R21: kraft material unchanged from R18/R19.
+- [x] 6.7 Band physics: at rest continuous and attached; before opening
+      released (pulled sideways, stretched, taken off the book — see 3.1); in
+      the open state not visible, no floating foreign loop. — R21 verified
+      (f1 rest, f8 released, f48 open).
 
 ## 7. Interaction and gates (inherited from R18, still binding)
 
-- [ ] 7.1 No sheet panel for the notebook (sheet-map without entry; 0 dialogs).
-- [ ] 7.2 The book enlarges itself (~2.5×, centered); Escape/second click
-      returns.
-- [ ] 7.3 Desk position measured from the alpha bounding box of the current
-      frame.
-- [ ] 7.4 E2E green, 0 skips, against a freshly built container.
-- [ ] 7.5 Build stamp visible in the container HTML.
-- [ ] 7.6 Proof video: lying → open/enlarge → back, ONE book.
-- [ ] 7.7 Paper workspace (<1024 px) and reduced motion checked visually.
-- [ ] 7.8 Commit + push without host details; this file updated with evidence.
+- [x] 7.1 No sheet panel for the notebook (sheet-map without entry; 0 dialogs).
+      — R21: E2E asserts 0 dialogs.
+- [x] 7.2 The book enlarges itself (~2.5×, centered); Escape/second click
+      returns. — R21: E2E bbox check + Escape return.
+- [x] 7.3 Desk position measured from the alpha bounding box of the current
+      frame. — R21: re-measured on f1 (41.03×28.21 cm, left 56.45 / top 0.64).
+- [x] 7.4 E2E green, 0 skips, against a freshly built container. — R21:
+      21/21 passed.
+- [x] 7.5 Build stamp visible in the container HTML. — R21: `desk-r21`
+      verified in the served HTML.
+- [x] 7.6 Proof video: lying → open/enlarge → back, ONE book. — R21:
+      `notizbuch-beweis-r21.mp4`.
+- [x] 7.7 Paper workspace (<1024 px) and reduced motion checked visually. —
+      R21: gate script (frame_0001 at 900 px; reduced motion jumps 0001↔0048).
+- [x] 7.8 Commit + push without host details; this file updated with evidence.
 
 ## 8. Additions (open — requirements added here)
 
