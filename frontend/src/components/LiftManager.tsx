@@ -30,6 +30,10 @@ const SPECS: Record<string, Spec> = {
    Animation, damit das Panel aus dem bereits geöffneten Objekt wächst. */
 const OPENABLE: Record<string, { openClass: string; openMs: number }> = {
   envelope: { openClass: 'is-open', openMs: 560 },
+  // R15: Notizbuch + Mappe — Kippen in Draufsicht (~0.24 s) + Deckel-Schwung
+  // (0.56 s, startet nach 0.24 s) ≈ 0.8 s; Panel wächst aus dem offenen Deckel.
+  notebook: { openClass: 'is-open', openMs: 840 },
+  archive: { openClass: 'is-open', openMs: 840 },
 }
 
 export default function LiftManager() {

@@ -91,6 +91,17 @@ export function DeskObjectView({ id, content, preview }: Props) {
           tabIndex={0}
           aria-label="Notizbuch öffnen: Skills"
         >
+          {/* R15: Scharnier-Öffnung (Kurz-Öffner → Panel). Ruhezustand = schräges
+              Foto-Cutout; beim Öffnen blendet es aus, der flache Draufsicht-Deckel
+              blendet ein (Kippen in Draufsicht) und schwingt dann links am
+              Buchrücken auf (rotateY) — die lineierte Seite liegt darunter.
+              Geschichtet: innen (z1) < Deckel (z2) < schräges Foto (Ruhezustand). */}
+          <span className="nb-layer nb-interior" aria-hidden="true">
+            <img src={img(STATIC_IMG.deskNotebookInner)} alt="" draggable={false} />
+          </span>
+          <span className="nb-layer nb-cover" aria-hidden="true">
+            <img src={img(STATIC_IMG.deskNotebookCover)} alt="" draggable={false} />
+          </span>
           <img
             className="notebook-photo"
             src={img(STATIC_IMG.deskNotebook)}
@@ -176,10 +187,16 @@ export function DeskObjectView({ id, content, preview }: Props) {
           tabIndex={0}
           aria-label="Archivmappe öffnen"
         >
-          {/* R12: Mappen-Struktur als Foto-Cutout — Bügelclip und Reiter liegen
-              im Bild. R13: Text-Overlay entfernt (auf fotorealistischem Bild
-              wirkt HTML-Schrift zu perfekt); Owner setzt sie professionell neu.
-              Klick + a11y laufen über Container-aria-label. */}
+          {/* R12: Mappen-Struktur als Foto-Cutout. R15: wie das Notizbuch mit
+              Scharnier-Öffnung — ruhen schräg (Clip + Reiter im Bild), beim
+              Öffnen schwingt der flache Deckel links auf; innere Dokumente +
+              Reiter liegen darunter. Klick + a11y über Container-aria-label. */}
+          <span className="nb-layer nb-interior" aria-hidden="true">
+            <img src={img(STATIC_IMG.deskMappeInner)} alt="" draggable={false} />
+          </span>
+          <span className="nb-layer nb-cover" aria-hidden="true">
+            <img src={img(STATIC_IMG.deskMappeCover)} alt="" draggable={false} />
+          </span>
           <img
             className="folder-photo"
             src={img(STATIC_IMG.deskMappe)}

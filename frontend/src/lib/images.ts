@@ -22,6 +22,12 @@ export const STATIC_IMG = {
   deskMappe: 'gen-mappe-cutout.png',
   deskNotebook: 'gen-notizbuch-cutout.png',
   deskRing: 'gen-kaffeerand-cutout.png',
+  // R15 — Öff-Assets (Draufsicht): flacher Deckel +innere Seite für die
+  // Scharnier-Animation (Kurz-Öffner → Panel). Getrimmt auf die Buchrücken-Kante.
+  deskNotebookCover: 'gen-notizbuch-cover-cutout.png',
+  deskNotebookInner: 'gen-notizbuch-inner-cutout.png',
+  deskMappeCover: 'gen-mappe-cover-cutout.png',
+  deskMappeInner: 'gen-mappe-inner-cutout.png',
 } as const
 
 /* Ingest-Assets (scripts/photos/ingest.mjs, §10) mergen sich hier ein: das
