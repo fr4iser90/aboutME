@@ -16,8 +16,7 @@ panel): the object plays an opening animation, then the document panel
   groove, square, head/tail bands, ribbon marker, endpapers, continuous elastic
   band that stays on the book); skills are rendered as handwriting lines on the
   book pages, and the book enlarges itself when opened (no sheet panel).
-  Acceptance baseline: `book-anatomy.md` (repository root:
-  `checkliste-buch.md`).
+  Acceptance baseline: `book-anatomy.md`.
 - **Folder (Mappe)**: open — still on the R15 pattern (angled rest photo →
   crossfade onto flat cover) and must be rebuilt like the notebook.
 - **A4 letter**: open — folded letter, unfolds.
@@ -87,12 +86,12 @@ identity (edges, thickness, band) — exactly the gap R17 closes. Folder assets
 ## 5. Acceptance checklist — moved to `book-anatomy.md`
 
 The acceptance baseline for the notebook lives, since R19, entirely in
-**`book-anatomy.md`** (repository root: `checkliste-buch.md`): complete book
-anatomy per the Typolexikon source, owner review R19 mapped verbatim,
+**`book-anatomy.md`**: complete book
+anatomy per the Typolexikon source, R19 review mapped to neutral requirements,
 R18 carry-over items (physics, interaction, gates), an owner-additions section,
 and evidence rules (no checkmark without measurement/frame audit). The former
 R18 list in this document is thereby superseded; new points go only into
-`book-anatomy.md` §9.
+`book-anatomy.md` §8.
 
 History: the R18 acceptance (A1–D4, all checked) is replaced by
 `book-anatomy.md` and superseded by the R19 model rebuild; the R19 assessment

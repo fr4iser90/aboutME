@@ -47,8 +47,9 @@ Platzhalter-Bildern, Demo-Services (`.example`-Domains) und Demo-Terminal-FS.
   `src/lib/images.ts`
 - `frontend/tests/e2e.spec.ts` —Assertions aus lokaler Wahrheit abgeleitet
 
-Dokumentation: [CMS.md](CMS.md) (Inhalte befüllen) und
-[DESIGN-CONCEPT.md](DESIGN-CONCEPT.md) (Design-Entscheidungen).
+Dokumentation: [CMS.md](CMS.md) (Inhalte befüllen); Objekt-Dokumente unter
+`example/objects/` — `book-anatomy.md` (Abnahme-Baseline Notizbuch),
+`book-animation.md` (Desk-Öffnung), `conflicts.md` (Selbstbewertung R19).
 
 ## Lizenz
 

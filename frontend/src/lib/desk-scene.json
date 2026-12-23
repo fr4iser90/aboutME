@@ -27,7 +27,7 @@
     {
       "id": "notebook",
       "role": "h1",
-      "real": { "w": 41.34, "h": 28.42, "note": "R19 Blender-Frame-Sequenz (nb-seq/frame_0001..0025), Anatomie nach checkliste-buch.md: Sandwich, Rücken, Stehkanten, Kapital-/Leseband, durchgehendes Band; Buch selbst 17×22 cm, Alpha-BBox-Messung" },
+      "real": { "w": 41.34, "h": 28.42, "note": "R19 Blender-Frame-Sequenz (nb-seq/frame_0001..0025), Anatomie nach example/objects/book-anatomy.md: Sandwich, Rücken, Stehkanten, Kapital-/Leseband, durchgehendes Band; Buch selbst 17×22 cm, Alpha-BBox-Messung" },
       "fit": "physical",
       "scale": 1,
       "layout": { "left": 56.17, "top": 0.52, "rot": 1.5, "z": 30 },

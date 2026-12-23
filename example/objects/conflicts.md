@@ -2,7 +2,7 @@
 
 Diese Datei ist meine eigene Bewertung der R19-Notizbuch-Animation: was ich für
 gut halte, was realistisch wirkt, und wo ich selbst Fehler oder Schwächen sehe.
-Sie ist die Gegenlese zu `checkliste-buch.md` (dort steht die Abnahme, hier
+Sie ist die Gegenlese zu `book-anatomy.md` (dort steht die Abnahme, hier
 steht mein Kritik-Stand). Owner-Befund folgt in Abschnitt 4.
 
 ## 1. Gesamteinschätzung
@@ -54,10 +54,10 @@ sehr genauem Hinsehen oder in Bewegung.
   verschmälern (Poisson), nicht stauchen. Fix: Querschnitts-Korrektur oder
   Form-Keys statt uniformer Scale.
 - **W2 (S/Entscheidung) Band-Umweg:** meine Schleife umläuft Kopf/Fuß
-  (Moleskine-typisch). Owner-Beschreibung („vom Hinterdeckel über die Seite auf
-  den Vorderdeckel") lässt auch einen Umweg über den **Vorderschnitt** zu. Falls
-  Ersterer gemeint war, ist die Topologie weiterhin „falsch". Braucht eine
-  Entscheidung, kein Blindbau.
+  (Moleskine-typisch). Als Alternative käme ein Umweg über den **Vorderschnitt**
+  in Frage (Band vom Hinterdeckel über die Buchseite zum Vorderdeckel). Welche
+  Topologie gilt, ist noch nicht entschieden — das braucht eine Entscheidung
+  mit dem Owner, keinen Blindbau.
 - **W3 (M) Steife Deckel-Drehung:** der Deckel rotiert starr um die Achse; ein
   echtes Deckel-Brett biegt sich am Falz (Crush). In Zwischenphasen wandern die
   Kopf-/Fuß-Ecken des Deckels weg vom Rücken-Bogen ⇒ kleine Keil-Naht an Kopf/
@@ -79,7 +79,7 @@ sehr genauem Hinsehen oder in Bewegung.
 - **W8 (M) Handschrift bleibt Schrift:** Caveat mit Jitter (Rotation/Scale/
   Einzug/Tintenton) — bei 2,5× sind die Striche aber weiterhin vektor-glatt und
   mit gleichbleibender Tintensättigung; intra-Wort-Baseline-Wobble fehlt.
-  Der Owner-Befund „text sieht unreal aus" ist damit gemildert, nicht beseitigt.
+  Der Review-Punkt „unreal anmutender Text" ist damit gemildert, nicht beseitigt.
   Fix: Strich-Textur (Ink-Alpha-Rauschen) oder gebakente Handschrift-Textur.
 - **W9 (L) unregelmäßiger Zeilen-Abstand:** perspektivisch korrigierte Linien-
   Reihen führen dazu, dass manche Zeilen auf direkte Nachbarn stehen, manche auf
