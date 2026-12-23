@@ -202,6 +202,10 @@ export default function SheetLayer() {
 
   const close = () => {
     open?.trigger.focus?.()
+    /* R14: LiftManager hört auf desk:sheet-close und fährt ein ggf. geöffnetes
+       Objekt (Klappe zu, Brief rein) wieder ein. Terminal schließt bereits über
+       dasselbe Event; hier auch für Backdrop/Esc/× sicherstellen. */
+    window.dispatchEvent(new CustomEvent('desk:sheet-close'))
     setOpen(null)
   }
 

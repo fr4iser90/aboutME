@@ -1899,25 +1899,60 @@ body::before { opacity: 0.03; }
 .lp-screen .monoline { color: #9fd09f; font-size: clamp(8px, 0.72vw, 12px); line-height: 1.5; text-shadow: 0 0 6px rgba(121, 208, 121, 0.35); }
 .term-dots { position: absolute; right: 8%; bottom: 6%; color: #79d079; font-family: var(--f-mono), monospace; letter-spacing: 0.3em; text-shadow: 0 0 6px rgba(121, 208, 121, 0.7); }
 
-/* Briefumschlag: Kraft mit Marke, Stempel und Handschrift */
+/* Briefumschlag (R14): Kraft mit Marke, Stempel und Handschrift — und einer
+   echten Klappe, die sich oben aufschwingt (Scharnier = Oberkante, rotateX).
+   Geschichtet: .env-letter (innen) < .env-front (Vorderseite) < .env-flap (Klappe).
+   R9-Hinweis: kein %-Padding auf .envelope (rechnet gegen die Stage-Breite und
+   setzte mit border-box eine Höhen-Untergrenze, die das physische 11 cm blowte). */
 .envelope {
-  /* R6b: Deckel-Krümmung wie beim Notizbuch — Kraft bekommt Licht und Kante */
+  position: relative;
+  perspective: 900px;
+}
+/* Brief im Umschlag — beim Öffnen gleitet er heraus (liegt hinter dem Front-Panel,
+   schaut nur über die Oberkante) */
+.env-letter {
+  position: absolute; left: 9%; right: 9%; top: 8%; height: 86%;
+  background: linear-gradient(180deg, #fefbf4 0%, var(--paper) 60%);
+  box-shadow: 0 3px 9px rgba(23, 21, 18, 0.22);
+  transform: translateY(0);
+  transition: transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1);
+  z-index: 1;
+}
+.c-envelope.is-open .env-letter { transform: translateY(-38%); }
+/* Front-Panel (Kraft) — trägt den Umschlag-Look (Licht/Kante, R6b) + Deko */
+.env-front {
+  position: absolute; inset: 0;
   background:
     linear-gradient(100deg, rgba(255, 248, 235, 0.08) 0%, rgba(0, 0, 0, 0) 45%, rgba(23, 18, 12, 0.10) 100%),
     var(--tex-kraft), var(--kraft);
   box-shadow: 0 8px 22px rgba(23, 21, 18, 0.2);
-  /* R9: kein %-Padding — %-Padding rechnet gegen die Stage-Breite und
-     setzte mit border-box eine Höhen-Untergrenze, die das physische 11 cm
-     blowte. Alle Umschlag-Kinder sind absolute, das Padding brauchte niemand. */
-  position: relative;
+  z-index: 2;
 }
+/* Klappe — Dreieck am Scharnier (Oberkante); schwingt beim Öffnen hintenüber.
+   Hellere Force als das Front + kräftiger Knick-Schatten, damit der Umschlag
+   auch im Ruhezustand klar als solcher erkennbar ist (der Klappen-V wäre
+   sonst zu blass). */
+.env-flap {
+  position: absolute; left: 0; right: 0; top: 0; height: 46%;
+  background:
+    linear-gradient(180deg, rgba(255, 252, 246, 0.26) 0%, rgba(255, 250, 240, 0.08) 52%, rgba(23, 18, 12, 0.12) 100%),
+    var(--tex-kraft), var(--kraft);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  transform: rotateX(0deg);
+  transition: transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1);
+  filter: drop-shadow(0 5px 4px rgba(23, 21, 18, 0.40));
+  z-index: 3;
+}
+.c-envelope.is-open .env-flap { transform: rotateX(-160deg); }
+/* Marke + Stempel unterhalb der Klappe (rechte Hälfte) */
 .env-stamp {
-  position: absolute; top: 8%; right: 7%; width: 18%; height: 34%;
+  position: absolute; top: 52%; right: 7%; width: 18%; height: 32%;
   border: 2px dashed rgba(226, 73, 46, 0.65); border-radius: 2px;
   background: rgba(245, 240, 227, 0.5); transform: rotate(2deg);
 }
 .env-mark {
-  position: absolute; top: 4%; right: 20%; width: 26%; height: 44%;
+  position: absolute; top: 48%; right: 21%; width: 26%; height: 42%;
   border: 2px solid rgba(42, 37, 31, 0.4); border-radius: 50%;
   font-family: var(--f-mono), monospace; font-size: clamp(8px, 0.7vw, 11px);
   color: rgba(42, 37, 31, 0.55); display: flex; align-items: center; justify-content: center;

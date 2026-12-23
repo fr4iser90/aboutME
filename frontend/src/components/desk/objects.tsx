@@ -239,7 +239,11 @@ export function DeskObjectView({ id, content, preview }: Props) {
         </div>
       )
 
-    /* H2 — Briefumschlag: Antwort-Umschlag liegt halb tucked zwischen Stapeln */
+    /* H2 — Briefumschlag: Antwort-Umschlag liegt halb tucked zwischen Stapeln.
+       R14: physisches Öffnen — Klappe schwingt oben auf (Scharnier = Oberkante),
+       der Brief gleitet heraus; erst danach klappt das Sheet-Panel auf
+       (Kurz-Öffner → Panel). Geschichtet: Brief (innen) → Front (Marke/Text) →
+       Klappe (oben, rotateX). */
     case 'envelope':
       return (
         <div
@@ -250,12 +254,16 @@ export function DeskObjectView({ id, content, preview }: Props) {
           tabIndex={0}
           aria-label="Briefumschlag öffnen: Notizen"
         >
-          <span className="env-stamp" aria-hidden="true" />
-          <span className="env-mark" aria-hidden="true">
-            21.12.
+          <span className="env-letter" aria-hidden="true" />
+          <span className="env-front">
+            <span className="env-stamp" aria-hidden="true" />
+            <span className="env-mark" aria-hidden="true">
+              21.12.
+            </span>
+            <span className="env-hand hand">für dich —</span>
+            <span className="env-sub">journal · notizen</span>
           </span>
-          <span className="env-hand hand">für dich —</span>
-          <span className="env-sub">journal · notizen</span>
+          <span className="env-flap" aria-hidden="true" />
         </div>
       )
 

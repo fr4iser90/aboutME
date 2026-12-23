@@ -23,6 +23,15 @@ const SPECS: Record<string, Spec> = {
   polaroid: { holders: '.polaroid .tp-polaroid', weight: 0.5, ease: 'power2.out' },
 }
 
+/* R14 — physisches Öffnen (Kurz-Öffner → Panel): diese Sheet-Objekte spielen
+   zuerst eine Öff-Animation (Klappe/Deckel schwingt auf, `openClass` auf dem
+   Objekt-Element), erst danach klappt das Dokument-Panel auf. Beim Schließen
+   (desk:sheet-close) fährt das Objekt wieder ein. openMs ≈ Dauer der Öff-
+   Animation, damit das Panel aus dem bereits geöffneten Objekt wächst. */
+const OPENABLE: Record<string, { openClass: string; openMs: number }> = {
+  envelope: { openClass: 'is-open', openMs: 560 },
+}
+
 export default function LiftManager() {
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -37,6 +46,9 @@ export default function LiftManager() {
       fly?: HTMLElement
     } | null = null
     let lastFocus: HTMLElement | null = null
+    /* R14: Objekt, das gerade per Öff-Animation ein Sheet aufmacht (zum
+       Wiedereinfahren beim desk:sheet-close) */
+    let openable: { id: string; el: HTMLElement } | null = null
 
     const close = () => {
       const st = openState
@@ -259,6 +271,29 @@ export default function LiftManager() {
       if (plateDim) tl.to(plateDim, { opacity: 0, duration: 0.25, ease: 'power1.out' }, liftStart)
     }
 
+    /* R14: Sheet-Objekt öffnen — bei OPENABLE zuerst die Öff-Animation abwarten,
+       dann das Panel; alle anderen (und bei reduced-motion) sofort das Panel. */
+    const openSheet = (id: string, el: HTMLElement) => {
+      const op = OPENABLE[id]
+      if (op && !reduced) {
+        if (openable) return
+        openable = { id, el }
+        el.classList.add(op.openClass)
+        window.setTimeout(() => {
+          window.dispatchEvent(new CustomEvent('desk:sheet-open', { detail: { id, el } }))
+        }, op.openMs)
+        return
+      }
+      window.dispatchEvent(new CustomEvent('desk:sheet-open', { detail: { id, el } }))
+    }
+    /* Panel wurde geschlossen → Objekt wieder einfahren (Klappe zu, Brief rein) */
+    const onSheetClose = () => {
+      if (openable) {
+        openable.el.classList.remove(OPENABLE[openable.id].openClass)
+        openable = null
+      }
+    }
+
     const onClick = (e: MouseEvent) => {
       const target = e.target as HTMLElement
       if (target.closest('a, button')) return
@@ -266,8 +301,9 @@ export default function LiftManager() {
       if (t) {
         const id = t.dataset.lift!
         if (SHEET_TARGETS[id]) {
-          // gemapptes Objekt: Sheet-Overlay statt Lift (R4, §10.3)
-          window.dispatchEvent(new CustomEvent('desk:sheet-open', { detail: { id, el: t } }))
+          // gemapptes Objekt: Sheet-Overlay statt Lift (R4, §10.3); R14: bei
+          // OPENABLE zuerst die Öff-Animation
+          openSheet(id, t)
           return
         }
         open(t, id)
@@ -284,7 +320,7 @@ export default function LiftManager() {
           e.preventDefault()
           const id = t.dataset.lift!
           if (SHEET_TARGETS[id]) {
-            window.dispatchEvent(new CustomEvent('desk:sheet-open', { detail: { id, el: t } }))
+            openSheet(id, t)
             return
           }
           open(t, id)
@@ -293,9 +329,11 @@ export default function LiftManager() {
     }
     document.addEventListener('click', onClick)
     document.addEventListener('keydown', onKey)
+    window.addEventListener('desk:sheet-close', onSheetClose)
     return () => {
       document.removeEventListener('click', onClick)
       document.removeEventListener('keydown', onKey)
+      window.removeEventListener('desk:sheet-close', onSheetClose)
     }
   }, [])
 
