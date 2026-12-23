@@ -40,10 +40,13 @@ spine → back cover → back endpaper)
 - [ ] 1.3 **Spine:** the connecting member between front and back cover that
       holds the block together; visible as spine geometry at rest. R18
       baseline: hinge edge only, no spine body (R19 review flag).
-- [ ] 1.4 **Joint (hinge):** the area between spine and cover boards that
-      allows the book to open; readable geometrically as a groove/fold between
-      spine and boards. R18 baseline: cover rotated about its own edge, no
-      joint (R19 review flag).
+- [ ] 1.4 **Joint (hinge):** the flexible gap (~3–4.5 mm, per hardcover hinge
+      design guides) between spine and cover boards that lets the cover swing
+      while the spine stays with the block. The cover rotates about the hinge
+      line, and a flexible hinge fold (endpaper/spine lining) bridges the gap
+      so the cover stays visibly connected to the spine in EVERY frame of the
+      opening. R19 baseline: no joint gap, rotation axis at stack center →
+      the cover read as detached while opening (owner review R20).
 - [ ] 1.5 **Hinge fold (crush):** the area between text block and cover that
       supports movement; visible at the spine when open as a fold/gap without
       tears or holes. R18 baseline: not modeled.
@@ -93,15 +96,23 @@ spine → back cover → back endpaper)
 
 - [ ] 3.1 **Elastic closure band:** ONE elastic, fixed to the case (back
       cover), drawn over the side edges onto the front cover; continuous at
-      rest (no break, not sinking into the cover); when open it rests against
-      the book (block/back cover) — no separate loop as a foreign object.
-      R18 baseline: loop interrupted before the edge and detached in open
-      state → open (R19 review flag).
-- [ ] 3.2 **Head bands and tail bands:** narrow colored bands at the top AND
-      bottom end of the spine (head and tail). R18 baseline: missing → open.
-- [ ] 3.3 **Ribbon marker:** bookmark ribbon fixed at the spine; built as well,
-      because in everyday speech head bands and ribbon marker are often
-      confused → open.
+      rest (no break, not sinking into the cover). Release before opening
+      (owner decision R20): the band is pulled sideways, stretched off the
+      front cover and taken off the book; in the open state it must NOT be
+      visible — it lies behind/under the back cover. No band strap may cross
+      the open pages in any frame.
+- [ ] 3.2 **Head bands and tail bands:** narrow fabric bands at the head and
+      tail end of the spine, wrapped around the spine curve and covering the
+      gap between spine and block; they hug the spine and protrude at most
+      ~1 mm — no protruding tabs. R19 baseline: red boxes sticking ~3 mm past
+      head/tail → wrong (owner review R20).
+- [ ] 3.3 **Ribbon marker:** fabric ribbon fixed at the HEAD of the block
+      spine, glued to the spine and run between the leaves (bookbinding
+      sources: k-books.de, fw-medien.de). When open it lies along the gutter,
+      close to the hinge — never in the middle of the page — with the tip
+      protruding past the foot edge; when closed it is hidden or shows only a
+      small tip at the foot near the spine. R19 baseline: ribbon lying in the
+      page middle like a sticker → wrong (owner review R20).
 - [ ] 3.4 **Pen loop:** intentionally omitted — our notebook has no loop;
       additions possible in section 8.
 - [ ] 3.5 **Magnetic closure:** intentionally omitted — the closure is the

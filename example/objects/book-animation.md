@@ -66,18 +66,24 @@ identity (edges, thickness, band) — exactly the gap R17 closes. Folder assets
   hinge axis (spine center of the closed stack) and, when open, lies flat with
   board thickness on the table surface left of the block; at the 90° phase the
   board thickness is edge-visible — no CSS flip, no flat sticker plane. The
-  elastic band is ONE continuous strap loop: the lower rail stays anchored
-  under the back cover (fixed there); when opening, only the upper rail travels
-  down and rests against the book when open (frames 17/25) — owner rule R19:
-  the band stays attached to the book, no separate loop behind the book.
-- **Player:** MutationObserver on `is-open` of the holder; 800 ms ease-out
-  forward, 450 ms ease-in backward; `prefers-reduced-motion` jumps straight to
-  the target frame.
+  elastic band is ONE continuous strap loop at rest; before opening it is
+  released (pulled sideways, stretched off the front cover, taken off the
+  book) and in the open state it lies behind/under the back cover — no band
+  strap may cross the open pages (owner decision R20, supersedes the R19
+  stay-attached rule for the open state). The cover swings about the hinge
+  line at the spine joint; a hinge fold keeps cover and spine connected in
+  every frame (`book-anatomy.md` §1.4).
+- **Player:** MutationObserver on `is-open` of the holder; `prefers-reduced-
+  motion` jumps straight to the target frame. Timings/planned frame count: see
+  §6 (R20 judder fix — the R19 player ran 25 frames over 800/450 ms and read
+  as janky to the owner).
 - **Coupling (R18):** no sheet panel — `sheet-map` no longer knows the
   notebook. The click sets `is-open` and writes `--nb-dx/--nb-dy/--nb-s`
   (LiftManager, measured BEFORE the class switch): the book enlarges centered
-  to ~2.5× via CSS; the skill lines fade in on the block after 0.55 s. A second
-  click or Escape returns (sequence backward, scale 1).
+  to ~2.5× via CSS. A second click or Escape returns (sequence backward,
+  scale 1). Handwriting/skill text on the pages is REMOVED for now (owner
+  decision R20): it returns only after the font research (§6.5), and then must
+  sit exactly on the ruled lines — measured, never offset.
 - **Gate:** E2E checks rest → open → rest across the frame chain plus
   enlargement (bounding box > 1.8×), 0 dialogs, and the skill lines on the
   pages; physicality is audited offline frame by frame (full resolution, not a
@@ -97,7 +103,41 @@ History: the R18 acceptance (A1–D4, all checked) is replaced by
 `book-anatomy.md` and superseded by the R19 model rebuild; the R19 assessment
 with evidence lives in the same file.
 
-## 6. Open points
+## 6. R20 rework plan (owner review 2026-12-23 — pending green light)
+
+Owner findings are recorded neutrally in `conflicts.md` §4; the fixes planned
+here are the response to them. Principle (owner): the objects shall become
+**small works of art** — every build decision is documented in `book-anatomy.md`
+(anatomy) and this file (motion) so that it can be improved and **reproduced
+on other objects**.
+
+1. **Spine/joint rig (research done, see sources):** the cover rotates about
+   the hinge line at a 3–4.5 mm joint gap; the spine stays with the block; a
+   hinge fold (endpaper/spine lining strip) bridges the gap so cover and spine
+   stay connected in every phase. Hinge design sources: terriannleidich.com
+   (hinge ~3–5 mm, clearance for lay-flat), lionpaper-istyle.com (joint gap
+   3.0–4.5 mm), blog.lulu.com (joint = gap for independent cover movement,
+   hinge = inner flexible joint).
+2. **Band release phase before opening:** frames 1–N1 closed with band; then
+   band pulled sideways (+x, toward the fore-edge), stretched (cross-section
+   narrows — Poisson), taken off the book and laid behind/under the back
+   cover; from frame N2 on no band strap is visible; cover opening follows.
+3. **Ribbon marker reposition:** root glued at the spine head (between
+   endpaper and block), open-state ribbon lies along the gutter close to the
+   hinge, tip past the foot edge; closed state hidden or small tip only
+   (`book-anatomy.md` §3.3).
+4. **Head/tail bands:** wrapped shells hugging the spine curve at head/tail,
+   protrusion ≤ ~1 mm, no tabs (`book-anatomy.md` §3.2).
+5. **Text deferred:** no handwriting until fonts are researched; when added,
+   ink lines sit exactly on the ruled lines (pixel-measured alignment, §5.1 of
+   the anatomy file).
+6. **Judder fix:** more frames and longer beats — target ≥ 40 frames, open
+   ~1000 ms, close ~700 ms (R19: 25 frames / 800 / 450 ms read as janky).
+7. **Future (documented, not built):** page turning requires multi-sheet page
+   geometry (at least the top sheets with stack edge and slight curl); the
+   owner wants the book flippable later.
+
+## 7. Open points
 
 - **Folder (Mappe):** same rebuild as R16 (own consistent 3D design + flip),
   once the owner gives the green light.

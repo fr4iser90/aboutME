@@ -53,11 +53,12 @@ sehr genauem Hinsehen oder in Bewegung.
   wirkt in f9–f17 leicht flach/gedrückt. Echtes Gummi würde sich beim Dehnen
   verschmälern (Poisson), nicht stauchen. Fix: Querschnitts-Korrektur oder
   Form-Keys statt uniformer Scale.
-- **W2 (S/Entscheidung) Band-Umweg:** meine Schleife umläuft Kopf/Fuß
-  (Moleskine-typisch). Als Alternative käme ein Umweg über den **Vorderschnitt**
-  in Frage (Band vom Hinterdeckel über die Buchseite zum Vorderdeckel). Welche
-  Topologie gilt, ist noch nicht entschieden — das braucht eine Entscheidung
-  mit dem Owner, keinen Blindbau.
+- **W2 (S, entschieden in R20):** meine Schleife umläuft Kopf/Fuß
+  (Moleskine-typisch). Owner-Entscheid R20 (O6): das Band wird vor dem
+  Öffnen abgenommen — zur Seite gezogen, gedehnt, hinter dem Hinterdeckel
+  verlagert; im Offenzustand darf kein Bandgurt über die Seiten liegen. Die
+  Offenzustands-Topologie ist damit geklärt; die Schleife im Ruhezustand
+  bleibt.
 - **W3 (M) Steife Deckel-Drehung:** der Deckel rotiert starr um die Achse; ein
   echtes Deckel-Brett biegt sich am Falz (Crush). In Zwischenphasen wandern die
   Kopf-/Fuß-Ecken des Deckels weg vom Rücken-Bogen ⇒ kleine Keil-Naht an Kopf/
@@ -107,18 +108,63 @@ sehr genauem Hinsehen oder in Bewegung.
   Vergrößerung auf ≈ ±4 px — in der Größenordnung der Linienstärke bei
   Offengröße. Der Owner-Blick wird es möglicherweise beanstanden; dann nachziehen
   mit offener-Größen-Messung statt Ruhe-Größen-Messung.
+- **W17 (S) Kein Gelenk-Spalt, kein Scharnier-Falz:** der Deckel rotiert um
+  die Stack-Mitte; der ~3–4,5 mm breite Gelenk-Spalt zwischen Rücken und
+  Deckelbrett sowie der flexible Scharnier-Falz (Vorsatz/Rücken-Lining), der
+  ihn überbrückt, fehlen → beim Öffnen wirkt der Deckel vom Rücken gelöst
+  (Owner O5, f13 im Vollauflösungs-Frames sichtbar). Fix: Drehachse in die
+  Gelenk-Linie, Gelenk-Spalt als Kerbe, Hinge-Fold als Streifen zwischen
+  Deckelkante und Rücken (`book-anatomy.md` §1.4, Quellen in
+  `book-animation.md` §6.1).
+- **W18 (S) Leseband in der Seitenmitte:** ich hatte das Bändchen bewusst
+  von der Kante weggerückt (Skill-Namen-Überschneidung); anatomisch falsch —
+  es gehört am Kopf des Blockrückens an (mit dem Rücken verklebt) und liegt
+  offen in der Gutter nahe am Gelenk (Owner O8; Quellen k-books.de /
+  fw-medien.de). Fix: Wurzel am Rücken-Kopf, Offenzustand entlang der
+  Gutter, Spitze über den Fuß-Schnitt; Ruhezustand verborgen oder kleine
+  Spitze.
 
-## 4. Owner-Befund (Platzhalter — Owner trägt ein, was er sieht)
+## 4. Owner-Befund R20 (2026-12-23 — neutral paraphrasiert, keine Original-Zitate)
 
-- (leer — Owner-Liste folgt)
+- **O1 (positiv):** das Notizbuch im kleinen Ruhezustand sieht gut aus.
+- **O2:** rote Vorstümpfe oben und unten am Buchrücken (Kapitalbänder als
+  Tabs) — falsche Form, müssen den Rücken umschließen (→ W6,
+  `book-anatomy.md` §3.2).
+- **O3:** die Öff-Animation liest sich grundsätzlich gut, ist aber zu
+  ruckelig (bestätigt W13).
+- **O4:** dieselben roten Vorstümpfe sind in den Zwischenframes des Öffens
+  sichtbar.
+- **O5:** beim Öffnen wirkt der Vorderdeckel nicht mit dem Buchrücken
+  verbunden; der Rücken muss mit dem Vorderdeckel verbunden bleiben und sich
+  korrekt bewegen (→ neu W17: Gelenk-Spalt + Scharnier-Falz fehlen).
+- **O6:** im offenen Zustand ist noch das Gummiband zu sehen; es muss vor dem
+  Öffnen zur Seite gezogen werden und verschwindet hinter dem Hinterdeckel
+  (→ W2 entschieden: Abnahme-Phase vor dem Öffnen).
+- **O7:** die Handschrift-Texte werden erstmal entfernt (kommen nach der
+  Schriftarten-Recherche zurück, dann exakt auf den Linien, nie offset).
+- **O8:** das Lesezeichen sitzt falsch und wirkt wie ein Sticker; Anatomie
+  nach Quelle: am Kopf des Buchrücken-Ansatzes befestigt, mit dem Rücken
+  verklebt, liegt offen sehr nah am Rücken (→ neu W18, §3.3 korrigiert).
+- **O9:** es sollen auch Blätter animiert werden bzw. das Buch später
+  blätterbar sein; die Objekte sollen kleine Kunstwerke werden — alles wird
+  in Anatomie + Animation dokumentiert, um es auf andere Objekte zu
+  reproduzieren.
 
-## 5. Was den nächsten Realismus-Schritt bringen würde (meine Reihenfolge)
+## 5. Repriorisierung nach Owner-Befund R20 (Reihenfolge für den Umbau)
 
-1. W8 Handschrift: Ink-Textur/gebakente Striche (größter Effekt bei 2,5×).
-2. W4 Seiten-Curl + Gutter-Falte + Stapel-Kante im Offenzustand.
-3. W1 Band-Dehnung physikalisch korrekt (Poisson-Querschnitt).
-4. W6 Kapitalband als Wrap statt Tab + W7 Ribbon-Taper.
-5. W2 Band-Umweg-Klärung mit Owner (Entscheidung, nicht Blindbau).
-6. W10 Cover-Textur auf Kraft-Faser umstellen.
-7. W3/W13/W16 je nach Owner-Blick: Deckel-Biegung, Ruckler, Alignment bei
-   Offengröße.
+1. **W17 Rücken/Gelenk-Rig:** Gelenk-Linie als Drehachse, Gelenk-Spalt
+   ~3–4,5 mm, Hinge-Fold — Deckel muss in JEDEM Frame mit dem Rücken
+   verbunden wirken (Owner-O5).
+2. **W18 Leseband-Anatomie:** Wurzel am Rücken-Kopf, offen in der Gutter
+   nahe am Gelenk (O8).
+3. **Band-Abnahme-Phase (W2/O6):** vor dem Öffnen zur Seite ziehen, dehnen,
+   hinter dem Hinterdeckel verlagern; im Offenzustand unsichtbar.
+4. **W6 Kapitalbänder als Umwrap** (Vorstümpfe raus, ≤1 mm Überstand, O2/O4)
+   + W7 Leseband-Spitzen-Taper.
+5. **W13 Ruckler:** ≥40 Frames, Öff ~1000 ms / Schließen ~700 ms (O3).
+6. **Text entfernen (O7):** Handschrift-Overlay raus; Font-Recherche später,
+   dann exakt auf den Linien.
+7. Danach (Realismus-Stufe 2): W8 Ink-Textur, W4 Seiten-Curl/Gutter,
+   W10 Kraft-Faser, W1 Poisson, W16 Alignment bei Offengröße.
+8. **Zukunft (O9):** Blätter-Animation/Blättern — braucht Mehrblatt-Geometrie;
+   dokumentiert, nicht gebaut.
