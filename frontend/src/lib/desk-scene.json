@@ -27,10 +27,10 @@
     {
       "id": "notebook",
       "role": "h1",
-      "real": { "w": 43.38, "h": 29.82, "note": "R18 Blender-Frame-Sequenz (nb-seq/frame_0001..0025): Frame-Rand inkl. Öf-Fläche + Band hinter dem Buch; das Buch selbst misst 17×22 cm und sitzt im Frame bei 69/69 %" },
+      "real": { "w": 41.34, "h": 28.42, "note": "R19 Blender-Frame-Sequenz (nb-seq/frame_0001..0025), Anatomie nach checkliste-buch.md: Sandwich, Rücken, Stehkanten, Kapital-/Leseband, durchgehendes Band; Buch selbst 17×22 cm, Alpha-BBox-Messung" },
       "fit": "physical",
       "scale": 1,
-      "layout": { "left": 54.46, "top": -0.48, "rot": 1.5, "z": 30 },
+      "layout": { "left": 56.17, "top": 0.52, "rot": 1.5, "z": 30 },
       "motion": { "weight": 0.9, "ease": "power3.out" }
     },
     {

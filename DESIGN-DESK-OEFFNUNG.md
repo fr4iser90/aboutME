@@ -1,4 +1,4 @@
-# Desk-Öffnungs-Animationen — Asset-Stand (Stand R18)
+# Desk-Öffnungs-Animationen — Asset-Stand (Stand R19)
 
 Dieses Dokument festhält, **welche Bild-Assets es gibt, wofür sie dienen und wie
 die Öff-Animationen physikalisch arbeiten** — damit kein Asset „still" getauscht
@@ -11,11 +11,12 @@ Alle interaktiven Desk-Objekte sollen sich physikalisch öffnen/schließen lasse
 Dokument-Panel (SheetLayer). Beim Sheet-Schließen fährt das Objekt wieder ein.
 
 - **Umschlag** (R14): erledigt — flache CSS-Geometrie, Klappe schwingt oben auf.
-- **Notizbuch** (R18): erledigt — Frame-Sequenz aus EINEM Blender-Modell
-  (echtes Scharnier, Plattendicke, Gummiband als eigenes Objekt, das statt
-  abgenommen über die Oberkante gelöst und hinter das Buch gelegt wird);
-  Skills stehen als Handschrift-Zeilen auf den Buch-Seiten, das Buch
-  vergrößert sich beim Öffnen selbst (kein Sheet-Panel).
+- **Notizbuch** (R19): Frame-Sequenz aus EINEM Blender-Modell mit vollständiger
+  Buch-Anatomie (Sandwich aus Hinterdeckel + Block + Vorderdeckel, Buchrücken
+  mit Gelenk-Kerbe, Stehkanten, Kapitalbänder, Leseband, Vorsatz, durchgehendes
+  Gummiband, das am Buch bleibt); Skills stehen als Handschrift-Zeilen auf den
+  Buch-Seiten, das Buch vergrößert sich beim Öffnen selbst (kein Sheet-Panel).
+  Abnahme-Grundlage: `checkliste-buch.md`.
 - **Mappe**: offen — hat noch das R15-Muster (schräges Ruhefoto → Crossfade auf
   flaches Cover) und muss wie das Notizbuch nachgezogen werden.
 - **A4-Brief**: offen — Falt-Brief, entfaltet sich.
@@ -29,19 +30,27 @@ Objekt morpht ⇒ verworfen. Die Assets müssen außerdem **3D-real** sein
 (Kamera schräg zur Vertikalen, sichtbarer Buchblock/Rückendicke, Kontaktschatten)
 — perfekt orthografische Draufsichten lesen als 2D-Aufkleber.
 
-## 3. Asset-Inventar Notizbuch (R18)
+## 3. Asset-Inventar Notizbuch (R19)
 
 Eine Quelle, ein Objekt: `frontend/public/images/nb-seq/frame_0001..0025.png` —
 25 Frames, headless gerendert aus EINEM Blender-Modell (Cycles, View-Transform
 `Standard` gegen AgX-Entsättigung, Schattenfänger für den Kontaktschatten,
-transparenter Hintergrund). Modell: Craft-Board mit echter Dicke, Scharnier-
-Achse an der Buchrücken-Kante auf Board-Oberkante, lineierter Buchblock,
-Gummiband als **eigenes Strap-Loop-Mesh** (umlaufendes Rechteck mit Rundungen,
-das den Buch-Querschnitt umschließt — eine Ellipse taucht vor der Kante wieder
-ein). R18-Änderungen gegen den Owner-Befund „sieht aus wie 2D": Kamera ~38°
-von der Vertikalen statt orthografischer Draufsicht, Key-Licht von vorn oben
-(Fill von hinten oben erzeugte eine Fresnel-Szene, die den Albedo entsättigte),
-Mottling + Schmutz-Flecken + Bump + Grobigkeit-Schwankung für den Used-Look.
+transparenter Hintergrund). Modell-Stand R19 folgt der Buch-Anatomie aus
+`checkliste-buch.md` (Quelle: Typolexikon): Z-Stack Hinterdeckel → hinterer
+Vorsatz → Buchblock (Vorder-/Kopf-/Fußschnitt mit Rauschen-Unregelmäßigkeit) →
+Vorderdeckel; Buchrücken als halber Zylinder an der Bindungskante, 1,2 mm
+versenkt gegenüber der Stack-Halbtiefe (Gelenk-Kerbe als Lippenschatten);
+Stehkanten 2,5 mm Überstand der Boards über den Block; Kapitalbänder an Kopf
+und Fuß des Rückens; Leseband am Rücken, liegt offen auf dem Recto;
+Vorder-/Hinter-Vorsatz als Papierblätter (beim Öffnen zeigt die Deckel-
+Innenseite Papier, nicht Ro-Board); Gummiband als EIN durchgehender Strap-
+Loop, dessen Untere Schiene unter dem Hinterdeckel verankert bleibt (beim
+Öffnen wandert nur die obere Schiene nach unten — das Band bleibt am Buch,
+keine Fremdschleife); Scharnier-Achse in der Rücken-Mitte des geschlossenen
+Stacks. Optik wie R18: Kamera ~30° von der Vertikalen, Key vorn oben / Fill
+seitlich, Mottling + Schmutz-Flecken + Bump + Grobigkeit für den Used-Look;
+Papier-Ton auf warmes Creme korrigiert (erster Ansatz renderte grau-grün,
+Messung Frame 9: Seite (199,176,142)).
 
 Die alten R16-Einzel-Cutouts (`gen-notizbuch-cover/inner/innenseite-cutout.png`)
 sind ungenutzt: drei unabhängig generierte Bilder konnten Objekt-Identität
@@ -55,13 +64,14 @@ Mappe-Assets (`gen-mappe-*`) bleiben wie in R15 bis Mappe nachgezogen wird.
   Frame. Ruhe = Frame 1, offen = Frame 25 — dieselbe Bildquelle in jeder Phase,
   daher kann sich kein Detail während der Animation ändern.
 - **Physik steckt im Modell:** der Deckel dreht im Modell um die echte
-  Scharnier-Achse (Buchrücken-Kante auf Board-Oberkante), legt sich im
+  Scharnier-Achse (Rücken-Mitte des geschlossenen Stacks), legt sich im
   Offenzustand mit Board-Dicke flach auf die Tischfläche links vom Block; in
   Phase 90° steht die Plattendicke kanten-visible — kein CSS-Flip, keine flache
-  Sticker-Ebene. Das Gummiband ist ein eigenes Strap-Loop-Mesh: drumum liegend
-  (Frame 1), wird über die Oberkante gelöst (Frame 9) und liegt im
-  Offenzustand flach **hinter** dem Buch (Frame 17/25) — Owner-Regel R18:
-  nicht abnehmen, lösen und hinterlegen.
+  Sticker-Ebene. Das Gummiband ist EIN durchgehender Strap-Loop: Untere
+  Schiene bleibt unter dem Hinterdeckel verankert (dort befestet), beim Öffnen
+  wandert nur die obere Schiene nach unten und liegt im Offenzustand am Buch
+  (Frame 17/25) — Owner-Regel R19: das Band ist am Buch attached, keine
+  separate Schleife hinter dem Buch.
 - **Player:** MutationObserver auf `is-open` des Halters; Vorlauf 800 ms
   ease-out, Rücklauf 450 ms ease-in; `prefers-reduced-motion` springt direkt
   auf den Ziel-Frame.
@@ -75,67 +85,19 @@ Mappe-Assets (`gen-mappe-*`) bleiben wie in R15 bis Mappe nachgezogen wird.
   Physikalität wird offline Frame-für-Frame auditiert (Vollauflösung, keine
   verkleinerte Video-Ansicht).
 
-## 5. Abnahme-Checkliste R18 — Notizbuch (vor der Arbeit geschrieben, danach bewertet)
+## 5. Abnahme-Checkliste — verlagert nach `checkliste-buch.md`
 
-Owner-Auftrag R18: Render las sich als 2D, Band-Physik falsch („nicht abnehmen,
-lösen und hinter das Buch legen"), zusätzliches Skills-Panel verboten — das Buch
-selbst wird groß, die Skills stehen als handschriftliche Zeilen auf den
-Buch-Seiten. Diese Liste ist die Abnahmegrundlage; kein Punkt darf offen bleiben,
-bevor „fertig" gesagt wird.
+Die Abnahme-Grundlage für das Notizbuch liegt seit R19 vollständig in
+**`checkliste-buch.md`** (Repo-Root): komplette Buch-Anatomie nach
+Typolexikon-Quelle, Owner-Befund R19 wörtlich gemappt, Erbbestandteile R18
+(Physik, Interaktion, Gates), Owner-Additions-Abschnitt und Evidenz-Regeln
+(kein Häkchen ohne Messung/Frame-Audit). Die frühere R18-Liste in diesem
+Dokument ist damit superseded; neue Punkte kommen nur noch in
+`checkliste-buch.md` §9.
 
-**A — Optik (3D-real)**
-- [x] A1 Kamera ~30° von der Vertikalen (keine orthografische Draufsicht):
-      Plattendicke und Stapel-Verlauf sichtbar (Frames 1/9/13/17/25 in
-      Vollauflösung auditiert; Bottom-/Rechte-Kante des Blocks im Bild).
-- [x] A2 Kontaktschatten unter dem Buch in jedem Frame (Schattenfänger,
-      transparenter Hintergrund — in allen Audit-Frames sichtbar).
-- [x] A3 Used-Look: Mottling, Schmutz-Flecken (Noise-Scale 3.5, max 28 %),
-      Bump (Strength 0.2), Grobigkeit 0.38–0.6 — dezent wie bestellt
-      („leicht used"), keine flache Ein-Ton-Fläche. Pointiness trägt auf
-      einem Low-Poly-Board keine Kanten-Wear — bewusst über Flecken gelöst.
-- [x] A4 Seitenstapel als Stapel lesbar: dunkle Beschnitt-Kanten
-      (page-edges, Strichschwelle 0.26).
-- [x] A5 Keine Entsättigungs-Überstrahlung: View-Transform `Standard`;
-      Fill-Light seitlich statt hinten-oben (die Fresnel-Szene von hinten
-      oben hatte den Albedo entsättigt). Messung: Desk-Cover (149,131,107) ≙
-      isolierter Frame (150,132,108) — warmes Tan bestätigt.
-
-**B — Physik & Konsistenz (Owner-Grundregel)**
-- [x] B1 Alle 25 Frames aus EINEM Modell; kein Detail-Morphing — Frames 1, 9,
-      13, 17, 25 in Vollauflösung auditiert: gleiches Band, gleiches Scharnier,
-      gleiche Kanten; animiert sind nur Transformationen.
-- [x] B2 Band (Owner-Regel R18): wird nicht abgenommen — Strap-Loop-Mesh
-      (umlaufendes Rechteck mit Rundungen; eine Ellipse taucht vor der Kante
-      im Cover ein) liegt drumum, wird über die Oberkante gelöst (Frame 9) und
-      liegt im Offenzustand flach HINTER dem Buch (Frame 17/25).
-- [x] B3 Scharnier: Deckel dreht um die echte Achse; Frames 9/13/17: keine
-      Lücke/kein Riss am Buchrücken.
-- [x] B4 Ruhe ↔ geschlossen: Frame 1 = ZielFrame des Rücklaufs (E2E prüft
-      frame_0001 → frame_0025 → frame_0001).
-- [x] B5 Kein Objektwechsel: genau EIN Buch in Sequenz und Video.
-
-**C — Interaktion (Owner-Entscheid R18)**
-- [x] C1 Kein zusätzliches Skills-Panel: `sheet-map` ohne notebook-Eintrag;
-      E2E: `getByRole('dialog')` Count 0 nach Klick.
-- [x] C2 Das Buch wird selbst groß: Klick ⇒ EIN Objekt 470 → 1203 px (2,55×)
-      zentriert; Escape/zweiter Klick zurück (E2E: ±10 % gegen Ruhe-Breite).
-- [x] C3 Skills als Handschrift-Zeilen (Caveat) auf dem linierten Block:
-      top-Positionen aus gemessenen Linien-Ys (quadratischer Fit der
-      Linien-Abstände), Stufen inline hinter dem Namen — keine Right-Align-
-      Spalte, weil der Perspektiv-Keil des Blocks sie aus dem Bild treibt.
-      Crop-Audit: Zeilen sitzen auf den Linien, alles innerhalb der Kante.
-- [x] C4 Schließen: zweiter Klick oder Escape ⇒ zurück + Sequenz rückwärts;
-      reduced-motion springt ohne Animation auf den Ziel-Frame.
-- [x] C5 Desk-Position aus Alpha-BBox des NEUEN Frames gemessen
-      (layout left 54.46 / top −0.48, ow/oh 43.38/29.82 cm).
-
-**D — Qualitäts-Gates**
-- [x] D1 E2E 21/21 grün, 0 Skips, gegen neu gebauten Container; Gate deckt
-      Frame-Sequenz, Vergrößerung, 0 Dialoge, 9 Skills-Zeilen ab.
-- [x] D2 Build-Stempel `desk-r18` im Container-HTML (Screenshot verifiziert).
-- [x] D3 Beweis-Video `notizbuch-beweis-r18.mp4`: liegend → öffnen +
-      vergrößern → zurück, nur EIN Buch, keine Extra-Seite.
-- [x] D4 Dieses Dokument auf R18 gezogen; Commit + Push ohne Host-Details.
+Historie: Die R18-Abnahme (A1–D4, alle abgehakt) ist durch
+`checkliste-buch.md` ersetzt und durch den R19-Modell-Neubau überholt;
+die R19-Bewertung mit Evidenz steht in derselben Datei.
 
 ## 6. Offene Punkte
 

@@ -1932,15 +1932,30 @@ body::before { opacity: 0.03; }
 /* top = gemessene Linien-Y minus Aszendent (Screenshot-kalibriert); die Stufe
    steht hinter dem Namen wie bei echter Handschrift — keine Right-Align-Spalte,
    die der Perspektiv-Kante des Blocks in die Enge treibt */
-.nb-skills li:nth-child(1) { top: 44.1%; }
-.nb-skills li:nth-child(2) { top: 47.7%; }
-.nb-skills li:nth-child(3) { top: 50.9%; }
-.nb-skills li:nth-child(4) { top: 54.1%; }
-.nb-skills li:nth-child(5) { top: 57.4%; }
-.nb-skills li:nth-child(6) { top: 60.2%; }
-.nb-skills li:nth-child(7) { top: 63.2%; }
-.nb-skills li:nth-child(8) { top: 67.4%; }
-.nb-skills li:nth-child(9) { top: 70.8%; }
+/* top = Linien-Y der R19-Frames MINUS gemessene Ink-Baseline-Abweichung
+   (Pixelmessung /tmp/nb-align19.py gegen den Container-Screenshot, nicht
+   Crop-Augenmaß): jede Zeile sitzt mit ihrer Basis auf ihrer Linie */
+.nb-skills li:nth-child(1) { top: 42.58%; }
+.nb-skills li:nth-child(2) { top: 44.79%; }
+.nb-skills li:nth-child(3) { top: 48.55%; }
+.nb-skills li:nth-child(4) { top: 52.76%; }
+.nb-skills li:nth-child(5) { top: 54.86%; }
+.nb-skills li:nth-child(6) { top: 57.85%; }
+.nb-skills li:nth-child(7) { top: 61.74%; }
+.nb-skills li:nth-child(8) { top: 65.18%; }
+.nb-skills li:nth-child(9) { top: 69.15%; }
+/* Zeilen-Jitter gegen die Maschinen-Flucht (Checkliste 6.2): Rotation, Größe,
+   Einzug und Tintenton pro Zeile — wie Handschrift, nicht wie Calibri-Druck */
+.nb-skills li { transform-origin: left 55%; }
+.nb-skills li:nth-child(1) { transform: rotate(-0.9deg) scale(1.05); margin-left: 1.2%; color: #33291c; }
+.nb-skills li:nth-child(2) { transform: rotate(0.5deg) scale(0.96); margin-left: -0.4%; color: #2b2620; }
+.nb-skills li:nth-child(3) { transform: rotate(-0.4deg) scale(1.02); margin-left: 0.6%; color: #302a1e; }
+.nb-skills li:nth-child(4) { transform: rotate(0.8deg) scale(0.94); margin-left: -0.8%; color: #2f2a22; }
+.nb-skills li:nth-child(5) { transform: rotate(-0.6deg) scale(1.06); margin-left: 1.8%; color: #342c20; }
+.nb-skills li:nth-child(6) { transform: rotate(0.3deg) scale(0.98); margin-left: 0.2%; color: #2c2721; }
+.nb-skills li:nth-child(7) { transform: rotate(-1deg) scale(1.03); margin-left: -0.2%; color: #322a1d; }
+.nb-skills li:nth-child(8) { transform: rotate(0.6deg) scale(0.95); margin-left: 0.9%; color: #2e2820; }
+.nb-skills li:nth-child(9) { transform: rotate(-0.5deg) scale(1.01); margin-left: 0.4%; color: #31291e; }
 @media (prefers-reduced-motion: reduce) {
   .c-notebook { transition: none; }
   .c-notebook.is-open .nb-skills { transition: none; }
