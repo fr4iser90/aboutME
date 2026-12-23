@@ -31,6 +31,11 @@ export default function Hero({
         {SCENE.map((o) => (
           <DeskObjectView key={o.id} id={o.id} content={content} />
         ))}
+        {/* Sichtbarer Build-Marker: sagt auf einen Blick, welche Revision der
+            Desk ausrollt (Owner-Verifikation alt/neu ohne Console). */}
+        <span className="desk-stamp" aria-hidden="true">
+          desk-r16.2
+        </span>
       </div>
     </section>
   )

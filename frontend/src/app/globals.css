@@ -1750,6 +1750,13 @@ body::before { opacity: 0.03; }
    Paper-Workspace-Komposition (Media-Query unten am File-Ende). */
 .collage.desk { position: relative; height: 100dvh; min-height: 640px; padding: 0; overflow: hidden; }
 .desk-stage { position: absolute; inset: 0; }
+/* Build-Marker: Revisions-Stempel in der Tisch-Ecke, damit alt/neu auf einen
+   Blick am laufenden Build erkennbar ist (Owner-Verifikation ohne Console). */
+.desk-stamp {
+  position: absolute; right: 12px; bottom: 8px; z-index: 50;
+  font-family: var(--f-mono), monospace; font-size: 10px; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--mut); opacity: 0.55; pointer-events: none;
+}
 .desk-stage .obj { position: absolute; transition: translate 0.25s ease; transform: rotate(var(--rot, 0deg)); }
 .desk-stage .obj:hover { translate: 0 -6px; }
 
@@ -2379,10 +2386,13 @@ a.arch-row:hover { background: rgba(23, 21, 18, 0.05); }
      1012/1005 = echtes Verhältnis des getrimmten Foto-Cutouts. */
   .desk-stage .c-laptop { aspect-ratio: 1012 / 1005; }
   /* R12: dieselbe Schutzregel wie beim Laptop — Foto-Ebenen sind absolute,
-     ohne aspect-ratio kollabiert die Box im Stapel auf ~0. 652/632 bzw.
-     623/498 = Verhältnis der getrimmten Foto-Cutouts. */
+     ohne aspect-ratio kollabiert die Box im Stapel auf ~0. 652/632 = Verhältnis
+     des Mappe-Cutouts; Notizbuch R16 = Hochformat-Deckel 612/763 (der alte
+     623/498-Landerschutz stammt vom gelöschten Schrag-Cutout und stauchte
+     das Buch im Stapel-Layout zusammen). */
   .desk-stage .c-archive { aspect-ratio: 652 / 632; }
-  .desk-stage .c-notebook { aspect-ratio: 623 / 498; }
+  .desk-stage .c-notebook { aspect-ratio: 612 / 763; }
+  .desk-stamp { position: static; align-self: flex-end; margin-right: 8%; }
   .desk-stage .c-envelope { height: 150px !important; }
   .letter { padding: 20px; }
   .works-under { display: none; }
