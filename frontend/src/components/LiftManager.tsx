@@ -30,11 +30,17 @@ const SPECS: Record<string, Spec> = {
    Animation, damit das Panel aus dem bereits geöffneten Objekt wächst. */
 const OPENABLE: Record<string, { openClass: string; openMs: number }> = {
   envelope: { openClass: 'is-open', openMs: 560 },
-  // R15: Notizbuch + Mappe — Kippen in Draufsicht (~0.24 s) + Deckel-Schwung
+  // R15: Mappe — Kippen in Draufsicht (~0.24 s) + Deckel-Schwung
   // (0.56 s, startet nach 0.24 s) ≈ 0.8 s; Panel wächst aus dem offenen Deckel.
-  notebook: { openClass: 'is-open', openMs: 840 },
   archive: { openClass: 'is-open', openMs: 840 },
 }
+
+/* R18 — Owner-Entscheid: das Notizbuch ist KEIN Sheet-Objekt mehr. Klick setzt
+   is-open auf dem Objekt selbst: die Frame-Sequenz spielt auf, parallel
+   vergrößert sich EIN Objekt zentriert (Transform via --nb-dx/--nb-dy/--nb-s,
+   globals.css), die Skills stehen als Handschrift-Zeilen auf den Buch-Seiten.
+   Zweiter Klick oder Escape fährt zurück; kein Panel, kein Peel-Clone. */
+const EXPANDABLE: Record<string, string> = { notebook: 'is-open' }
 
 export default function LiftManager() {
   useEffect(() => {
@@ -53,6 +59,8 @@ export default function LiftManager() {
     /* R14: Objekt, das gerade per Öff-Animation ein Sheet aufmacht (zum
        Wiedereinfahren beim desk:sheet-close) */
     let openable: { id: string; el: HTMLElement } | null = null
+    /* R18: gerade vergrößertes Expand-Objekt (Notizbuch) für Escape */
+    let expanded: HTMLElement | null = null
 
     const close = () => {
       const st = openState
@@ -298,12 +306,40 @@ export default function LiftManager() {
       }
     }
 
+    /* R18: Expand-Objekt auf/zU: before-Messung für Scale/Translate, damit der
+       Transform vom Layout-Rect aus gerechnet wird (nach der Klasse würde der
+       schon vergrößerte Rect gemessen). */
+    const toggleExpand = (el: HTMLElement) => {
+      const open = !el.classList.contains('is-open')
+      if (open) {
+        const r = el.getBoundingClientRect()
+        // Offenes Spread füllt ~73 % Frame-Breite / ~52 % Höhe: Ziel 80 % Viewport
+        const s = Math.min(
+          (window.innerWidth * 0.8) / (r.width * 0.73),
+          (window.innerHeight * 0.8) / (r.height * 0.52),
+          2.6
+        )
+        el.style.setProperty('--nb-s', String(s))
+        el.style.setProperty('--nb-dx', `${window.innerWidth / 2 - (r.left + r.width / 2)}px`)
+        el.style.setProperty('--nb-dy', `${window.innerHeight / 2 - (r.top + r.height / 2)}px`)
+        expanded = el
+      } else {
+        expanded = null
+      }
+      el.classList.toggle('is-open', open)
+      el.setAttribute('aria-expanded', String(open))
+    }
+
     const onClick = (e: MouseEvent) => {
       const target = e.target as HTMLElement
       if (target.closest('a, button')) return
       const t = target.closest?.('[data-lift]') as HTMLElement | null
       if (t) {
         const id = t.dataset.lift!
+        if (EXPANDABLE[id]) {
+          toggleExpand(t)
+          return
+        }
         if (SHEET_TARGETS[id]) {
           // gemapptes Objekt: Sheet-Overlay statt Lift (R4, §10.3); R14: bei
           // OPENABLE zuerst die Öff-Animation
@@ -315,6 +351,10 @@ export default function LiftManager() {
     }
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
+        if (expanded) {
+          toggleExpand(expanded)
+          return
+        }
         close()
         return
       }
@@ -323,6 +363,10 @@ export default function LiftManager() {
         if (t) {
           e.preventDefault()
           const id = t.dataset.lift!
+          if (EXPANDABLE[id]) {
+            toggleExpand(t)
+            return
+          }
           if (SHEET_TARGETS[id]) {
             openSheet(id, t)
             return

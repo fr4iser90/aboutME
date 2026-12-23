@@ -1823,29 +1823,6 @@ body::before { opacity: 0.03; }
   letter-spacing: 0.16em; text-transform: uppercase; transform: rotate(-4deg); opacity: 0.9;
 }
 
-/* Notebook/Sketchbook (Skills): Gummiband reist mit dem Objekt mit.
-   Material-Pass (R6): Deckel mit Faser-Textur + Krümmungslicht, Bund als
-   Elastikband mit Zylinderlicht, Blattstapel als Kanten rechts/unten,
-   Buchrücken links dunkler — sonst liest das Objekt bei Vergrößerung als
-   braune Fläche mit schwarzer Streifen */
-.notebook {
-  background:
-    repeating-linear-gradient(90deg, #f2ecdf 0 1.5px, #cfc8b6 1.5px 3px) right 1.5% top 5% / 2.4% 90% no-repeat,
-    repeating-linear-gradient(0deg, #f2ecdf 0 1.5px, #cfc8b6 1.5px 3px) left 6% bottom 1.5% / 90% 2.4% no-repeat,
-    linear-gradient(100deg, rgba(255, 248, 235, 0.10) 0%, rgba(255, 248, 235, 0.02) 26%, rgba(0, 0, 0, 0) 58%, rgba(23, 18, 12, 0.14) 100%),
-    var(--tex-kraft),
-    var(--kraft);
-  box-shadow: 0 12px 30px rgba(23, 21, 18, 0.22), inset 0 0 0 1px rgba(23, 18, 12, 0.10);
-  border-radius: 2px;
-  position: relative;
-}
-/* Buchrücken: links eine dunklere, leicht gerundete Leiste */
-.notebook::before {
-  content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4%;
-  background: linear-gradient(90deg, rgba(23, 18, 12, 0.26), rgba(23, 18, 12, 0.05));
-  border-radius: 2px 0 0 2px;
-}
-
 /* Foto-Strip (Hunde): drei Polaroids + Handschrift-Caption.
    Padding in px: %-Padding referiert die STAGE-Breite und hat die Box
    aufgebläht (Gate R1) */
@@ -1919,6 +1896,54 @@ body::before { opacity: 0.03; }
 .c-notebook .nb-seq-img {
   position: absolute; inset: 0;
   width: 100%; height: 100%; object-fit: contain;
+}
+/* R18: Notizbuch wird selbst groß (Owner-Entscheid, kein Sheet-Panel): Klick
+   setzt is-open — EIN Objekt skaliert zentriert (Transform-Variablen rechnet
+   der LiftManager VOR dem Klassenwechsel), die Frame-Sequenz spielt auf. Die
+   Skills stehen als Handschrift-Zeilen auf dem linierten Block: top-Positionen
+   = gemessene Linien-Ys des Frames (jede 2. Linie, perspektivisch wachsender
+   Abstand), Schrift in cm-Einheiten — skaliert mit Bühne UND Vergrößerung. */
+.c-notebook { transition: transform 0.8s cubic-bezier(0.22, 0.68, 0.32, 1); }
+.c-notebook.is-open {
+  /* !important gegen das Inline-z-index aus pos(): das vergrößerte Buch muss
+     über allen Desk-Props liegen (Clips stehen sonst wie ein Kritzelei drüber) */
+  z-index: 95 !important;
+  transform: translate(var(--nb-dx, 0px), var(--nb-dy, 0px)) scale(var(--nb-s, 1));
+}
+.c-notebook .nb-skills {
+  position: absolute; top: 0; bottom: 0; left: 50.5%; width: 33%; right: auto;
+  margin: 0; padding: 0; list-style: none;
+  opacity: 0; visibility: hidden;
+  font-family: var(--f-hand), cursive;
+  color: #2f2a22;
+  pointer-events: none;
+}
+.c-notebook.is-open .nb-skills {
+  opacity: 1; visibility: visible;
+  transition: opacity 0.4s ease 0.55s, visibility 0s 0.55s;
+}
+.nb-skills li {
+  position: absolute; left: 2%; right: 2%;
+  display: flex; justify-content: flex-start; align-items: baseline;
+  font-size: calc(var(--cm, 9.6px) * 0.52); line-height: 1;
+}
+.nb-sk-lvl { font-size: 0.78em; color: #6a6154; }
+.nb-sk-lvl::before { content: '· '; }
+/* top = gemessene Linien-Y minus Aszendent (Screenshot-kalibriert); die Stufe
+   steht hinter dem Namen wie bei echter Handschrift — keine Right-Align-Spalte,
+   die der Perspektiv-Kante des Blocks in die Enge treibt */
+.nb-skills li:nth-child(1) { top: 44.1%; }
+.nb-skills li:nth-child(2) { top: 47.7%; }
+.nb-skills li:nth-child(3) { top: 50.9%; }
+.nb-skills li:nth-child(4) { top: 54.1%; }
+.nb-skills li:nth-child(5) { top: 57.4%; }
+.nb-skills li:nth-child(6) { top: 60.2%; }
+.nb-skills li:nth-child(7) { top: 63.2%; }
+.nb-skills li:nth-child(8) { top: 67.4%; }
+.nb-skills li:nth-child(9) { top: 70.8%; }
+@media (prefers-reduced-motion: reduce) {
+  .c-notebook { transition: none; }
+  .c-notebook.is-open .nb-skills { transition: none; }
 }
 /* Öffnen: Mappe-Foto raus; Deckel schwingt auf, innere Seite erscheint */
 .c-archive.is-open .folder-photo { opacity: 0; transition: opacity 0.26s ease; }

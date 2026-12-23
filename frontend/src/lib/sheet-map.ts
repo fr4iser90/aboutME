@@ -13,7 +13,6 @@ export type SheetTarget =
 
 export const SHEET_TARGETS: Record<string, SheetTarget> = {
   letter: 'about',
-  notebook: 'skills',
   archive: 'archive',
   tag: 'contact',
   envelope: 'journal',

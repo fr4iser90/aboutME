@@ -27,10 +27,10 @@
     {
       "id": "notebook",
       "role": "h1",
-      "real": { "w": 43.98, "h": 30.24, "note": "R17 Blender-Frame-Sequenz (nb-seq/frame_0001..0025): Frame-Rand inkl. Öf-Fläche + Band; das Buch selbst misst 17×22 cm und sitzt im Frame bei 64/52 %" },
+      "real": { "w": 43.38, "h": 29.82, "note": "R18 Blender-Frame-Sequenz (nb-seq/frame_0001..0025): Frame-Rand inkl. Öf-Fläche + Band hinter dem Buch; das Buch selbst misst 17×22 cm und sitzt im Frame bei 69/69 %" },
       "fit": "physical",
       "scale": 1,
-      "layout": { "left": 56.18, "top": 4.51, "rot": 1.5, "z": 30 },
+      "layout": { "left": 54.46, "top": -0.48, "rot": 1.5, "z": 30 },
       "motion": { "weight": 0.9, "ease": "power3.out" }
     },
     {

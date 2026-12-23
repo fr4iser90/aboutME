@@ -4,8 +4,9 @@ import { useEffect, useRef } from 'react'
 
 /* R17 — Notizbuch als Backed-Frame-Sequenz aus EINEM 3D-Modell (Blender,
    headless gerendert): Frame 1 = Ruhe-/Geschlossen-Zustand (Gummiband liegt
-   drumum), Frame 25 = aufgeschlagen (Deckel links am Scharnier, Band
-   abgerutscht und liegt neben dem Block). Echte Plattendicke, echtes
+   drumum), Frame 25 = aufgeschlagen (Deckel links am Scharnier; Owner-Regel
+   R18: das Band wird nicht abgenommen, sondern über die Oberkante gelöst und
+   liegt flach HINTER dem Buch). Echte Plattendicke, echtes
    Scharnier und die Band-Physik stecken im Modell — nichts wird mehr aus
    fremden Cutouts composited. Der Player läuft über die is-open-Klasse des
    Halters (derselbe Trigger, den der LiftManager setzt); bei reduced-motion
