@@ -54,8 +54,9 @@ test('Element-Budget: jedes Objekt ≤ 2x, keine Marquees, Polaroids nur als ein
   // im Foto-Cutout der Mappe, das Gummiband im Foto des Sketchbooks
   await expect(page.locator('.washi')).toHaveCount(2)
   await expect(page.locator('.folder-photo')).toHaveCount(1)
-  // R16: Notizbuch-Ruhezustand = Draufsicht-Deckel (Flip-Vorderseite)
-  await expect(page.locator('.c-notebook .nb-front')).toHaveCount(1)
+  // R17: Notizbuch = EIN Frame-Sequenz-Bild aus einem 3D-Modell (Blender),
+  // kein composited Flip — Ruhezustand ist Frame 1 derselben Sequenz
+  await expect(page.locator('.c-notebook .nb-seq-img')).toHaveCount(1)
   // V5.1: drei Hunde-Cutouts (je ein Unikat-Bild, keine Wiederholung)
   await expect(page.locator('.cutout')).toHaveCount(3)
 })
@@ -96,26 +97,22 @@ test('desk-sheet: Dev-Route hinter Env-Flag — 404 ohne ENABLE_DESK_SHEET', asy
   expect(res?.status()).toBe(404)
 })
 
-test('notebook-open: Blockkante sitzt am Scharnier (keine Spalt-naht)', async ({ page }) => {
+test('notebook-open: Sequenz fährt Ruhe → offen → Ruhe (ein Objekt, kein Flip-Flickwerk)', async ({ page }) => {
   await page.goto('/')
-  await page.waitForSelector('.c-notebook')
-  // Referenz im Ruhezustand: der untransformierte Deckel-Box-Linkskante ist die
-  // Scharnier-Linie. Die projizierte Box des gedrehten Deckels ist als Referenz
-  // zu verrauscht (Perspektive), die Ruhe-Box nicht.
-  const rest = await page.locator('.c-notebook .nb-front').boundingBox()
-  if (!rest) throw new Error('Deckel fehlt')
+  await page.waitForSelector('.c-notebook .nb-seq-img')
+  // src ist Property (der Player schreibt direkt auf el.src), nicht Attribut
+  const frame = () =>
+    page.$eval('.c-notebook .nb-seq-img', (el) => (el as HTMLImageElement).src.split('/').pop())
+  expect(await frame()).toBe('frame_0001.png')
   await page.locator('.c-notebook').click()
-  // Offener Zustand: die Blockkante (links) muss auf der Scharnier-Linie
-  // aufliegen und dieselbe Breite wie der Deckel haben, sonst zeigt der Tisch
-  // durch den Spalt zwischen Deckel und Block ("aufgebrochener Rücken").
+  // 800 ms Sequenz + Puffer: Endzustand = Frame 25 (aufgeschlagen, Band liegt
+  // abseits) — dasselbe Modell in jeder Phase, keine Detail-Änderung
   await page.waitForTimeout(1200)
-  const block = await page.locator('.c-notebook .nb-interior img').boundingBox()
-  if (!block) throw new Error('Block fehlt')
-  // Bug-Geometrie (Block breiter als Deckel, zentriert): Naht ~4–6 px und
-  // Breiten-Diff ~8–11 px → die engen Toleranzen unten machen genau das rot.
-  expect(Math.abs(block.x - rest.x)).toBeLessThanOrEqual(3)
-  expect(Math.abs(block.width - rest.width)).toBeLessThanOrEqual(4)
+  expect(await frame()).toBe('frame_0025.png')
   await page.keyboard.press('Escape')
+  // Panel zu ⇒ Buch zu: Sequenz läuft rückwärts auf Frame 1
+  await page.waitForTimeout(900)
+  expect(await frame()).toBe('frame_0001.png')
 })
 
 test('sheet-overlay: mappedes Objekt öffnet Dialog, Esc schließt', async ({ page }) => {

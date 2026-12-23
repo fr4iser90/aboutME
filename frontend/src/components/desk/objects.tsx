@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react'
 import { STATIC_IMG, IMG, img } from '@/lib/images'
+import { NotebookSeq } from '@/components/desk/NotebookSeq'
 import { byId } from '@/lib/desk-scene'
 import type { DeskContent } from '@/lib/desk-content'
 
@@ -91,30 +92,7 @@ export function DeskObjectView({ id, content, preview }: Props) {
           tabIndex={0}
           aria-label="Notizbuch öffnen: Skills"
         >
-          {/* R16: Scharnier-Öffnung (Kurz-Öffner → Panel) auf EINEM konsistenten
-              Draufsicht-Design: der Deckel (z2) ist zugleich Ruhezustand und
-              schwingt beim Öffnen links am Buchrücken auf (rotateY) — dasselbe
-              Bild in jeder Phase, keine Detail-Änderung. Der Block (z1) liegt
-              verdeckt dahinter und wird beim Aufschwingen freigelegt. */}
-          <span className="nb-layer nb-interior" aria-hidden="true">
-            <img src={img(STATIC_IMG.deskNotebookInner)} alt="" draggable={false} />
-          </span>
-          <span className="nb-layer nb-cover" aria-hidden="true">
-            <span className="nb-flip">
-              <img
-                className="nb-front"
-                src={img(STATIC_IMG.deskNotebookCover)}
-                alt=""
-                draggable={false}
-              />
-              <img
-                className="nb-back"
-                src={img(STATIC_IMG.deskNotebookInnerCover)}
-                alt=""
-                draggable={false}
-              />
-            </span>
-          </span>
+          <NotebookSeq />
         </div>
       )
 

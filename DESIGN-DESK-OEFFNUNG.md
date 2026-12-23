@@ -1,4 +1,4 @@
-# Desk-Öffnungs-Animationen — Asset-Stand (Stand R16)
+# Desk-Öffnungs-Animationen — Asset-Stand (Stand R17)
 
 Dieses Dokument festhält, **welche Bild-Assets es gibt, wofür sie dienen und wie
 die Öff-Animationen physikalisch arbeiten** — damit kein Asset „still" getauscht
@@ -11,7 +11,8 @@ Alle interaktiven Desk-Objekte sollen sich physikalisch öffnen/schließen lasse
 Dokument-Panel (SheetLayer). Beim Sheet-Schließen fährt das Objekt wieder ein.
 
 - **Umschlag** (R14): erledigt — flache CSS-Geometrie, Klappe schwingt oben auf.
-- **Notizbuch** (R16): erledigt — Draufsicht-Flip auf EINEM konsistenten Design.
+- **Notizbuch** (R17): erledigt — Frame-Sequenz aus EINEM Blender-Modell
+  (echtes Scharnier, Plattendicke, Gummiband als eigenes Objekt).
 - **Mappe**: offen — hat noch das R15-Muster (schräges Ruhefoto → Crossfade auf
   flaches Cover) und muss wie das Notizbuch nachgezogen werden.
 - **A4-Brief**: offen — Falt-Brief, entfaltet sich.
@@ -25,40 +26,41 @@ Objekt morpht ⇒ verworfen. Die Assets müssen außerdem **3D-real** sein
 (Kamera schräg zur Vertikalen, sichtbarer Buchblock/Rückendicke, Kontaktschatten)
 — perfekt orthografische Draufsichten lesen als 2D-Aufkleber.
 
-## 3. Asset-Inventar Notizbuch (R16)
+## 3. Asset-Inventar Notizbuch (R17)
 
-Alle Dateien: `frontend/public/images/` (Build-Artefakt, gitignored); Quellen privat
-in `content/data/desk/`. Getrimmt auf die Alpha-BBox (Scharnier sitzt auf der
-Rücken-Kante).
+Eine Quelle, ein Objekt: `frontend/public/images/nb-seq/frame_0001..0025.png` —
+25 Frames, headless gerendert aus EINEM Blender-Modell (Cycles, View-Transform
+`Standard` gegen AgX-Entsättigung, Schattenfänger für den Kontaktschatten,
+transparenter Hintergrund). Modell: Craft-Board mit echter Dicke, Scharnier-
+Achse an der Buchrücken-Kante auf Board-Oberkante, lineierter Buchblock,
+Gummiband als **eigenes Kurven-Objekt** (liegt im Ruhezustand drumum, rutscht
+beim Aufklappen ab und liegt flach neben dem Block).
 
-| Datei | Rolle | Ansicht |
-|---|---|---|
-| `gen-notizbuch-cover-cutout.png` | **Ruhezustand UND Scharnier-Vorderseite** (Flip) | 3D, ~65° von der Vertikalen, Band + Kaffeerand + Used |
-| `gen-notizbuch-innenseite-cutout.png` | Flip-Rückseite (Deckel-Innenseite), sichtbar ab 90° | 3D, plain Craft ohne Band |
-| `gen-notizbuch-inner-cutout.png` | Buchblock hinter dem Deckel (wird freigelegt) | 3D, Block-Dicke rechts/unten |
-
-Das alte schräge Ruhe-Cutout `gen-notizbuch-cutout.png` ist entfernt (ungenutzt,
-Inkonsistenz-Quelle). Mappe-Assets (`gen-mappe-*`) bleiben wie in R15 bis Mappe
-nachgezogen wird.
+Die alten R16-Einzel-Cutouts (`gen-notizbuch-cover/inner/innenseite-cutout.png`)
+sind ungenutzt: drei unabhängig generierte Bilder konnten Objekt-Identität
+(Kanten, Dicke, Band) nicht garantieren — genau die Lücke, die R17 schließt.
+Mappe-Assets (`gen-mappe-*`) bleiben wie in R15 bis Mappe nachgezogen wird.
 
 ## 4. Wie die Notizbuch-Öffnung physikalisch arbeitet
 
-- **Ruhe:** nur der Deckel sichtbar (z2). Der Block (z1, 79 % Höhe = exakt die
-  Deckel-Breite bei Cutout-Aspekt 0.908) sitzt komplett hinter der Deckel-
-  Silhouette — zentriert sitzen Links- und Rechtskante bündig, im Offenzustand
-  liegt die Blockkante auf der Scharnier-Linie.
-- **Klick:** der Flip-Wrapper (`.nb-flip`) schwingt um die Buchrücken-Kante
-  (`transform-origin: left center`, `rotateY` bis −178°). Vorderseite = Deckel-
-  Foto, Rückseite = Deckel-Innenseite; `backface-visibility: hidden` sorgt dafür,
-  dass der Seitenwechsel exakt bei 90° passiert — also in dem Moment, in dem der
-  Deckel kanten-visible ist und unsichtbar. Es gibt **keinen Crossfade**: dieselbe
-  Bild-Ebene in jeder Phase, daher ändert sich kein Detail während der Animation.
-- **Offen:** Deckel liegt flach links vom Buchrücken auf dem Tisch (Innenseite
-  sichtbar), der Block rechts mit Buchblock-Dicke.
-- **Schließen:** umgekehrt über die Basis-Übergänge (ohne Delay), Endzustand ist
-  bildgleich mit dem Ruhezustand.
-- **Timing:** 0,24 s Beat + 0,56 s Schwung ≈ 0,8 s; Sheet-Panel öffnet bei 840 ms
-  (`LiftManager.OPENABLE`).
+- **Ein Bild, kein Compositing:** `.c-notebook` trägt genau ein `<img>`
+  (`.nb-seq-img`); der Player (`NotebookSeq` in `objects.tsx`) tauscht nur den
+  Frame. Ruhe = Frame 1, offen = Frame 25 — dieselbe Bildquelle in jeder Phase,
+  daher kann sich kein Detail während der Animation ändern.
+- **Physik steckt im Modell:** der Deckel dreht im Modell um die echte
+  Scharnier-Achse (Buchrücken-Kante auf Board-Oberkante), legt sich im
+  Offenzustand mit Board-Dicke flach auf die Tischfläche links vom Block; in
+  Phase 90° steht die Plattendicke kanten-visible — kein CSS-Flip, keine flache
+  Sticker-Ebene. Das Gummiband ist ein eigenes Objekt: drumum liegend (Frame 1),
+  rutscht beim Aufklappen ab und liegt flach rechts neben dem Block (Frame 25).
+- **Player:** MutationObserver auf `is-open` des Halters (derselbe Trigger wie
+  der Lift); Vorlauf 800 ms ease-out, Rücklauf 450 ms ease-in;
+  `prefers-reduced-motion` springt direkt auf den Ziel-Frame.
+- **Kopplung:** Sheet-Panel öffnet bei 840 ms (`LiftManager.OPENABLE`), Panel zu
+  ⇒ Buch zu (Rücklauf der Sequenz auf Frame 1).
+- **Gate:** E2E prüft Ruhe→offen→Ruhe über die Frame-Reihe (frame_0001 →
+  frame_0025 → frame_0001); Physikalität wird offline Frame-für-Frame auditiert
+  (Vollauflösung, keine verkleinerte Video-Ansicht).
 
 ## 5. Offene Punkte
 

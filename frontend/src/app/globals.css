@@ -1911,48 +1911,20 @@ body::before { opacity: 0.03; }
   transition: transform 0.42s cubic-bezier(0.4, 0, 0.2, 1);
   filter: drop-shadow(0 10px 20px rgba(23, 21, 18, 0.30));
 }
-/* R16 Notizbuch: Flip-Wrapper — Vorderseite (Deckel) und Rückseite (Deckel-
-   Innenseite) mit backface-visibility; der Seitenwechsel passiert bei 90°,
-   exakt in dem Moment, in dem der Deckel kanten-visible ist und unsichtbar */
-.c-notebook .nb-flip {
-  position: relative;
-  height: 90%;
-  aspect-ratio: 612 / 763;
-  transform-origin: left center;
-  transform-style: preserve-3d;
-  transform: rotateY(0deg);
-  transition: transform 0.42s cubic-bezier(0.4, 0, 0.2, 1);
-}
-.c-notebook .nb-flip img {
+/* R17 Notizbuch: Frame-Sequenz aus EINEM 3D-Modell (Blender, headless):
+   Frame 1 = Ruhe-/Geschlossen-Zustand (Band liegt drumum), Frame 25 =
+   aufgeschlagen (Deckel links am Scharnier, Band abgerutscht, liegt neben dem
+   Block). Die Physik — Plattendicke, echtes Scharnier, Band-Rutschen — steckt
+   im Modell; im Web wird nur der Frame getauscht, nichts composited. */
+.c-notebook .nb-seq-img {
   position: absolute; inset: 0;
-  height: 100%; width: 100%; max-width: none; object-fit: cover;
-  backface-visibility: hidden;
-  filter: drop-shadow(0 10px 20px rgba(23, 21, 18, 0.30));
+  width: 100%; height: 100%; object-fit: contain;
 }
-.c-notebook .nb-flip .nb-back { transform: rotateY(180deg); }
-/* R16 — Notizbuch: Deckel + Block im Ruhezustand sichtbar (Deckel verdeckt
-   den Block); keine Crossfade-Ebenen, nur das Scharnier bewegt sich. */
-.c-notebook .nb-interior { opacity: 1; transition: none; }
-.c-notebook .nb-interior img {
-  /* Breite = Breite der Deckel-Fläche (0.802/0.90 ≈ 79 % Höhe des Blocks bei
-     Cutout-Aspekt 0.908): zentriert sitzen dann Links- und Rechtskante von
-     Deckel und Block bündig — im Ruhezustand verborgen hinter dem Deckel, im
-     Offenzustand bündig am Scharnier (keine Spalt-naht zwischen Deckelkante
-     und Blockkante). Gate: e2e „Blockkante sitzt am Scharnier". */
-  height: 79%;
-  filter: drop-shadow(0 10px 20px rgba(23, 21, 18, 0.30));
-}
-.c-notebook .nb-cover { opacity: 1; transition: none; }
 /* Öffnen: Mappe-Foto raus; Deckel schwingt auf, innere Seite erscheint */
 .c-archive.is-open .folder-photo { opacity: 0; transition: opacity 0.26s ease; }
 .c-archive.is-open .nb-cover { opacity: 1; transition: opacity 0.24s ease; }
 .c-archive.is-open .nb-cover img {
   transform: rotateY(-112deg);
-  transition: transform 0.56s cubic-bezier(0.32, 0.66, 0.3, 1) 0.24s;
-}
-/* Deckel liegt im offenen Zustand flach auf dem Tisch links vom Buchrücken */
-.c-notebook.is-open .nb-flip {
-  transform: rotateY(-178deg);
   transition: transform 0.56s cubic-bezier(0.32, 0.66, 0.3, 1) 0.24s;
 }
 .c-archive.is-open .nb-interior { opacity: 1; transition: opacity 0.3s ease 0.3s; }
@@ -2391,7 +2363,7 @@ a.arch-row:hover { background: rgba(23, 21, 18, 0.05); }
      623/498-Landerschutz stammt vom gelöschten Schrag-Cutout und stauchte
      das Buch im Stapel-Layout zusammen). */
   .desk-stage .c-archive { aspect-ratio: 652 / 632; }
-  .desk-stage .c-notebook { aspect-ratio: 612 / 763; }
+  .desk-stage .c-notebook { aspect-ratio: 1600 / 1100; }
   .desk-stamp { position: static; align-self: flex-end; margin-right: 8%; }
   .desk-stage .c-envelope { height: 150px !important; }
   .letter { padding: 20px; }

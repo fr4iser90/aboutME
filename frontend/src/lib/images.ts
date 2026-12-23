@@ -21,13 +21,8 @@ export const STATIC_IMG = {
   // Desk-Props (R12): KI-generierte Foto-Cutouts, Quelle content/data/desk/
   deskMappe: 'gen-mappe-cutout.png',
   deskRing: 'gen-kaffeerand-cutout.png',
-  // R16 — Notizbuch (Draufsicht): EIN konsistentes Design für Ruhe- und
-  // Öff-Zustand — der Deckel ist gleichzeitig Ruhe-Ebene und Scharnier-Ebene,
-  // der Block liegt verdeckt dahinter. Getrimmt auf die Buchrücken-Kante.
-  deskNotebookCover: 'gen-notizbuch-cover-cutout.png',
-  deskNotebookInner: 'gen-notizbuch-inner-cutout.png',
-  // Innenseite des Deckels (Flip-Rückseite beim Aufschwingen)
-  deskNotebookInnerCover: 'gen-notizbuch-innenseite-cutout.png',
+  // R17: Notizbuch lebt als Frame-Sequenz in public/images/nb-seq/ (Blender-
+  // Modell), nicht als Einzel-Cutout — Keys entfallen bewusst.
   // R15 — Mappe-Öff-Assets (Draufsicht), folgen mit demselben Muster wie R16
   deskMappeCover: 'gen-mappe-cover-cutout.png',
   deskMappeInner: 'gen-mappe-inner-cutout.png',
