@@ -1,4 +1,8 @@
 # Blender headless: Notizbuch R21 — ein Modell, 48 Frames.
+# ACHTUNG R22: dieses Modell ist das R21-EXPERIMENT und wurde vom Owner nach
+# Frame-Review zurückgewiesen (Rollback auf die R19-Frames). Es ist NICHT die
+# Quelle der ausgelieferten nb-seq-Frames; bleibt als dokumentierter
+# Zwischenschritt im Repo, bis ein R23-Rebuild die Owner-Punkte erfüllt.
 # R20-Korrekturen (Owner-Befund, conflicts.md §4 / book-anatomy.md):
 #  - Gelenk: Deckel dreht um die Gelenk-Linie (innere Board-Ecke), Rücken als
 #    Voll-Zylinder (rechte Hälfte im Block versteckt), Scharnier-Falz als

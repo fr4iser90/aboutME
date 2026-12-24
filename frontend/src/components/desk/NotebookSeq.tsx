@@ -2,19 +2,17 @@
 
 import { useEffect, useRef } from 'react'
 
-/* R17/R21 — Notizbuch als Backed-Frame-Sequenz aus EINEM 3D-Modell (Blender,
+/* R17/R22 — Notizbuch als Backed-Frame-Sequenz aus EINEM 3D-Modell (Blender,
    headless gerendert): Frame 1 = Ruhe-/Geschlossen-Zustand (Gummiband liegt
-   drumum), Frames 2–8 = Band-Abnahme (zur Seite ziehen, dehnen, flach unter
-   den Hinterdeckel schieben — im Offenzustand unsichtbar, Owner R20), Frame
-   48 = aufgeschlagen (Deckel links am Gelenk mit Scharnier-Falz, Rücken
-   bleibt verbunden). Echte Plattendicke, echtes Gelenk und die Band-Physik
-   stecken im Modell — nichts wird aus fremden Cutouts composited. Der Player
-   läuft über die is-open-Klasse des Halters (derselbe Trigger, den der
-   LiftManager setzt); bei reduced-motion wird direkt auf den Ziel-Frame
-   gesprungen. Timings R21: 1000 ms öffnen / 700 ms schließen (R19: 800/450
-   lasen sich ruckelig, Owner O3). Eigene Client-Komponente, damit
+   drumum), Frame 25 = aufgeschlagen. R21 (48 Frames, Band-Abnahme, Gelenk-
+   Rig) wurde vom Owner nach Frame-Review zurückgewiesen und in R22 auf den
+   R19-Frames zurückgerollt; Handschrift-Text bleibt entfernt (Owner R20).
+   Echte Plattendicke und die Band-Physik stecken im Modell — nichts wird aus
+   fremden Cutouts composited. Der Player läuft über die is-open-Klasse des
+   Halters (derselbe Trigger, den der LiftManager setzt); bei reduced-motion
+   wird direkt auf den Ziel-Frame gesprungen. Eigene Client-Komponente, damit
    objects.tsx (Server-Component-Modell) hook-frei bleibt. */
-const NB_FRAMES = 48
+const NB_FRAMES = 25
 const nbFrame = (i: number) => `/images/nb-seq/frame_${String(i).padStart(4, '0')}.png`
 
 export function NotebookSeq() {
@@ -56,7 +54,7 @@ export function NotebookSeq() {
       }
       from = current
       to = target
-      dur = open ? 1000 : 700
+      dur = open ? 800 : 450
       t0 = performance.now()
       if (!raf) raf = requestAnimationFrame(tick)
     }

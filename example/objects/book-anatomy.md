@@ -1,7 +1,13 @@
 # Book Anatomy & Acceptance Checklist — Notebook Object
 
-**Revision:** R19, 2026-12-23. This file is the single acceptance baseline for
+**Revision:** R22, 2026-12-24. This file is the single acceptance baseline for
 the notebook object and part of the reusable template (`example/objects/`).
+
+**Status R22:** the shipping object is the R19 model (frame rollback, R22).
+The R21 implementation of the points below was rejected by the owner at frame
+level; `[x] … R21 verified` marks record that experiment and are NOT valid
+for the shipping object until re-verified in the next rebuild. The
+requirements text (R20/R21 decisions) stays binding as the goal.
 
 **Sources:**
 1. Book anatomy reference: typolexikon.de, “Bestandteile und Aufbau eines

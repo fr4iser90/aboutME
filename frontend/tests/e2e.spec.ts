@@ -109,11 +109,10 @@ test('notebook-open: Buch wird selbst groß, kein Sheet-Panel (Text deferred R20
   await expect(page.locator('.c-notebook .nb-skills')).toHaveCount(0)
   const rest = await page.locator('.c-notebook').boundingBox()
   await page.locator('.c-notebook').click()
-  // 1000 ms Sequenz + Puffer: Endzustand = Frame 48 (aufgeschlagen, Band
-  // abgenommen und unter dem Hinterdeckel) — dasselbe Modell in jeder Phase,
-  // keine Detail-Änderung
-  await page.waitForTimeout(1600)
-  expect(await frame()).toBe('frame_0048.png')
+  // 800 ms Sequenz + Puffer: Endzustand = Frame 25 (R22-Rollback: R19-
+  // Frames) — dasselbe Modell in jeder Phase, keine Detail-Änderung
+  await page.waitForTimeout(1300)
+  expect(await frame()).toBe('frame_0025.png')
   // Owner-Regel R18: das Buch selbst wird groß, KEIN Sheet-Overlay
   const big = await page.locator('.c-notebook').boundingBox()
   expect(big!.width).toBeGreaterThan(rest!.width * 1.8)
@@ -121,7 +120,7 @@ test('notebook-open: Buch wird selbst groß, kein Sheet-Panel (Text deferred R20
   await expect(page.getByRole('dialog')).toHaveCount(0)
   await page.keyboard.press('Escape')
   // zweiter Weg zurück: Buch fährt ein, Sequenz läuft rückwärts auf Frame 1
-  await page.waitForTimeout(1200)
+  await page.waitForTimeout(1000)
   expect(await frame()).toBe('frame_0001.png')
   const back = await page.locator('.c-notebook').boundingBox()
   // zurück auf Ruhe-Größe (Toleranz: Settle-Intro/Rotation machen den AABB

@@ -148,6 +148,23 @@ sehr genauem Hinsehen oder in Bewegung.
 - **O9:** es sollen auch Blätter animiert werden bzw. das Buch später
   blätterbar sein;
 
+### R21-Review (2026-12-24 — neutral paraphrasiert, keine Original-Zitate)
+
+- **R1 (Verdict):** R21 wurde vom Owner auf Frame-Ebene als schlechter als
+  R19 bewertet → **Rollback auf R19 gefordert und in R22 ausgeführt**.
+- **R2:** das Gummiband wirkt in jeder Animation zu fehlen; die Animation
+  wurde im Owner-Blick als fehlend/kaputt bewertet.
+- **R3:** der Rücken sieht in der Vergrößerung falsch aus: liest sich als
+  flaches Brett mit großen leeren Spalten (Luft) zwischen Rücken und
+  Deckel/Block.
+- **R4:** der Vorderdeckel wirkt weiterhin nicht mit dem Buchrücken
+  verbunden.
+- **R5:** der Hinterdeckel wirkt nicht mit dem Buchrücken verbunden.
+- **R6:** am Lesezeichen klafft oben eine Lücke (die Wurzel ist optisch
+  nicht angeschlossen).
+- **R7:** rote Viereck-Artefakte (Leseband-Spitzenbox, Kapitalband-Kappen)
+  lesen sich als Sticker.
+
 ## 5. Repriorisierung nach Owner-Befund R20 (Reihenfolge für den Umbau)
 
 **R21-Status (2026-12-23):** Punkte 1–6 umgesetzt und verifiziert

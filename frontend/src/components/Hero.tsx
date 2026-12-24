@@ -34,7 +34,7 @@ export default function Hero({
         {/* Sichtbarer Build-Marker: sagt auf einen Blick, welche Revision der
             Desk ausrollt (Owner-Verifikation alt/neu ohne Console). */}
         <span className="desk-stamp" aria-hidden="true">
-          desk-r21
+          desk-r22
         </span>
       </div>
     </section>
