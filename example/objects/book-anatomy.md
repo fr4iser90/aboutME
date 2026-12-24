@@ -105,14 +105,18 @@ spine → back cover → back endpaper)
 
 ## 3. Furnitures and fittings (reference §2) — applicability to our notebook
 
-- [x] 3.1 **Elastic closure band:** ONE elastic, fixed to the case (back
+- [ ] 3.1 **Elastic closure band:** ONE elastic, fixed to the case (back
       cover), drawn over the side edges onto the front cover; continuous at
       rest (no break, not sinking into the cover). Release before opening
-      (owner decision R20): the band is pulled sideways, stretched off the
-      front cover and taken off the book; in the open state it must NOT be
-      visible — it lies behind/under the back cover. No band strap may cross
-      the open pages in any frame. — R21 verified: release phase f1–f8, no
-      strap in f48.
+      (owner decisions R20/R23; physical analysis in `book-animation.md` §7):
+      the band is pinched on the front cover, pulled to the right (fore-edge
+      direction) with Poisson necking (ν≈0.5: the cross-section thins
+      proportionally to the stretch), then released so it snaps behind the
+      book (entropic recoil, fast 2–3-frame beat); the relaxed loop rests
+      behind the book with ONE strap section sticking out at the foot edge
+      (owner real-life observation). No band strap may cross the open pages
+      in any frame. — R21 implementation rolled back in R22; rebuild per
+      element with the owner's green light.
 - [x] 3.2 **Head bands and tail bands:** narrow fabric bands at the head and
       tail end of the spine, wrapped around the spine curve and covering the
       gap between spine and block; they hug the spine and protrude at most

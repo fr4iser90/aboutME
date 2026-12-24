@@ -142,7 +142,73 @@ can be improved and **reproduced on other objects**.
    geometry (at least the top sheets with stack edge and slight curl); the
    owner wants the book flippable later.
 
-## 7. Open points
+## 7. Band release — physical analysis and frame plan (R23 planning, band
+element ONLY — owner working rule since R22: one element at a time, own
+green light per element)
+
+Working rule (owner, 2026-12-24): each object element is rebuilt separately;
+for the band, first understand the physics from literature, document it, get
+the owner's green light — nothing is built before that.
+
+### 7.1 Literature base
+
+- **Entropic elasticity & recoil speed:** Wikipedia “Rubber band”: rubber is
+  an elastomer; stretching releases heat, releasing absorbs it; the relaxed
+  chain network is the high-entropy state, so stored work turns back into
+  motion immediately — a released band snaps back fast (model-airplane
+  rubber motors use exactly this rapid energy release). Consequence for the
+  animation: the release is a FAST beat (2–3 frames), not a slow slide.
+- **Poisson thinning:** Wikipedia “Poisson's ratio”: rubber ν ≈ 0.4999
+  (≈ incompressible); under uniaxial pull the cross-section shrinks,
+  Δd = −d·(1−(1+ε)^−ν); “a stretched rubber band becomes visibly thinner”.
+  Consequence: while the band is pulled off the cover, the strap necks down
+  (width AND thickness) in proportion to the stretch — no uniform scale.
+- **Real-world handling:** fountainpennetwork.com (Moleskine band is glued /
+  threaded through cover holes; owners replace it when stretched), Reddit
+  r/moleskine (stretched band no longer closes the book; users re-tighten or
+  wrap it). Consequence: a removed band ends up loose/curled, not as a
+  perfect ring; owners often park it around the cover.
+- **Owner's real-life observation (paraphrased, R20-O6 + R23 note):** pull
+  the band to the right BEFORE opening, let go so it snaps behind the book;
+  in real life a part of the band then sticks out at the bottom.
+
+### 7.2 Phase-by-phase physical model (what the animation must show)
+
+- **P1 rest (f1–f3):** loop wraps the book near the fore-edge (R19 geometry,
+  unchanged), strap full width, no stretch.
+- **P2 pull right (f4–f7):** the strap is pinched on the front cover and
+  pulled to the right (fore-edge direction, +x in scene coords). The loop
+  slides over the fore-edge corner; the strap span between pinch and book
+  edge stretches: length ε up to ~40 %, cross-section necks per Poisson
+  (Δd = −d·(1−(1+ε)^−0.5)); the loop tilts/lifts slightly at the pinch side
+  and keeps friction contact at the corner. Ease: slow-in (hand accelerates).
+- **P3 release snap (f8–f10):** once the loop clears the corner, let go:
+  entropic recoil — the band contracts in 2–3 frames (fast ease-out), curls
+  because it keeps the wrap curvature plus snap instability, lands on the
+  table BEHIND the book (far side from camera); friction kills the curl
+  within ~1–2 cm of travel.
+- **P4 settled (f11 onward):** relaxed loop lies behind the book; ONE strap
+  section sticks out at the foot edge (owner's real-life observation) —
+  visible tip at the bottom, no strap across the covers.
+- **P5 open (f12–end):** cover opens; the band stays behind the book with the
+  foot tip visible. Rest↔close plays the sequence backward (band returns to
+  the wrapped loop).
+
+### 7.3 Frame plan (proposal, NOT built)
+
+Sequence grows from 25 to ~34 frames: band phases P1–P4 occupy f1–f11, the
+cover opening P5 occupies f12–f34; player timing stays ~800 ms for the open
+beat plus ~350 ms for the band beat (or one 1000 ms run with the band beat
+compressed into the first third). Only the band object and the cover
+keyframes change; spine, ribbon, materials stay exactly as in the shipped R19
+model until their own element green lights.
+
+Open questions for the owner (answered together with the green light):
+1. Foot tip: visible in the open state too (per real-life observation), yes?
+2. Band beat as a separate ~350 ms beat before the open, or compressed into
+   one 1000 ms run?
+
+## 8. Open points
 
 - **Folder (Mappe):** same rebuild as R16 (own consistent 3D design + flip),
   once the owner gives the green light.
