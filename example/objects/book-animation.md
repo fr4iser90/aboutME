@@ -163,6 +163,19 @@ the owner's green light — nothing is built before that.
   Δd = −d·(1−(1+ε)^−ν); “a stretched rubber band becomes visibly thinner”.
   Consequence: while the band is pulled off the cover, the strap necks down
   (width AND thickness) in proportion to the stretch — no uniform scale.
+- **Recoil front & dynamic buckling (the “snap and curl” physics):**
+  Proc. R. Soc. A 463(2079):641, “Rubber band recoil”
+  (royalsocietypublishing.org/rspa/article/463/2079/641/82087/Rubber-band-
+  recoil): on sudden release a stress front travels through the band at
+  (near) sound speed, reflects at the held end, and the resulting
+  compression front dynamically buckles past the Euler critical length —
+  that is the curl/looping (“Schlingen”). PNAS journal club
+  (pnas.org, “The simple physics of stretching rubber bands”): the snapped
+  band forms round loops because bending energy vs. thickness/modulus/
+  curvature decides the loop size; New Scientist 1899842: high-speed
+  footage of the recoil; ResearchGate 330152774 “Shooting Rubber Bands”:
+  two self-similar retraction modes. Consequence: the release beat is a
+  travelling snap + buckle, not a uniform scale-back.
 - **Real-world handling:** fountainpennetwork.com (Moleskine band is glued /
   threaded through cover holes; owners replace it when stretched), Reddit
   r/moleskine (stretched band no longer closes the book; users re-tighten or
